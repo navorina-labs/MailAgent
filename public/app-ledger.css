@@ -1,0 +1,338 @@
+/* Mail Agent panel, light "Ledger" theme (Genius concept 1).
+   Loaded after styles.css on app pages only. Canvas → white panel → sunken blocks. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+
+body.app-page {
+  --canvas: #f4f4f1;
+  --paper: #ffffff;
+  --sunk: #efeeea;
+  --line: #e2e1db;
+  --line-soft: #edece7;
+  --ink: #11192b;
+  --ink-2: #484c53;
+  --ink-3: #7e828a;
+  --ink-4: #b3b5b9;
+  --blue: #4353ff;
+  --blue-hover: #3442e6;
+  --blue-tint: #eef0ff;
+  --ring: 0 0 0 1px rgba(22, 24, 27, 0.1);
+  --lift: 0 1px 1px rgba(22, 24, 27, 0.06);
+
+  /* remap the dark tokens of styles.css */
+  --bg: var(--canvas);
+  --bg-elevated: var(--paper);
+  --surface: var(--paper);
+  --surface-hover: #f7f7f5;
+  --border: var(--line);
+  --border-strong: #d4d3cc;
+  --text: var(--ink);
+  --text-muted: var(--ink-2);
+  --text-dim: var(--ink-3);
+  --accent: var(--blue);
+  --accent-bright: var(--blue);
+  --accent-soft: var(--ink-3);
+  --accent-text: #ffffff;
+  --btn-bg: var(--blue);
+  --btn-bg-hover: var(--blue-hover);
+  --btn-border: var(--blue);
+  --btn-glow: transparent;
+  --glow: transparent;
+  --glow-strong: transparent;
+  --grid-line: transparent;
+  --grid-line-strong: transparent;
+  --grid-dot: transparent;
+  --code-green: #1a7f37;
+  --code-blue: #0550ae;
+  --code-purple: #8250df;
+  --code-orange: #bc4c00;
+  --scrollbar-thumb: rgba(17, 25, 43, 0.14);
+  --scrollbar-thumb-hover: rgba(17, 25, 43, 0.26);
+  --heading-gradient: none;
+  --heading-gradient-hero: none;
+  --heading-gradient-subtle: none;
+  --app-canvas: var(--canvas);
+  --app-island: var(--paper);
+  --app-raised: var(--paper);
+  --app-raised-hover: #f7f7f5;
+  --app-action: var(--paper);
+  --app-control: var(--paper);
+  --app-highlight: transparent;
+  --app-island-shadow: none;
+  --app-raised-shadow: var(--ring), var(--lift);
+
+  color-scheme: light;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: Inter, system-ui, sans-serif;
+  font-feature-settings: "tnum" 1, "cv11" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.app-page ::selection { background: var(--blue-tint); color: var(--ink); }
+body.app-page :is(h1, h2, h3, h4) {
+  color: var(--ink);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  font-family: Inter, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+body.app-page :is(p, li, dd, label, small) { color: inherit; }
+body.app-page code,
+body.app-page kbd { color: var(--ink); background: var(--sunk); border-color: var(--line); }
+body.app-page pre { background: var(--sunk); color: var(--ink); border-color: var(--line); }
+body.app-page pre code { background: none; }
+body.app-page a { color: inherit; }
+body.app-page :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- shell: nav on the canvas, one white panel ---------- */
+body.app-page::before { background: var(--canvas); }
+body.app-page::after { display: none; }
+body.app-page .dash-sidebar { background: transparent; }
+body.app-page .dash-sidebar__nav-island,
+body.app-page .dash-sidebar__foot {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+body.app-page .dash-sidebar__logo { color: var(--ink); font-weight: 600; }
+body.app-page .logo-mark { background: var(--blue); color: #fff; border: 0; box-shadow: none; }
+body.app-page .logo-mark :is(svg, path, circle) { stroke: #fff; }
+body.app-page .dash-nav__link {
+  color: var(--ink-2);
+  font-weight: 500;
+  border-radius: 8px;
+}
+body.app-page .dash-nav__link:hover { background: rgba(17, 25, 43, 0.05); color: var(--ink); }
+body.app-page .dash-nav__link.is-active {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--ring), var(--lift);
+}
+body.app-page .dash-nav__icon { color: var(--ink-3); }
+body.app-page .dash-nav__link.is-active .dash-nav__icon { color: var(--blue); }
+body.app-page .dash-sidebar__links a { color: var(--ink-3); }
+body.app-page .dash-sidebar__links a:hover { color: var(--ink); }
+
+body.app-page .dash-app { inset: 8px 8px 8px 0; gap: 0; }
+body.app-page .dash-sidebar { width: 232px; padding: 4px 12px 4px; gap: 8px; }
+body.app-page .dash-frame {
+  gap: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(22, 24, 27, 0.04);
+  overflow: hidden;
+}
+body.app-page .dash-main,
+body.app-page.dash-onboard-active .dash-main,
+body.app-page.dash-gate-active .dash-main {
+  background: var(--paper);
+  background-image: none;
+}
+body.app-page .dash-rail {
+  background: var(--paper);
+  box-shadow: none;
+  border: 0;
+  border-left: 1px solid var(--line-soft);
+  border-radius: 0;
+}
+
+/* ---------- cards and blocks: white with a hairline ring ---------- */
+body.app-page :is(.dash-panel, .dash-onboard__card, .dash-gate__card, .ws-setup__card, .app-card) {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(22, 24, 27, 0.04);
+}
+body.app-page :is(.dash-preview__metric, .dash-preview__panel, .dash-session__idle-row,
+  .dash-session__card--connected, .console-metric, .console-plan) {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+body[data-doc="dashboard"] .console-key-form {
+  background: var(--sunk);
+  box-shadow: none;
+}
+
+/* ---------- controls ---------- */
+body.app-page :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+body.app-page :is(.app-form input, .dash-session__input, .console-key-form input:not([type="checkbox"]),
+  .console-key-form select, .console-compose input, .console-compose textarea,
+  .dash-onboard__card input, .dash-gate__card input) {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--lift) !important;
+  border-radius: 10px;
+}
+body.app-page :is(input, textarea)::placeholder { color: var(--ink-4); }
+body.app-page :is(input, select, textarea):focus {
+  border-color: var(--blue) !important;
+  box-shadow: 0 0 0 3px var(--blue-tint) !important;
+  outline: 0;
+}
+body.app-page select option { background: var(--paper); color: var(--ink); }
+body.app-page input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 40px var(--paper) inset;
+  -webkit-text-fill-color: var(--ink);
+}
+body.app-page :is(input[type="checkbox"], input[type="radio"]) {
+  background: var(--paper);
+  border: 1px solid var(--border-strong);
+}
+body.app-page :is(input[type="checkbox"], input[type="radio"]):checked {
+  background-color: var(--blue);
+  border-color: var(--blue);
+}
+
+/* primary: one filled blue button; everything else white with a ring */
+body.app-page :is(.app-form button, .app-btn, .dash-btn--primary, .btn-primary) {
+  background: var(--blue);
+  color: #fff;
+  border: 0;
+  box-shadow: none;
+  border-radius: 12px;
+  font-weight: 500;
+}
+body.app-page :is(.app-form button, .app-btn, .dash-btn--primary, .btn-primary):hover {
+  background: var(--blue-hover);
+  color: #fff;
+}
+body.app-page :is(.app-btn--ghost, .dash-btn:not(.dash-btn--primary)) {
+  background: var(--paper);
+  color: var(--ink);
+  border: 0;
+  box-shadow: var(--ring), var(--lift);
+}
+body.app-page :is(.app-btn--ghost, .dash-btn:not(.dash-btn--primary)):hover {
+  background: #f7f7f5;
+  color: var(--ink);
+}
+
+/* ---------- tables ---------- */
+body.app-page :is(.console-table, table) { color: var(--ink); }
+body.app-page :is(.console-table th, table th) {
+  color: var(--ink-3);
+  font-weight: 500;
+  font-size: 12px;
+  background: transparent;
+  border-color: var(--line);
+}
+body.app-page :is(.console-table td, table td) { border-color: var(--line-soft); }
+body.app-page :is(.console-table tr:hover td, .app-list li:hover) { background: #f7f7f5; }
+
+/* ---------- small states ---------- */
+body.app-page .app-err { color: #b42318; }
+
+/* ---------- Ledger details: sentence-case labels, flat tables ---------- */
+body.app-page :is(.dash-metric__label, .dash-onboard__eyebrow, .dash-preview__metric span, .dash-session__label,
+  .console-table th, .console-metric__label, .inbox-detail dt, .inbox-split__head, table th) {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+body.app-page .console-plan { text-transform: none; letter-spacing: 0; font-weight: 500; }
+body.app-page .dash-section__title { font-size: 15px; font-weight: 600; color: var(--ink); }
+body.app-page .dash-panel:has(> .dash-panel__body > table:only-child),
+body.app-page .dash-panel:has(> .dash-panel__body > .app-empty-state:only-child) {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+body.app-page .dash-panel:has(> .dash-panel__body > table:only-child) .dash-panel__body { padding: 0; }
+body.app-page :is(.console-table, table) td :is(code, a) { white-space: nowrap; }
+body.app-page :is(.console-table, table) td code {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+body.app-page :is(.console-table, table) td { color: var(--ink); }
+body.app-page :is(.console-table, table) td a { color: var(--blue); font-weight: 500; }
+
+/* destructive actions: white with red text, never the filled blue */
+body.app-page .console-revoke-btn {
+  background: var(--paper);
+  color: #b42318;
+  border: 0;
+  box-shadow: var(--ring), var(--lift);
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 13px;
+  height: 32px;
+  padding: 0 12px;
+  text-decoration: none;
+}
+body.app-page .console-revoke-btn:hover { background: #fef3f2; color: #b42318; }
+
+/* forms sit straight in their card: no grey box inside a white box */
+body.app-page .dash-panel .console-key-form,
+body[data-doc="dashboard"] .dash-panel .console-key-form {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  border: 0;
+}
+body.app-page .console-table td { white-space: nowrap; }
+body.app-page .dash-panel__body:has(> table) { overflow-x: auto; }
+
+/* page-specific dark rules in styles.css win on specificity; the theme states its two button kinds firmly */
+body.app-page .app-btn:not(.app-btn--ghost):not(:disabled) {
+  background: var(--blue) !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body.app-page .app-btn:not(.app-btn--ghost):not(:disabled):hover { background: var(--blue-hover) !important; }
+body.app-page .app-btn--ghost,
+body.app-page .app-btn:disabled {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border: 0 !important;
+  box-shadow: var(--ring), var(--lift) !important;
+}
+body.app-page .app-btn:disabled { color: var(--ink-4) !important; }
+body.app-page .app-btn--ghost:hover { background: #f7f7f5 !important; }
+body.app-page :is(.dash-main, .dash-rail, .dash-sidebar) * { text-transform: none !important; letter-spacing: normal; }
+body.app-page :is(.dash-main, .dash-rail) label { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+body.app-page .workspace-banner { border-radius: 10px; background: var(--sunk); box-shadow: none; border: 0; color: var(--ink-2); }
+
+/* Logs: the terminal becomes a light log sheet */
+body.app-page .log-terminal {
+  background: var(--paper) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 1px 2px rgba(22, 24, 27, 0.04) !important;
+  border-radius: 12px;
+}
+body.app-page :is(.log-terminal__bar, .log-terminal__foot) {
+  background: #fafaf8 !important;
+  border-color: var(--line-soft) !important;
+}
+body.app-page .log-terminal__dots { display: none; }
+body.app-page .log-terminal__title { color: var(--ink); font-weight: 500; }
+body.app-page :is(.log-terminal__meta, .log-ts, .log-muted, .log-terminal__prompt) { color: var(--ink-3) !important; }
+body.app-page :is(.log-terminal__body, .log-line) { color: var(--ink) !important; }
+body.app-page :is(.log-line) { border-color: var(--line-soft) !important; }
+body.app-page :is(.log-prompt, .log-action) { color: var(--blue) !important; }
+body.app-page .log-resource { color: var(--ink-2) !important; }
+body.app-page .log-key { color: #0550ae !important; }
+
+/* gradient text from the dark theme: plain ink */
+body.app-page :is(h1, h2, h3, h4, .section-title, [class*="gradient"]) {
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+}
+
+/* ---------- narrow screens: nav on top, the panel below ---------- */
+@media (max-width: 860px) {
+  body.app-page .dash-app { margin: 8px; inset: auto; gap: 8px; }
+  body.app-page .dash-sidebar { width: auto; padding: 4px; }
+  body.app-page .dash-frame { flex-direction: column; overflow: visible; }
+  body.app-page .dash-rail { width: auto; border-left: 0; border-top: 1px solid var(--line-soft); }
+}

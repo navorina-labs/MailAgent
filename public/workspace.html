@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Workspace — MailAgent Console</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#f4f4f1" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,6 +13,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/app-ledger.css?v=9" />
   </head>
   <body class="app-page" data-site="app" data-doc="workspace">
     <div id="site-nav"></div>
@@ -33,7 +34,7 @@
 
     <div id="site-footer"></div>
     <script src="/console-ui.js"></script>
-    <script src="/site-shell.js" defer></script>
+    <script src="/site-shell.js?v=20261207-light" defer></script>
     <script src="/app-connect-gate.js" defer></script>
     <script src="/app-insights.js" defer></script>
     <script src="/app-session.js" defer></script>
@@ -197,7 +198,7 @@
               <p class="console-meta">${message ? `${esc(message.subject || "(no subject)")} · ${esc(message.from || "")}` : "Select a message to summarize or draft."}</p>
               <div class="workspace-actions-row workspace-actions-row--ai">
                 <button type="button" class="app-btn" id="native-summarize"${message ? "" : " disabled"}>Summarize</button>
-                <button type="button" class="app-btn" id="native-draft"${message ? "" : " disabled"}>Draft reply</button>
+                <button type="button" class="app-btn app-btn--ghost" id="native-draft"${message ? "" : " disabled"}>Draft reply</button>
                 <button type="button" class="app-btn app-btn--ghost" id="native-reminders"${message ? "" : " disabled"}>Suggest reminders</button>
               </div>
               <textarea id="native-output" class="workspace-draft" rows="14" placeholder="Summary, draft, or reminders will appear here.">${esc(nativeDraft || nativeSummary)}</textarea>

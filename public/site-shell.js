@@ -205,8 +205,7 @@
 
   function renderNavLinks() {
     if (mode === "marketing") {
-      return `${navLink("/#how", "How it works")}
-        ${navLink("/#integrations", "Integrations")}
+      return `${navLink("/#product", "Product")}
         ${navLink("/#compare", "Compare")}
         ${navLink("/#pricing", "Pricing")}
         ${navLink("/docs/", "Docs")}
@@ -283,8 +282,8 @@
         <div class="footer-col">
           <h4>Mail Agent</h4>
           <ul>
-            <li><a href="/#how">How it works</a></li>
-            <li><a href="/#integrations">Integrations</a></li>
+            <li><a href="/#product">Product</a></li>
+            <li><a href="/#trust">Safe in CI</a></li>
             <li><a href="/#compare">Compare</a></li>
             <li><a href="/#pricing">Pricing</a></li>
             <li><a href="/#faq">FAQ</a></li>

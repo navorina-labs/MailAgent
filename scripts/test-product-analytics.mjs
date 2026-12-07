@@ -71,7 +71,7 @@ const trackedLinks = [...landing.matchAll(/<a\b[^>]*data-analytics-event="[^"]+"
 );
 const attribute = (markup, name) => markup.match(new RegExp(`${name}="([^"]+)"`))?.[1];
 
-assert.equal(trackedLinks.length, 14);
+assert.equal(trackedLinks.length, 17);
 trackedLinks.forEach((markup) => {
   const eventName = attribute(markup, "data-analytics-event");
   assert.ok(
