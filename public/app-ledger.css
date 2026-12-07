@@ -95,8 +95,8 @@ body.app-page .dash-sidebar__foot {
   border: 0;
 }
 body.app-page .dash-sidebar__logo { color: var(--ink); font-weight: 600; }
-body.app-page .logo-mark { background: var(--blue); color: #fff; border: 0; box-shadow: none; }
-body.app-page .logo-mark :is(svg, path, circle) { stroke: #fff; }
+body.app-page .logo-mark { background: none; color: var(--blue); border: 0; box-shadow: none; }
+body.app-page .logo-mark :is(path) { stroke: var(--blue); }
 body.app-page .dash-nav__link {
   color: var(--ink-2);
   font-weight: 500;
@@ -330,8 +330,9 @@ body.app-page :is(h1, h2, h3, h4, .section-title, [class*="gradient"]) {
 }
 
 /* logo mark: same tile as the landing header */
-body.app-page .logo-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--blue); box-shadow: none; }
-body.app-page .logo-mark svg { width: 17px; height: 17px; }
+body.app-page .logo-mark { width: 20px; height: 20px; border-radius: 0; background: none; box-shadow: none; }
+body.app-page .logo-mark svg { width: 20px; height: 20px; }
+body.app-page :is(.logo, .dash-sidebar__logo) { gap: 8px; }
 
 /* ---------- every state, checked against styles.css (hover, focus, active, open) ---------- */
 body.app-page {

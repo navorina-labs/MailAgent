@@ -6,7 +6,7 @@
   const PORTFOLIO = "https://alexyoung33rd.com/";
   const CONTACT = "hello@webmailagent.com";
   const KEY_REQUEST = "/get-key.html";
-  const LOGO_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="17.3" cy="6.7" r="3.3" fill="#fff" stroke="#4353FF" stroke-width="2.6"/></svg>`;
+  const LOGO_SVG = `<svg viewBox="3 3 18 18" fill="none" stroke="#4353FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.48 11.42A7.5 7.5 0 1 1 12.58 4.52"/><circle cx="17.3" cy="6.7" r="2.6" fill="#4353FF" stroke="none"/></svg>`;
 
   const NAV_DROPDOWNS = [
     {

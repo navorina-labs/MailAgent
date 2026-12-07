@@ -103,8 +103,8 @@ body:not(.app-page) .nav-dropdown-panel {
   box-shadow: 0 12px 32px rgba(15, 17, 21, 0.08);
 }
 body:not(.app-page) .logo { color: var(--ink); }
-body:not(.app-page) .logo-mark { background: var(--blue); }
-body:not(.app-page) .logo-mark :is(svg, path, circle) { stroke: #fff; }
+body:not(.app-page) .logo-mark { background: none; }
+body:not(.app-page) .logo-mark :is(path) { stroke: var(--blue); }
 
 /* ---------- buttons: blue filled primary, white ring for the rest ---------- */
 body:not(.app-page) .btn-primary {
@@ -179,8 +179,9 @@ body:not(.app-page) :is(h1, h2, h3, h4, .section-title, [class*="gradient"]) {
 }
 
 /* logo mark: same tile as the landing header */
-body:not(.app-page) .logo-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--blue); box-shadow: none; }
-body:not(.app-page) .logo-mark svg { width: 17px; height: 17px; }
+body:not(.app-page) .logo-mark { width: 20px; height: 20px; border-radius: 0; background: none; box-shadow: none; }
+body:not(.app-page) .logo-mark svg { width: 20px; height: 20px; }
+body:not(.app-page) :is(.logo, .dash-sidebar__logo) { gap: 8px; }
 
 
 /* ---------- states from styles.css that stayed dark ---------- */
