@@ -1,12 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Mail Agent">
-  <defs>
-    <linearGradient id="mailagent-mark" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#333333" />
-      <stop offset="1" stop-color="#171717" />
-    </linearGradient>
-  </defs>
-  <rect width="180" height="180" rx="52" fill="url(#mailagent-mark)" />
-  <g transform="translate(34 34) scale(4.66667)" fill="none" stroke="#ecfef5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>
+  <rect width="180" height="180" fill="#ffffff" />
+  <g transform="translate(25.660 25.660) scale(5.36170)" fill="none" stroke="#4353FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19.48 11.42A7.5 7.5 0 1 1 12.58 4.52"/><circle cx="17.3" cy="6.7" r="2.6" fill="#4353FF" stroke="none"/>
   </g>
 </svg>

@@ -13,30 +13,30 @@
       gtag("js", new Date());
       gtag("config", "G-41B4KG53D1");
     </script>
-    <title>Mail Agent: temporary inboxes for AI agents and E2E tests</title>
+    <title>Mail Agent: email testing for Playwright, Cypress and AI agents</title>
     <meta
       name="description"
-      content="Temporary inboxes for signup, login, password reset and invite tests. The API waits for the email and returns the OTP or link. MCP, REST, npm."
+      content="An inbox per test run. Mail Agent waits for the signup, login or reset email and returns the OTP or link your test needs next. Playwright, Cypress, MCP."
     />
     <link rel="canonical" href="https://webmailagent.com/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mail Agent" />
     <meta property="og:url" content="https://webmailagent.com/" />
-    <meta property="og:title" content="Mail Agent: temporary inboxes for AI agents and E2E tests" />
+    <meta property="og:title" content="Mail Agent: email testing for Playwright, Cypress and AI agents" />
     <meta
       property="og:description"
-      content="The API waits for the email and returns the OTP or link as agent.primaryAction. MCP, REST, Playwright, Cypress."
+      content="An inbox per test run. The API waits for the email and returns the OTP or link your test needs next."
     />
     <meta property="og:image" content="https://webmailagent.com/logo-512.png" />
     <meta property="og:image:width" content="512" />
     <meta property="og:image:height" content="512" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Mail Agent: temporary inboxes for AI agents and E2E tests" />
+    <meta name="twitter:title" content="Mail Agent: email testing for Playwright, Cypress and AI agents" />
     <meta
       name="twitter:description"
-      content="The API waits for the email and returns the OTP or link as agent.primaryAction."
+      content="An inbox per test run. The API waits for the email and returns the OTP or link your test needs next."
     />
     <meta name="twitter:image" content="https://webmailagent.com/logo-512.png" />
     <script type="application/ld+json">
@@ -48,20 +48,15 @@
             "@id": "https://webmailagent.com/#organization",
             "name": "Mail Agent",
             "url": "https://webmailagent.com/",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://webmailagent.com/logo-512.png",
-              "width": 512,
-              "height": 512
-            },
-            "sameAs": ["https://github.com/navorina-labs/AgentsOS", "https://github.com/navorina-labs/MailAgent"]
+            "logo": { "@type": "ImageObject", "url": "https://webmailagent.com/logo-512.png", "width": 512, "height": 512 },
+            "sameAs": ["https://github.com/navorina-labs/MailAgent"]
           },
           {
             "@type": "WebSite",
             "@id": "https://webmailagent.com/#website",
             "url": "https://webmailagent.com/",
             "name": "Mail Agent",
-            "description": "Temporary inboxes for AI agents and E2E tests.",
+            "description": "Email testing for Playwright, Cypress and AI agents.",
             "publisher": { "@id": "https://webmailagent.com/#organization" }
           },
           {
@@ -71,9 +66,9 @@
             "url": "https://webmailagent.com/",
             "applicationCategory": "DeveloperApplication",
             "operatingSystem": "Cross-platform",
-            "description": "Temporary inboxes for AI agents and E2E tests. Waits for the verification email and returns the OTP, magic link or primary button as agent.primaryAction.",
+            "description": "Temporary inboxes for e2e tests and AI agents. Waits for the verification email and returns the OTP, magic link or primary button.",
             "featureList": [
-              "One inbox per agent run or CI job",
+              "One inbox per test run or CI job",
               "OTP, magic link and primary button extraction",
               "agent.primaryAction with type, value and instruction",
               "Timeout diagnostics with debug URL",
@@ -86,559 +81,366 @@
           {
             "@type": "FAQPage",
             "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Does my app need changes?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. Your app sends email as usual to the Mail Agent address."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What if the email does not arrive?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "The timeout response lists received subjects, the match count, a suggested subjectContains and a debug URL."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I test without sending real email?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. POST /v1/inboxes/:id/simulate injects a test email without SMTP."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How is Pro billed?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Pro is $29 per month. Cancel any time."
-                }
-              }
+              { "@type": "Question", "name": "Does my app need changes?", "acceptedAnswer": { "@type": "Answer", "text": "No. Your app sends email as usual, to the inbox address the test types into the form." } },
+              { "@type": "Question", "name": "What if the email does not arrive?", "acceptedAnswer": { "@type": "Answer", "text": "The timeout response lists what did arrive, how many messages matched, a suggested filter and a debug URL." } },
+              { "@type": "Question", "name": "Can I test without sending real email?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. POST /v1/inboxes/:id/simulate puts a test email in the inbox without SMTP." } },
+              { "@type": "Question", "name": "How is Pro billed?", "acceptedAnswer": { "@type": "Answer", "text": "Pro is $29 per month. Cancel any time." } }
             ]
           }
         ]
       }
     </script>
-    <link rel="icon" href="/favicon.ico?v=20261110-logo-at" sizes="any" />
-    <link rel="icon" href="/favicon.svg?v=20261110-logo-at" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png?v=20261110-logo-at" type="image/png" sizes="32x32" />
-    <link rel="icon" href="/favicon-16.png?v=20261110-logo-at" type="image/png" sizes="16x16" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261110-logo-at" />
-    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="/favicon.ico?v=20261207-arc" sizes="any" />
+    <link rel="icon" href="/favicon.svg?v=20261207-arc" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png?v=20261207-arc" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-16.png?v=20261207-arc" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261207-arc" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/styles.css?v=20261120-demo" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/landing.css?v=20261207-galaxy2" />
   </head>
-  <body data-site="marketing">
-    <div id="site-nav"></div>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
 
-    <main class="landing agentsos-home">
-      <div class="hero-block">
-        <section class="hero hero-split" aria-labelledby="hero-title">
-          <div class="hero-inner site-container">
-            <div class="hero-copy">
-              <div class="pill-badges">
-                <span class="pill-badge">For AI agents and E2E tests</span>
-                <span class="pill-badge">MCP, REST, npm</span>
-              </div>
-              <h1 id="hero-title">Email for the AI agents that test your product</h1>
-              <p class="hero-lead">
-                Temporary inboxes for signup, login, password reset and invite tests.
-                The API waits for the email and returns the OTP or link as <code>agent.primaryAction</code>.
-              </p>
-              <div class="hero-ctas">
-                <a
-                  class="btn btn-primary"
-                  href="/get-key.html"
-                  data-analytics-event="mailagent_key_requested"
-                  data-analytics-surface="hero"
-                >Get a free API key</a>
-                <a
-                  class="btn btn-outline"
-                  href="/term#demo"
-                  data-analytics-event="mailagent_demo_opened"
-                  data-analytics-surface="hero"
-                >Try it, no key</a>
-              </div>
-              <p class="hero-proof">Free plan: 10 inboxes, 60 requests per minute. <a href="/docs/agents.html">Docs</a></p>
-            </div>
+    <a class="ann" href="/term#demo" data-analytics-event="mailagent_demo_opened" data-analytics-surface="announcement">New: run the whole flow on a sample email, no key needed <span>Open the demo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 
-            <div class="agent-map hero-code-demo" aria-label="Mail Agent run">
-              <div class="hero-code-tabs" role="tablist" aria-label="Run step">
-                <button id="hero-tab-context" type="button" role="tab" aria-selected="true" aria-controls="hero-panel-context" tabindex="0">Inbox</button>
-                <button id="hero-tab-marketing" type="button" role="tab" aria-selected="false" aria-controls="hero-panel-marketing" tabindex="-1">Your app</button>
-                <button id="hero-tab-mail" type="button" role="tab" aria-selected="false" aria-controls="hero-panel-mail" tabindex="-1">Result</button>
-              </div>
-              <div class="hero-code-panels">
-                <div id="hero-panel-context" class="hero-code-panel is-active" role="tabpanel" aria-labelledby="hero-tab-context">
-                  <p class="hero-code-label">Create an inbox</p>
-                  <pre><code><span class="code-prompt">›</span> mailagent_create_inbox({
-    service: <em>"auth0"</em>, label: <em>"pr-482"</em>
-  })
-
-<span class="code-ok">✓</span> pr-482-k7f2@inbox.webmailagent.com</code></pre>
-                </div>
-                <div id="hero-panel-marketing" class="hero-code-panel" role="tabpanel" aria-labelledby="hero-tab-marketing" hidden>
-                  <p class="hero-code-label">Submit your form</p>
-                  <pre><code><span class="code-prompt">›</span> page.fill(<em>"#email"</em>, address)
-<span class="code-prompt">›</span> page.click(<em>"text=Create account"</em>)
-
-<span class="code-ok">✓</span> email received in 2.9s</code></pre>
-                </div>
-                <div id="hero-panel-mail" class="hero-code-panel" role="tabpanel" aria-labelledby="hero-tab-mail" hidden>
-                  <p class="hero-code-label">Get primaryAction</p>
-                  <pre><code>"agent": { "primaryAction": {
-  "type": <em>"otp"</em>,
-  "value": <em>"482901"</em>,
-  "instruction": <em>"Enter this code in the
-    verification field on the signup site."</em>
-} }
-
-<span class="code-ok">✓</span> verified, inbox deleted</code></pre>
-                </div>
-              </div>
-              <div class="hero-code-foot"><span>Free plan</span><span>MIT license</span><a href="/docs/">API reference ↗</a></div>
-            </div>
-          </div>
-        </section>
-
-        <div class="platform-role-strip" aria-label="Supported flows">
-          <div class="site-container platform-role-strip-inner">
-            <span>Signup</span><span>Login</span><span>Password reset</span><span>Invites</span><span>2FA codes</span>
-          </div>
-        </div>
+    <header class="nv">
+      <a class="lg" href="/" aria-label="Mail Agent home"><i><svg viewBox="3 3 18 18" fill="none" stroke="#4353FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.48 11.42A7.5 7.5 0 1 1 12.58 4.52"/><circle cx="17.3" cy="6.7" r="2.6" fill="#4353FF" stroke="none"/></svg></i>Mail Agent</a>
+      <nav class="nl" aria-label="Site">
+        <a href="#product">Product</a>
+        <a href="#compare">Compare</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/docs/">Docs</a>
+        <a href="/term">Terminal</a>
+      </nav>
+      <div class="nr">
+        <a class="gh" href="https://github.com/navorina-labs/MailAgent" rel="noopener noreferrer">GitHub</a>
+        <a class="bd bd-s" href="/get-key.html" data-analytics-event="mailagent_key_requested" data-analytics-surface="navigation">Get API key</a>
       </div>
+    </header>
 
-      <section id="integrations" class="page-section agents-catalog-section" aria-labelledby="integrations-title">
-        <div class="site-container">
-          <div class="section-head agents-catalog-head">
-            <p class="section-label">Integrations</p>
-            <h2 id="integrations-title" class="section-title">Works with your agent and test runner</h2>
-            <p class="section-desc">Set <code>MAILAGENT_API_KEY</code>, then install for your client.</p>
+    <main id="main">
+      <section class="hx" aria-labelledby="hero-title">
+        <div class="dots" aria-hidden="true"><canvas class="gx"></canvas></div>
+        <div class="pops" aria-hidden="true">
+          <div class="pop" style="left:17%;top:600px;--d:0s"><span class="pc"><span class="pspin"></span>Waiting for the Acme email</span><span class="pm"></span></div>
+          <div class="pop" style="left:80%;top:570px;--d:5s"><span class="pc"><span class="pok"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>OTP <code>482901</code> in 1.8 s</span><span class="pm"></span></div>
+          <div class="pop" style="left:46%;top:650px;--d:10s"><span class="pc"><span class="pok"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>Magic link found, inbox deleted</span><span class="pm"></span></div>
+        </div>
+        <div class="hi">
+          <span class="kick">Email testing for Playwright, Cypress and coding agents</span>
+          <h1 id="hero-title">The signup email,<br />already read for your test</h1>
+          <p class="hs">An inbox per test run. Mail Agent waits for the email and returns the OTP or link your test types or clicks next. No SMTP container, no regex over HTML.</p>
+          <div class="ha">
+            <a class="bd" href="/get-key.html" data-analytics-event="mailagent_key_requested" data-analytics-surface="hero">Get a free API key</a>
+            <a class="tl" href="/term#demo" data-analytics-event="mailagent_demo_opened" data-analytics-surface="hero">Try it, no key <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
-
-          <div class="agent-catalog-grid">
-            <article class="agent-catalog-card">
-              <div class="agent-catalog-card-top">
-                <span class="agent-glyph" aria-hidden="true">C</span>
-                <span class="agent-status agent-status--live">MCP</span>
-              </div>
-              <figure class="agent-visual agent-visual--context" aria-hidden="true">
-                <div class="agent-workspace">
-                  <div class="agent-workspace-bar"><span class="workspace-dots"><i></i><i></i><i></i></span><code>claude mcp add mailagent</code><span class="workspace-state">ready</span></div>
-                  <div class="agent-workspace-body">
-                    <div class="tui-query"><span>›</span><strong>verify signup on staging</strong><kbd>↵</kbd></div>
-                    <div class="tui-options">
-                      <p class="is-selected"><span>01</span><strong>mailagent_create_inbox</strong><em>run</em></p>
-                      <p><span>02</span><strong>mailagent_verify_signup</strong><em>wait</em></p>
-                      <p><span>03</span><strong>mailagent_diagnose_inbox</strong><em>timeout</em></p>
-                    </div>
-                    <div class="tui-footer"><span>stdio or remote</span><strong>Bearer key</strong></div>
-                  </div>
-                </div>
-              </figure>
-              <div class="agent-catalog-copy">
-                <p class="agent-kicker">MCP server</p>
-                <h3>Claude Code</h3>
-                <p><code>claude mcp add mailagent -e MAILAGENT_API_KEY=ma_… -- npx -y -p @mailagent/mcp@latest mailagent-mcp</code></p>
-              </div>
-              <a class="agent-text-link" href="/docs/agents.html" data-analytics-event="agentsos_agent_selected" data-analytics-agent="mail" data-analytics-surface="integrations" data-analytics-destination="documentation">MCP setup →</a>
-            </article>
-
-            <article class="agent-catalog-card">
-              <div class="agent-catalog-card-top">
-                <span class="agent-glyph" aria-hidden="true">X</span>
-                <span class="agent-status">Plugin</span>
-              </div>
-              <figure class="agent-visual agent-visual--design" aria-hidden="true">
-                <div class="agent-workspace">
-                  <div class="agent-workspace-bar"><span class="workspace-dots"><i></i><i></i><i></i></span><code>codex plugin add mailagent@mailagent</code><span class="workspace-state">added</span></div>
-                  <div class="agent-workspace-body workspace-split">
-                    <div class="workspace-code">
-                      <p><span>01</span><code><b>marketplace</b> add</code></p>
-                      <p><span>02</span><code><b>plugin</b> add</code></p>
-                      <p class="code-added"><span>03</span><code>+ mailagent <em>connected</em></code></p>
-                      <p><span>04</span><code><b>verify</b>(signup)</code></p>
-                    </div>
-                    <div class="workspace-inspector"><small>Plugin</small><p><span>MCP</span><b>on</b></p><p><span>Skill</span><b>on</b></p><p><span>Key</span><b>env</b></p></div>
-                  </div>
-                </div>
-              </figure>
-              <div class="agent-catalog-copy">
-                <p class="agent-kicker">Plugin</p>
-                <h3>Codex</h3>
-                <p><code>codex plugin marketplace add navorina-labs/MailAgent</code><br /><code>codex plugin add mailagent@mailagent</code></p>
-              </div>
-              <a class="agent-text-link" href="/docs/codex.html" data-analytics-event="agentsos_agent_selected" data-analytics-agent="mail" data-analytics-surface="integrations" data-analytics-destination="documentation">Codex guide →</a>
-            </article>
-
-            <article class="agent-catalog-card">
-              <div class="agent-catalog-card-top">
-                <span class="agent-glyph" aria-hidden="true">Cu</span>
-                <span class="agent-status agent-status--live">MCP</span>
-              </div>
-              <figure class="agent-visual agent-visual--marketing" aria-hidden="true">
-                <div class="agent-workspace">
-                  <div class="agent-workspace-bar"><span class="workspace-dots"><i></i><i></i><i></i></span><code>.cursor/mcp.json</code><span class="workspace-state">local</span></div>
-                  <div class="agent-workspace-body">
-                    <div class="tui-bento">
-                      <div class="tui-bento-main">
-                        <span>Free inboxes</span><strong>10</strong>
-                        <svg class="tui-sparkline" viewBox="0 0 140 32" preserveAspectRatio="none" aria-hidden="true">
-                          <path class="tui-sparkline-area" d="M2 27 L24 25 L42 26 L62 20 L80 22 L100 13 L119 15 L138 5 L138 31 L2 31 Z" />
-                          <path class="tui-sparkline-line" d="M2 27 L24 25 L42 26 L62 20 L80 22 L100 13 L119 15 L138 5" />
-                          <circle cx="138" cy="5" r="2.5" />
-                        </svg>
-                      </div>
-                      <div><span>Req/min</span><strong>60</strong></div>
-                      <div><span>SMTP</span><strong>none</strong></div>
-                      <div class="tui-bento-wide"><span>Extracts OTP, link, button</span><strong>3/3</strong></div>
-                    </div>
-                  </div>
-                </div>
-              </figure>
-              <div class="agent-catalog-copy">
-                <p class="agent-kicker">MCP config</p>
-                <h3>Cursor and other agents</h3>
-                <p>In <code>.cursor/mcp.json</code>: <code>npx -y -p @mailagent/mcp@latest mailagent-mcp</code><br />Skill: <code>npx skills add navorina-labs/MailAgent --skill mailagent</code></p>
-              </div>
-              <a class="agent-text-link" href="/docs/agent-skills.html" data-analytics-event="agentsos_agent_selected" data-analytics-agent="mail" data-analytics-surface="integrations" data-analytics-destination="documentation">Agent Skills →</a>
-            </article>
-
-            <article class="agent-catalog-card">
-              <div class="agent-catalog-card-top">
-                <span class="agent-glyph" aria-hidden="true">P</span>
-                <span class="agent-status">npm</span>
-              </div>
-              <figure class="agent-visual agent-visual--safety" aria-hidden="true">
-                <div class="agent-workspace">
-                  <div class="agent-workspace-bar"><span class="workspace-dots"><i></i><i></i><i></i></span><code>npx playwright test signup</code><span class="workspace-state">passed</span></div>
-                  <div class="agent-workspace-body">
-                    <div class="tui-steps">
-                      <p><i>✓</i><span><strong>Create inbox</strong><small>one per worker</small></span><b>done</b></p>
-                      <p><i>✓</i><span><strong>Fill signup form</strong><small>staging.acme.dev</small></span><b>done</b></p>
-                      <p class="is-current"><i>03</i><span><strong>Wait and extract</strong><small>OTP 482901</small></span><b>passed</b></p>
-                    </div>
-                  </div>
-                </div>
-              </figure>
-              <div class="agent-catalog-copy">
-                <p class="agent-kicker">npm</p>
-                <h3>Playwright and Cypress</h3>
-                <p><code>npm i @mailagent/agent @mailagent/qa</code><br />Starters: <a href="https://github.com/navorina-labs/MailAgent/tree/main/examples/qa-pilot-starter" rel="noopener noreferrer">Playwright</a>, <a href="https://github.com/navorina-labs/MailAgent/tree/main/examples/qa-pilot-cypress-starter" rel="noopener noreferrer">Cypress</a></p>
-              </div>
-              <a class="agent-text-link" href="/docs/qa.html" data-analytics-event="agentsos_agent_selected" data-analytics-agent="mail" data-analytics-surface="integrations" data-analytics-destination="documentation">QA guide →</a>
-            </article>
-
-            <article id="mail-agent" class="agent-catalog-card agent-catalog-card--live agent-catalog-card--featured">
-              <div class="agent-catalog-card-top">
-                <span class="agent-glyph" aria-hidden="true">@</span>
-                <span class="agent-status agent-status--live">CI</span>
-              </div>
-              <figure class="agent-visual agent-visual--mail" aria-hidden="true">
-                <div class="agent-workspace">
-                  <div class="agent-workspace-bar"><span class="workspace-dots"><i></i><i></i><i></i></span><code>label: ci-$GITHUB_RUN_ID</code><span class="workspace-state">live</span></div>
-                  <div class="agent-workspace-body">
-                    <div class="workspace-code">
-                      <p><span>01</span><code><b>const</b> inbox = <b>await</b> mail.createInbox()</code></p>
-                      <p><span>02</span><code><b>const</b> v = <b>await</b> mail.waitForVerification(inbox.id)</code></p>
-                      <p><span>03</span><code>expect(v.otp).toBeDefined()</code></p>
-                    </div>
-                    <div class="workspace-mail-result"><span class="mail-result-icon">@</span><div><small>verification received</small><strong>OTP 482 901</strong></div><b>1.8s</b></div>
-                  </div>
-                </div>
-              </figure>
-              <div class="agent-catalog-copy">
-                <p class="agent-kicker">GitHub Actions</p>
-                <h3>CI</h3>
-                <p>Store <code>MAILAGENT_API_KEY</code> as a secret. Use one inbox label per job.</p>
-              </div>
-              <div class="agent-catalog-actions">
-                <a class="btn btn-primary" href="/get-key.html" data-analytics-event="mailagent_key_requested" data-analytics-surface="integrations">Get a free API key</a>
-                <a class="agent-text-link" href="/docs/autotests.html" data-analytics-event="agentsos_agent_selected" data-analytics-agent="mail" data-analytics-surface="integrations" data-analytics-destination="documentation">Autotests guide →</a>
-              </div>
-            </article>
+          <p class="hn">Free plan with 10 inboxes. No card.</p>
+        </div>
+        <div class="lgs">
+          <div class="lgv">
+            <ul class="lgt" aria-label="Works with"><li><img src="/img/logos/playwright.svg" alt="" width="20" height="20" />Playwright</li><li><img src="/img/logos/cypress.svg" alt="" width="20" height="20" />Cypress</li><li><img src="/img/logos/github.svg" alt="" width="20" height="20" />GitHub Actions</li><li><img src="/img/logos/claude-ai.svg" alt="" width="20" height="20" />Claude Code</li><li><img src="/img/logos/openai.svg" alt="" width="20" height="20" />Codex</li><li><img src="/img/logos/cursor.svg" alt="" width="20" height="20" />Cursor</li><li><img src="/img/logos/python.svg" alt="" width="20" height="20" />Python</li><li><img src="/img/logos/nodejs.svg" alt="" width="20" height="20" />Node.js</li></ul>
+            <ul class="lgt" aria-hidden="true"><li><img src="/img/logos/playwright.svg" alt="" width="20" height="20" />Playwright</li><li><img src="/img/logos/cypress.svg" alt="" width="20" height="20" />Cypress</li><li><img src="/img/logos/github.svg" alt="" width="20" height="20" />GitHub Actions</li><li><img src="/img/logos/claude-ai.svg" alt="" width="20" height="20" />Claude Code</li><li><img src="/img/logos/openai.svg" alt="" width="20" height="20" />Codex</li><li><img src="/img/logos/cursor.svg" alt="" width="20" height="20" />Cursor</li><li><img src="/img/logos/python.svg" alt="" width="20" height="20" />Python</li><li><img src="/img/logos/nodejs.svg" alt="" width="20" height="20" />Node.js</li></ul>
           </div>
         </div>
       </section>
 
-      <section id="how" class="page-section agentsos-workflow" aria-labelledby="how-title">
-        <div class="site-container">
-          <div class="section-head">
-            <p class="section-label">How it works</p>
-            <h2 id="how-title" class="section-title">Three API calls</h2>
+      <section class="st" aria-labelledby="st-title">
+        <h2 class="h2" id="st-title">Email steps that behave in CI. <span class="in">One inbox per job, so parallel runs never read each other's mail.</span></h2>
+        <ul class="sts">
+          <li><b>1</b><span>call waits for the email and returns the next step</span></li>
+          <li><b>0</b><span>SMTP containers in CI when you simulate the email</span></li>
+          <li><b>10</b><span>free inboxes, every API, MCP and SDK feature</span></li>
+        </ul>
+      </section>
+
+      <section class="wk" id="product" aria-labelledby="wk-title">
+        <h2 class="h2" id="wk-title">Three calls<span class="in">from a new inbox to a verified signup</span></h2>
+
+        <div class="grp">
+          <input class="vh r1" type="radio" name="g1" id="g1-1" checked /><input class="vh r2" type="radio" name="g1" id="g1-2" /><input class="vh r3" type="radio" name="g1" id="g1-3" />
+          <div class="gn"><b>In your tests</b><div class="gt"><label class="l1" for="g1-1">Playwright</label><label class="l2" for="g1-2">Cypress</label><label class="l3" for="g1-3">GitHub Actions</label></div></div>
+          <div class="gc">
+            <div class="sv v1">
+              <h3>The test types the code it got back</h3>
+              <div class="pan">
+                <p class="pt"><b>Create an inbox, submit your form, wait.</b> The SDK returns the OTP or the link. Your test never opens a mailbox.<br /><a class="tl" href="/docs/qa.html" data-analytics-event="agentsos_agent_selected" data-analytics-agent="mail" data-analytics-surface="product" data-analytics-destination="documentation">QA guide <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+                <div class="mk"><div class="mkh"><b>signup.spec.ts</b><span>@mailagent/qa</span></div><div class="mkb">
+                  <p class="ln" style="--d:0"><span class="k">test</span>(<span class="s">"signup"</span>, <span class="k">async</span> ({ page, mail, testInbox }) =&gt; {</p>
+                  <p class="ln" style="--d:1">  <span class="k">await</span> page.<span class="fn">goto</span>(signupUrl);</p>
+                  <p class="ln" style="--d:2">  <span class="k">await</span> page.<span class="fn">getByLabel</span>(<span class="s">"Email"</span>).<span class="fn">fill</span>(testInbox.address);</p>
+                  <p class="ln" style="--d:3">  <span class="k">await</span> page.<span class="fn">getByRole</span>(<span class="s">"button"</span>).<span class="fn">click</span>();</p>
+                  <p class="ln" style="--d:4">  <span class="k">const</span> v = <span class="k">await</span> mail.<span class="fn">waitForVerification</span>(testInbox.id);</p>
+                  <p class="ln" style="--d:5">  <span class="k">await</span> page.<span class="fn">getByLabel</span>(<span class="s">"Code"</span>).<span class="fn">fill</span>(v.otp);</p>
+                  <p class="ln" style="--d:6">});</p>
+                  <div class="res ln" style="--d:8"><b>1 passed</b> signup verified<code>otp 482901</code></div>
+                </div></div>
+              </div>
+            </div>
+            <div class="sv v2">
+              <h3>Same flow as a Cypress task</h3>
+              <div class="pan">
+                <p class="pt"><b>Tasks run in Node, so the key stays out of the browser.</b> The starter repo has the config, copy it and run.<br /><a class="tl" href="https://github.com/navorina-labs/MailAgent/tree/main/examples/qa-pilot-cypress-starter" rel="noopener noreferrer">Cypress starter <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+                <div class="mk"><div class="mkh"><b>signup.cy.ts</b><span>@mailagent/qa/cypress</span></div><div class="mkb">
+                  <p class="ln" style="--d:0">cy.<span class="fn">task</span>(<span class="s">"mailagentCreateInbox"</span>, { service: <span class="s">"auth0"</span> })</p>
+                  <p class="ln" style="--d:1">  .<span class="fn">then</span>((inbox) =&gt; {</p>
+                  <p class="ln" style="--d:2">    cy.<span class="fn">get</span>(<span class="s">"[type=email]"</span>).<span class="fn">type</span>(inbox.address);</p>
+                  <p class="ln" style="--d:3">    cy.<span class="fn">get</span>(<span class="s">"button[type=submit]"</span>).<span class="fn">click</span>();</p>
+                  <p class="ln" style="--d:4">    cy.<span class="fn">task</span>(<span class="s">"mailagentWaitVerification"</span>, { inboxId: inbox.id })</p>
+                  <p class="ln" style="--d:5">      .<span class="fn">then</span>((v) =&gt; cy.<span class="fn">get</span>(<span class="s">"[name=code]"</span>).<span class="fn">type</span>(v.otp));</p>
+                  <p class="ln" style="--d:6">  });</p>
+                  <div class="res ln" style="--d:8"><b>1 passing</b> register flow<code>otp 731044</code></div>
+                </div></div>
+              </div>
+            </div>
+            <div class="sv v3">
+              <h3>One secret and one label per job</h3>
+              <div class="pan">
+                <p class="pt"><b>Store the key as a CI secret.</b> Each job labels its inboxes with the run id, and cleanup removes only its own.<br /><a class="tl" href="/docs/autotests.html" data-analytics-event="agentsos_agent_selected" data-analytics-agent="mail" data-analytics-surface="product" data-analytics-destination="documentation">Autotests guide <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+                <div class="mk"><div class="mkh"><b>.github/workflows/e2e.yml</b><span>GitHub Actions</span></div><div class="mkb">
+                  <p class="ln" style="--d:0"><span class="k">- name:</span> e2e</p>
+                  <p class="ln" style="--d:1">  <span class="k">run:</span> npx playwright test</p>
+                  <p class="ln" style="--d:2">  <span class="k">env:</span></p>
+                  <p class="ln" style="--d:3">    MAILAGENT_API_KEY: <span class="s">${{ secrets.MAILAGENT_API_KEY }}</span></p>
+                  <p class="ln" style="--d:4">    GITHUB_RUN_ID: <span class="s">${{ github.run_id }}</span></p>
+                  <p class="ln" style="--d:5"><span class="cm"># 4 workers, 4 inboxes, label ci-$GITHUB_RUN_ID</span></p>
+                  <div class="res ln" style="--d:7"><b>e2e passed</b> 12 tests in 4 workers<code>ci-8812</code></div>
+                </div></div>
+              </div>
+            </div>
           </div>
-          <div class="steps landing-steps">
-            <article class="step">
-              <div class="step-meta"><span class="step-num">01</span><span class="step-label">Inbox</span></div>
-              <h3>Create an inbox</h3>
-              <p><code>mailagent_create_inbox</code> returns a unique address for the run.</p>
-            </article>
-            <article class="step">
-              <div class="step-meta"><span class="step-num">02</span><span class="step-label">Your app</span></div>
-              <h3>Submit your form</h3>
-              <p>The agent enters the address in your signup, login, reset or invite form.</p>
-            </article>
-            <article class="step">
-              <div class="step-meta"><span class="step-num">03</span><span class="step-label">Result</span></div>
-              <h3>Get the action</h3>
-              <p><code>mailagent_verify_signup</code> waits for the email and returns <code>agent.primaryAction</code>.</p>
-            </article>
+        </div>
+
+        <div class="grp">
+          <input class="vh r1" type="radio" name="g2" id="g2-1" checked /><input class="vh r2" type="radio" name="g2" id="g2-2" /><input class="vh r3" type="radio" name="g2" id="g2-3" />
+          <div class="gn"><b>For coding agents</b><div class="gt"><label class="l1" for="g2-1">Claude Code</label><label class="l2" for="g2-2">Codex</label><label class="l3" for="g2-3">Cursor</label></div></div>
+          <div class="gc">
+            <div class="sv v1">
+              <h3>Ask the agent to check signup on staging</h3>
+              <div class="pan">
+                <p class="pt"><b>The MCP server gives the agent an inbox and the next step.</b> It gets the code with an instruction, not a raw email to parse.<br /><a class="tl" href="/docs/agents.html" data-analytics-event="agentsos_agent_selected" data-analytics-agent="mail" data-analytics-surface="product" data-analytics-destination="documentation">MCP setup <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+                <div class="mk"><div class="mkh"><b>Claude Code</b><span>claude mcp add mailagent</span></div><div class="mkb ch">
+                  <p class="me ln" style="--d:0">verify signup on staging</p>
+                  <div class="tc ln" style="--d:2"><i class="dt"></i><code>mailagent_create_inbox</code><em>pr-482-k7f2@inbox…</em></div>
+                  <div class="tc ln" style="--d:4"><i class="dt"></i><code>mailagent_verify_signup</code><em>magic_link, 2.1 s</em></div>
+                  <p class="ag ln" style="--d:6">Signup works. I opened the confirm link from the Acme email and the account is active.</p>
+                </div></div>
+              </div>
+            </div>
+            <div class="sv v2">
+              <h3>Install the plugin, the agent finds the tools</h3>
+              <div class="pan">
+                <p class="pt"><b>One plugin brings the MCP server and the skill.</b> The key comes from your environment, never from the chat.<br /><a class="tl" href="/docs/codex.html" data-analytics-event="agentsos_agent_selected" data-analytics-agent="mail" data-analytics-surface="product" data-analytics-destination="documentation">Codex guide <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+                <div class="mk"><div class="mkh"><b>Terminal</b><span>codex</span></div><div class="mkb">
+                  <p class="ln" style="--d:0"><span class="cm">$</span> codex plugin marketplace add navorina-labs/MailAgent</p>
+                  <p class="ln" style="--d:1"><span class="cm">$</span> codex plugin add mailagent@mailagent</p>
+                  <p class="ln" style="--d:3"><span class="s">+ mailagent connected</span>  MCP on, skill on, key from env</p>
+                  <p class="ln" style="--d:5"><span class="cm">&gt;</span> check the password reset email on staging</p>
+                  <div class="res ln" style="--d:7"><b>reset link</b> opened, new password set<code>2.4 s</code></div>
+                </div></div>
+              </div>
+            </div>
+            <div class="sv v3">
+              <h3>Any MCP client, one config block</h3>
+              <div class="pan">
+                <p class="pt"><b>stdio or remote, the same tools.</b> Add the agent skill so the agent knows when to call them.<br /><a class="tl" href="/docs/agent-skills.html" data-analytics-event="agentsos_agent_selected" data-analytics-agent="mail" data-analytics-surface="product" data-analytics-destination="documentation">Agent skills <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+                <div class="mk"><div class="mkh"><b>.cursor/mcp.json</b><span>Cursor</span></div><div class="mkb">
+                  <p class="ln" style="--d:0">{ <span class="s">"mcpServers"</span>: {</p>
+                  <p class="ln" style="--d:1">  <span class="s">"mailagent"</span>: {</p>
+                  <p class="ln" style="--d:2">    <span class="s">"command"</span>: <span class="s">"npx"</span>,</p>
+                  <p class="ln" style="--d:3">    <span class="s">"args"</span>: [<span class="s">"-y"</span>, <span class="s">"-p"</span>, <span class="s">"@mailagent/mcp@latest"</span>, <span class="s">"mailagent-mcp"</span>]</p>
+                  <p class="ln" style="--d:4">} } }</p>
+                  <p class="ln" style="--d:6"><span class="cm">$</span> npx skills add navorina-labs/MailAgent --skill mailagent</p>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grp">
+          <input class="vh r1" type="radio" name="g3" id="g3-1" checked /><input class="vh r2" type="radio" name="g3" id="g3-2" />
+          <div class="gn"><b>When it breaks</b><div class="gt"><label class="l1" for="g3-1">Timeout details</label><label class="l2" for="g3-2">Simulate</label></div></div>
+          <div class="gc">
+            <div class="sv v1">
+              <h3>A timeout that says what did arrive</h3>
+              <div class="pan">
+                <p class="pt"><b>No more "email not found".</b> The response lists the subjects that came in, how many matched your filter and a debug page for the inbox.<br /><a class="tl" href="/docs/qa-troubleshooting.html" data-analytics-event="agentsos_agent_selected" data-analytics-agent="mail" data-analytics-surface="product" data-analytics-destination="documentation">Troubleshooting <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+                <div class="mk"><div class="mkh"><b>Timeout response</b><span>shortened</span></div><div class="mkb">
+                  <p class="ln" style="--d:0">{ <span class="s">"status"</span>: <span class="s">"timeout"</span>,</p>
+                  <p class="ln" style="--d:1">  <span class="s">"messages"</span>: [{ <span class="s">"subject"</span>: <span class="s">"Welcome to Acme"</span> }],</p>
+                  <p class="ln" style="--d:2">  <span class="s">"matchingCount"</span>: <span class="n">0</span>,</p>
+                  <p class="ln" style="--d:3">  <span class="s">"troubleshooting"</span>: [<span class="s">"No subject contains 'verify'"</span>],</p>
+                  <p class="ln" style="--d:4">  <span class="s">"debugUiUrl"</span>: <span class="s">"https://webmailagent.com/debug.html?inbox=…"</span> }</p>
+                  <div class="res w ln" style="--d:6"><b>Hint</b> try subjectContains: "Welcome"<code>1 message</code></div>
+                </div></div>
+              </div>
+            </div>
+            <div class="sv v2">
+              <h3>Test the parsing without sending mail</h3>
+              <div class="pan">
+                <p class="pt"><b>Simulate puts a test email in the inbox.</b> Useful on the first day, before staging sends real mail, and for CI on forks without secrets.<br /><a class="tl" href="/docs/" data-analytics-event="agentsos_agent_selected" data-analytics-agent="mail" data-analytics-surface="product" data-analytics-destination="documentation">API reference <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+                <div class="mk"><div class="mkh"><b>Terminal</b><span>REST</span></div><div class="mkb">
+                  <p class="ln" style="--d:0"><span class="cm">$</span> curl -X POST …/v1/inboxes/$ID/simulate \</p>
+                  <p class="ln" style="--d:1">    -d <span class="s">'{"scenario":"magic_link"}'</span></p>
+                  <p class="ln" style="--d:3">{ <span class="s">"primaryLink"</span>: <span class="s">"https://staging.acme.dev/verify?…"</span>,</p>
+                  <p class="ln" style="--d:4">  <span class="s">"agent"</span>: { <span class="s">"primaryAction"</span>: { <span class="s">"type"</span>: <span class="s">"magic_link"</span> } } }</p>
+                  <div class="res ln" style="--d:6"><b>No SMTP</b> parsed the same way as real mail<code>0.3 s</code></div>
+                </div></div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="page-section mail-spotlight" aria-labelledby="code-title">
-        <div class="site-container mail-spotlight-grid">
+      <section class="tr" id="trust" aria-labelledby="tr-title">
+        <div class="cfg">
           <div>
-            <p class="section-label">Response</p>
-            <h2 id="code-title" class="section-title">Structured result for the agent</h2>
-            <p class="section-desc">
-              <code>primaryAction</code> has type, value and instruction. On timeout, the response
-              lists received subjects, the match count and a debug URL.
-            </p>
-            <div class="hero-ctas">
-              <a class="btn btn-primary" href="/docs/agents.html" data-analytics-event="agentsos_agent_selected" data-analytics-agent="mail" data-analytics-surface="spotlight" data-analytics-destination="documentation">MCP tools</a>
-              <a class="btn btn-outline" href="/docs/" data-analytics-event="agentsos_agent_selected" data-analytics-agent="mail" data-analytics-surface="spotlight" data-analytics-destination="documentation">REST reference</a>
-            </div>
+            <h2 class="h2" id="tr-title">Safe to put in CI.<span class="in">Built for apps you own.</span></h2>
+            <ul class="cpt">
+              <li><b>Inboxes expire after the run</b><span>Default lifetime is 30 minutes. Delete on success with one flag.</span></li>
+              <li><b>Keys are shown once and masked after</b><span>Lost a key? One email link replaces it and moves your inboxes.</span></li>
+              <li><b>Signed webhooks</b><span>Every callback carries an HMAC signature you can check.</span></li>
+            </ul>
+            <a class="tl" href="/docs/security.html">Security details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
-          <div class="code-panel mail-spotlight-code" aria-label="mailagent_verify_signup example">
-            <div class="code-body">
-              <pre><code><span class="t-kw">await</span> <span class="t-fn">mailagent_verify_signup</span>({
-  <span class="t-key">inboxId</span>,
-  <span class="t-key">flow</span>: <span class="t-str">"signup"</span>,
-  <span class="t-key">deleteAfterSuccess</span>: <span class="t-str">true</span>
-});
-
-<span class="t-cm">// response</span>
-{ <span class="t-key">"status"</span>: <span class="t-str">"verified"</span>,
-  <span class="t-key">"agent"</span>: { <span class="t-key">"primaryAction"</span>: {
-    <span class="t-key">"type"</span>: <span class="t-str">"otp"</span>, <span class="t-key">"value"</span>: <span class="t-str">"482901"</span> } } }</code></pre>
-            </div>
+          <div class="mk">
+            <div class="mkh"><b>Usage policy</b><span>checked every hour</span></div>
+            <ul class="cfl">
+              <li style="--d:0"><span class="ic ok"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Your signup, login, reset and invite flows</b>Staging or production, on apps you own or may test</div><em>ok</em></li>
+              <li style="--d:1"><span class="ic ok"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><b>Agents testing your product</b>Claude Code, Codex, Cursor over MCP</div><em>ok</em></li>
+              <li style="--d:2"><span class="ic no"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><b>Bulk signups on other people's sites</b>Many senders in an hour suspend a Free team</div><em>revoked</em></li>
+              <li style="--d:3"><span class="ic no"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><b>CAPTCHA bypass</b>Turn CAPTCHA off in your staging instead</div><em>no</em></li>
+              <li style="--d:4"><span class="ic no"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><b>Personal email or bulk outbound</b>Inbound testing only</div><em>no</em></li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section id="compare" class="page-section" aria-labelledby="compare-title">
-        <div class="site-container">
-          <div class="section-head">
-            <p class="section-label">Comparison</p>
-            <h2 id="compare-title" class="section-title">Mail Agent and other tools</h2>
-          </div>
-          <div class="agentsos-proof-grid">
-            <article class="feature-card">
-              <div class="proof-card-meta"><span>01</span><strong>primaryAction</strong></div>
-              <div class="proof-card-copy"><h3>Next action</h3>
-              <p>Type, value and instruction in one field.</p></div>
-            </article>
-            <article class="feature-card">
-              <div class="proof-card-meta"><span>02</span><strong>diagnose</strong></div>
-              <div class="proof-card-copy"><h3>Timeout details</h3>
-              <p>Received subjects, match count, debug URL.</p></div>
-            </article>
-            <article class="feature-card">
-              <div class="proof-card-meta"><span>03</span><strong>MCP</strong></div>
-              <div class="proof-card-copy"><h3>MCP server</h3>
-              <p>stdio and remote, Codex plugin, agent skill.</p></div>
-            </article>
-            <article class="feature-card">
-              <div class="proof-card-meta"><span>04</span><strong>simulate</strong></div>
-              <div class="proof-card-copy"><h3>No SMTP in CI</h3>
-              <p>Inject a test email with one API call.</p></div>
-            </article>
-          </div>
-          <div class="table-scroll" style="margin-top: 32px">
-            <table class="compare-table">
-              <caption class="sr-only">Mail Agent compared with Mailpit, MailHog, Mailosaur, MailSlurp and Mailtrap</caption>
-              <thead>
-                <tr><th scope="col">Feature</th><th scope="col">Mail Agent</th><th scope="col">Mailpit, MailHog</th><th scope="col">Mailosaur, MailSlurp, Mailtrap</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Next action for the agent</td><td class="compare-yes">primaryAction</td><td>No</td><td>Code and link extraction</td></tr>
-                <tr><td>Timeout diagnostics</td><td class="compare-yes">Yes, with debug URL</td><td>No</td><td>Timeout error</td></tr>
-                <tr><td>MCP server</td><td class="compare-yes">Yes</td><td>No</td><td>Varies by vendor</td></tr>
-                <tr><td>Test without SMTP</td><td class="compare-yes">simulate</td><td>Needs SMTP</td><td>Needs SMTP</td></tr>
-                <tr><td>Staging and production senders</td><td class="compare-yes">Yes</td><td>Local only</td><td>Yes</td></tr>
-                <tr><td>Starting price</td><td class="compare-yes">Free, or self-host</td><td>Free, self-hosted</td><td>Paid, free tiers vary</td></tr>
-              </tbody>
-            </table>
-          </div>
+      <section class="cmp" id="compare" aria-labelledby="cmp-title">
+        <h2 class="h2" id="cmp-title">Next to the tools<span class="in">you might use today</span></h2>
+        <div class="tbw">
+          <table class="tb">
+            <thead><tr><th scope="col"><span class="vh">Feature</span></th><th scope="col" class="me">Mail Agent</th><th scope="col">Mailpit, MailHog</th><th scope="col">Mailosaur, MailSlurp, Mailtrap</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">What the test gets</th><td class="me">The next step: OTP, link or button</td><td>The raw message</td><td>Code and link extraction</td></tr>
+              <tr><th scope="row">When nothing arrives</th><td class="me">What did arrive, match count, debug URL</td><td>Nothing</td><td>A timeout error</td></tr>
+              <tr><th scope="row">Coding agents</th><td class="me">MCP server, Codex plugin, skill</td><td>No</td><td>Varies by vendor</td></tr>
+              <tr><th scope="row">Test without SMTP</th><td class="me">Simulate</td><td>Needs SMTP</td><td>Needs SMTP</td></tr>
+              <tr><th scope="row">Runs where</th><td class="me">Hosted, or your Cloudflare account</td><td>Local only</td><td>Hosted</td></tr>
+              <tr><th scope="row">Starts at</th><td class="me">Free</td><td>Free, self-hosted</td><td>Paid, free tiers vary</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
-      <section id="pricing" class="page-section agentsos-workflow" aria-labelledby="pricing-title" data-analytics-view="mailagent_pricing_viewed" data-analytics-surface="pricing">
-        <div class="site-container">
-          <div class="section-head">
-            <p class="section-label">Pricing</p>
-            <h2 id="pricing-title" class="section-title">Plans</h2>
-            <p class="section-desc">Limits are per account. Emails count inbound and outbound, the counter resets monthly.</p>
-          </div>
-          <div class="steps landing-steps">
-            <article class="step">
-              <div class="step-meta"><span class="step-num">$0</span><span class="step-label">Free</span></div>
-              <h3>10 inboxes, 60 req/min</h3>
-              <p>500 emails/month. All API, MCP and SDK features.</p>
-            </article>
-            <article class="step">
-              <div class="step-meta"><span class="step-num">$29</span><span class="step-label">Pro, monthly</span></div>
-              <h3>100 inboxes, 300 req/min</h3>
-              <p>5000 emails/month. Same features, cancel any time.</p>
-            </article>
-            <article class="step">
-              <div class="step-meta"><span class="step-num">MIT</span><span class="step-label">Self-host</span></div>
-              <h3>Your Cloudflare account</h3>
-              <p>Same API and MCP tools. <a href="/docs/integrate.html">Self-host guide</a></p>
-            </article>
-          </div>
-          <div class="hero-ctas" style="margin-top: 32px; justify-content: center">
-            <a class="btn btn-primary" href="/get-key.html" data-analytics-event="mailagent_key_requested" data-analytics-surface="pricing">Get a free API key</a>
-            <a class="btn btn-outline" href="#pilot" data-billing-off data-analytics-event="mailagent_pilot_requested" data-analytics-surface="pricing">Request Pro</a>
-            <a class="btn btn-outline" href="/upgrade.html" data-billing-on hidden>Upgrade to Pro</a>
-          </div>
-        </div>
+      <section class="pr" id="pricing" aria-labelledby="pr-title" data-analytics-view="mailagent_pricing_viewed" data-analytics-surface="pricing">
+        <h2 class="h2" id="pr-title">Start free.<span class="in">Pay when the suite grows.</span></h2>
+        <ul class="pls">
+          <li class="pl">
+            <span class="pn">Free</span><span class="pd">For one project and its CI</span>
+            <p class="pp"><b>$0</b>a month</p>
+            <ul>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>10 inboxes, 60 requests a minute</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>500 emails a month</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Every API, MCP and SDK feature</li>
+            </ul>
+            <a class="bd" href="/get-key.html" data-analytics-event="mailagent_key_requested" data-analytics-surface="pricing">Get a free API key</a>
+          </li>
+          <li class="pl pop2">
+            <span class="pn">Pro</span><span class="pd">For a team with parallel CI</span>
+            <p class="pp"><b>$29</b>a month</p>
+            <ul>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>100 inboxes, 300 requests a minute</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>5,000 emails a month</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Same key, cancel any time</li>
+            </ul>
+            <a class="bo" href="#pilot" data-billing-off data-analytics-event="mailagent_pilot_requested" data-analytics-surface="pricing">Request Pro</a>
+            <a class="bo" href="/upgrade.html" data-billing-on hidden>Upgrade to Pro</a>
+          </li>
+          <li class="pl">
+            <span class="pn">Self-host</span><span class="pd">On your Cloudflare account</span>
+            <p class="pp"><b>MIT</b>license</p>
+            <ul>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Same API and MCP tools</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Your domain, your data</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Limits set by your own plan</li>
+            </ul>
+            <a class="bo" href="/docs/integrate.html" data-analytics-event="agentsos_agent_selected" data-analytics-agent="mail" data-analytics-surface="pricing" data-analytics-destination="self_host">Self-host guide</a>
+          </li>
+        </ul>
+        <p class="fnote">Limits are per account. Emails count inbound and outbound, the counter resets every month. Card payments are being set up, until then Pro is turned on by request.</p>
       </section>
 
-      <section id="pilot" class="page-section mail-spotlight pilot-section" aria-labelledby="pilot-title">
-        <div class="site-container mail-spotlight-grid">
+      <section class="pi" id="pilot" aria-labelledby="pilot-title">
+        <div class="pig">
           <div>
-            <p class="section-label">Pilot</p>
-            <h2 id="pilot-title" class="section-title">Become a pilot</h2>
-            <p class="section-desc">Pro limits during the pilot and help with the first flow.</p>
-            <p class="section-desc pilot-alt">Or email <a href="mailto:hello@webmailagent.com?subject=Mail%20Agent%20pilot">hello@webmailagent.com</a></p>
+            <h2 class="h2" id="pilot-title">Become a pilot.<span class="in">Pro limits and help with your first flow.</span></h2>
+            <p class="sub">Tell us which flow to start with. We reply within a day and can send the pull request for your test.</p>
+            <a class="tl" href="mailto:hello@webmailagent.com?subject=Mail%20Agent%20pilot" data-analytics-event="mailagent_pilot_requested" data-analytics-surface="pilot_email">Or write to hello@webmailagent.com</a>
           </div>
-          <form class="pilot-form" id="pilot-form" action="https://api.webmailagent.com/v1/pilot-requests" method="post" novalidate>
-            <div class="pilot-row">
-              <label for="pilot-email">Work email</label>
-              <input id="pilot-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@company.com" />
+          <form class="pf-form" id="pilot-form" action="https://api.webmailagent.com/v1/pilot-requests" method="post" novalidate>
+            <div class="pf-row"><label for="pilot-email">Work email</label><input id="pilot-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@company.com" /></div>
+            <div class="pf-two">
+              <div class="pf-row"><label for="pilot-company">Company</label><input id="pilot-company" name="company" type="text" autocomplete="organization" maxlength="120" /></div>
+              <div class="pf-row"><label for="pilot-url">Product URL</label><input id="pilot-url" name="productUrl" type="url" inputmode="url" maxlength="300" placeholder="https://" /></div>
             </div>
-            <div class="pilot-grid">
-              <div class="pilot-row">
-                <label for="pilot-company">Company</label>
-                <input id="pilot-company" name="company" type="text" autocomplete="organization" maxlength="120" />
-              </div>
-              <div class="pilot-row">
-                <label for="pilot-url">Product URL</label>
-                <input id="pilot-url" name="productUrl" type="url" inputmode="url" maxlength="300" placeholder="https://" />
-              </div>
-            </div>
-            <fieldset class="pilot-row pilot-flows">
+            <fieldset>
               <legend>Flows to test</legend>
-              <label><input type="checkbox" name="flows" value="signup" /> Signup</label>
-              <label><input type="checkbox" name="flows" value="login" /> Login</label>
-              <label><input type="checkbox" name="flows" value="password_reset" /> Password reset</label>
-              <label><input type="checkbox" name="flows" value="invite" /> Invites</label>
-              <label><input type="checkbox" name="flows" value="2fa" /> 2FA codes</label>
+              <label class="chk"><input type="checkbox" name="flows" value="signup" /><span>Signup</span></label>
+              <label class="chk"><input type="checkbox" name="flows" value="login" /><span>Login</span></label>
+              <label class="chk"><input type="checkbox" name="flows" value="password_reset" /><span>Password reset</span></label>
+              <label class="chk"><input type="checkbox" name="flows" value="invite" /><span>Invites</span></label>
+              <label class="chk"><input type="checkbox" name="flows" value="2fa" /><span>2FA codes</span></label>
             </fieldset>
-            <div class="pilot-row">
-              <label for="pilot-runner">Agent or test runner</label>
-              <input id="pilot-runner" name="runner" type="text" maxlength="120" placeholder="Claude Code, Playwright, Cypress" />
-            </div>
-            <div class="pilot-row pilot-hp" aria-hidden="true">
-              <label for="pilot-website">Website</label>
-              <input id="pilot-website" name="website" type="text" tabindex="-1" autocomplete="off" />
-            </div>
-            <div class="pilot-actions">
-              <button type="submit" class="btn btn-primary" id="pilot-submit">Request a pilot</button>
-              <p class="pilot-status" id="pilot-status" role="status" aria-live="polite"></p>
-            </div>
+            <div class="pf-row"><label for="pilot-runner">Test runner or agent</label><input id="pilot-runner" name="runner" type="text" maxlength="120" placeholder="Playwright, Cypress, Claude Code" /></div>
+            <div class="hp-field" aria-hidden="true"><label for="pilot-website">Website</label><input id="pilot-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+            <div class="pf-act"><button type="submit" class="bd" id="pilot-submit">Request a pilot</button><p class="pilot-status" id="pilot-status" role="status" aria-live="polite"></p></div>
           </form>
         </div>
       </section>
 
-      <section id="not-for" class="page-section" aria-labelledby="notfor-title">
-        <div class="site-container">
-          <div class="section-head">
-            <p class="section-label">Usage policy</p>
-            <h2 id="notfor-title" class="section-title">Not supported</h2>
-            <p class="section-desc">Use Mail Agent only for apps you own or are authorized to test.</p>
-          </div>
-          <div class="agentsos-proof-grid">
-            <article class="feature-card">
-              <div class="proof-card-meta"><span>✕</span><strong>Policy</strong></div>
-              <div class="proof-card-copy"><h3>Bulk signups on third-party sites</h3>
-              <p>Keys are revoked.</p></div>
-            </article>
-            <article class="feature-card">
-              <div class="proof-card-meta"><span>✕</span><strong>Policy</strong></div>
-              <div class="proof-card-copy"><h3>CAPTCHA bypass</h3>
-              <p>Disable CAPTCHA in your staging.</p></div>
-            </article>
-            <article class="feature-card">
-              <div class="proof-card-meta"><span>✕</span><strong>Policy</strong></div>
-              <div class="proof-card-copy"><h3>Personal email</h3>
-              <p>Inboxes expire after the run.</p></div>
-            </article>
-            <article class="feature-card">
-              <div class="proof-card-meta"><span>✕</span><strong>Policy</strong></div>
-              <div class="proof-card-copy"><h3>Bulk outbound email</h3>
-              <p>Inbound testing only.</p></div>
-            </article>
-          </div>
+      <section class="fq" id="faq" aria-labelledby="faq-title">
+        <h2 class="h2" id="faq-title">Questions,<span class="in">answered</span></h2>
+        <div class="frs">
+          <div class="fr"><h3>Does my app need changes?</h3><p>No. Your app sends email as usual, to the inbox address the test types into the form.</p></div>
+          <div class="fr"><h3>What if the email does not arrive?</h3><p>The timeout response lists what did arrive, how many messages matched, a suggested filter and a debug URL. See <a class="ul" href="/docs/qa-troubleshooting.html">troubleshooting</a>.</p></div>
+          <div class="fr"><h3>Can I test without sending real email?</h3><p>Yes. <code>POST /v1/inboxes/:id/simulate</code> puts a test email in the inbox without SMTP.</p></div>
+          <div class="fr"><h3>Which senders work out of the box?</h3><p>Presets for Auth0, Clerk, Supabase, Firebase, GitHub, Stripe and others pick the right email. Any other sender works with a subject filter.</p></div>
+          <div class="fr"><h3>Can I use my own domain or self-host?</h3><p>Yes. See <a class="ul" href="/docs/custom-domain.html">custom domain</a> and the <a class="ul" href="/docs/integrate.html">self-host guide</a>.</p></div>
+          <div class="fr"><h3>How is Pro billed?</h3><p>$29 a month on the same API key, cancel any time. Card payments are being set up, until then Pro is turned on by request.</p></div>
         </div>
       </section>
 
-      <section id="faq" class="page-section agentsos-faq" aria-labelledby="faq-title">
-        <div class="site-container faq-layout">
-          <div class="section-head">
-            <p class="section-label">FAQ</p>
-            <h2 id="faq-title" class="section-title">FAQ</h2>
-          </div>
-          <div class="faq-list">
-            <details>
-              <summary>Does my app need changes?</summary>
-              <p>No. Your app sends email as usual to the Mail Agent address.</p>
-            </details>
-            <details>
-              <summary>What if the email does not arrive?</summary>
-              <p>The timeout response lists received subjects, the match count, a suggested <code>subjectContains</code> and a debug URL. <a href="/docs/qa-troubleshooting.html">Troubleshooting</a></p>
-            </details>
-            <details>
-              <summary>Can I test without sending real email?</summary>
-              <p>Yes. <code>POST /v1/inboxes/:id/simulate</code> injects a test email without SMTP.</p>
-            </details>
-            <details>
-              <summary>Can I use my own domain or self-host?</summary>
-              <p>Yes. See <a href="/docs/custom-domain.html">custom domain</a> and <a href="/docs/integrate.html">self-host</a>.</p>
-            </details>
-            <details>
-              <summary>How is Pro billed?</summary>
-              <p data-billing-on hidden>$29 per month through Stripe, on the same API key. Cancel or change the card in the <a href="/upgrade.html">billing portal</a>.</p>
-              <p data-billing-off>$29 per month. Card payments are being set up, until then Pro is enabled on request.</p>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section class="cta-block" id="get-started">
-        <div class="cta-glow" aria-hidden="true"></div>
-        <div class="site-container">
-          <div class="cta-inner agentsos-final-cta">
-            <h2>Get an API key</h2>
-            <p>Free plan with 10 inboxes. Pilot teams get Pro limits.</p>
-            <div class="cta-buttons">
-              <a class="btn btn-primary" href="/get-key.html" data-analytics-event="mailagent_key_requested" data-analytics-surface="final_cta">Get a free API key</a>
-              <a class="btn btn-outline" href="#pilot" data-analytics-event="mailagent_pilot_requested" data-analytics-surface="final_cta">Become a pilot</a>
-            </div>
+      <section class="cta" aria-labelledby="cta-title">
+        <div class="ctab">
+          <h2 class="h2 c" id="cta-title">Your next email test<br />is three calls away.</h2>
+          <p class="sub c">Free plan with 10 inboxes. No card.</p>
+          <div class="ha">
+            <a class="bd" href="/get-key.html" data-analytics-event="mailagent_key_requested" data-analytics-surface="final_cta">Get a free API key</a>
+            <a class="tl" href="/term#demo" data-analytics-event="mailagent_demo_opened" data-analytics-surface="final_cta">Try it, no key <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </section>
     </main>
 
-    <div id="site-footer"></div>
+    <footer class="ft">
+      <div class="fti">
+        <div class="fab">
+          <a class="lg" href="/" aria-label="Mail Agent home"><i><svg viewBox="3 3 18 18" fill="none" stroke="#4353FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.48 11.42A7.5 7.5 0 1 1 12.58 4.52"/><circle cx="17.3" cy="6.7" r="2.6" fill="#4353FF" stroke="none"/></svg></i>Mail Agent</a>
+          <p>Temporary inboxes for e2e tests and coding agents. Open source under MIT, built by Navorina Labs.</p>
+        </div>
+        <div><b>Developers</b><a href="/docs/">API reference</a><a href="/docs/qa.html">Playwright and Cypress</a><a href="/docs/agents.html">MCP and agents</a><a href="/docs/integrate.html">Self-host</a><a href="https://api.webmailagent.com/v1/openapi.json" rel="noopener noreferrer">OpenAPI</a></div>
+        <div><b>Product</b><a href="/term">Terminal</a><a href="/dashboard.html">Console</a><a href="/status.html">Status</a><a href="/docs/security.html">Security</a></div>
+        <div><b>Project</b><a href="https://github.com/navorina-labs/MailAgent" rel="noopener noreferrer">GitHub</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:hello@webmailagent.com">hello@webmailagent.com</a></div>
+      </div>
+      <div class="ftb"><span>© 2026 Mail Agent</span><span>Free plan with 10 inboxes, Pro $29 a month</span></div>
+    </footer>
 
+    <script src="/hero-galaxy.js?v=7" defer></script>
     <script src="/product-analytics.js?v=20261110-pro-1" defer></script>
-    <script src="/site-shell.js?v=20261120-demo" defer></script>
-    <script src="/site.js" defer></script>
     <script src="/pilot-form.js?v=20261104-pilot-1" defer></script>
-    <script src="/landing-motion.js?v=20261104-motion-1" defer></script>
     <script src="/billing-flag.js?v=20261110-pro-1" defer></script>
   </body>
 </html>

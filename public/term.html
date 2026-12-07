@@ -6,23 +6,23 @@
     <!-- No third-party scripts on pages that show an API key (see src/lib/security-headers.ts). -->
     <title>Terminal: Mail Agent</title>
     <meta name="description" content="Mail Agent in a terminal. Create an inbox, wait for mail, read the OTP or magic link. Works for people and for agents driving a browser." />
-    <link rel="icon" href="/favicon.svg?v=20261110-logo-at" type="image/svg+xml" />
-    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="/favicon.svg?v=20261207-arc" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
     <style>
       :root {
-        --bg: #000;
-        --fg: #d6d6d6;
-        --dim: #6e6e6e;
-        --hi: #fff;
-        --ok: #7ee787;
-        --info: #79c0ff;
-        --val: #ffa657;
-        --err: #ff7b72;
-        --line: rgba(255, 255, 255, 0.1);
+        --bg: #fff;
+        --fg: #33363d;
+        --dim: #82868e;
+        --hi: #0f1115;
+        --ok: #1a7f37;
+        --info: #4353ff;
+        --val: #bc4c00;
+        --err: #b42318;
+        --line: #e7e6e1;
         --mono: "Geist Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
       }
       * { box-sizing: border-box; }
-      html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); }
+      html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); color-scheme: light; }
       body { font: 14px/1.6 var(--mono); display: flex; flex-direction: column; }
       a { color: var(--info); }
       .bar {
@@ -54,7 +54,7 @@
         background: transparent; color: var(--dim); border: 1px solid var(--line); border-radius: 6px;
         font: 12px/1 var(--mono); padding: 8px 10px; cursor: pointer;
       }
-      .keys button:hover, .keys button:focus-visible { color: var(--hi); border-color: var(--dim); outline: 0; }
+      .keys button:hover, .keys button:focus-visible { color: var(--hi); border-color: var(--dim); background: #f6f6f5; outline: 0; }
       .copy { cursor: pointer; text-decoration: underline dotted var(--dim); text-underline-offset: 3px; }
       .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
       @media (max-width: 560px) {

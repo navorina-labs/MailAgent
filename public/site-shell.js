@@ -6,7 +6,7 @@
   const PORTFOLIO = "https://alexyoung33rd.com/";
   const CONTACT = "hello@webmailagent.com";
   const KEY_REQUEST = "/get-key.html";
-  const LOGO_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#ecfef5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>`;
+  const LOGO_SVG = `<svg viewBox="3 3 18 18" fill="none" stroke="#4353FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.48 11.42A7.5 7.5 0 1 1 12.58 4.52"/><circle cx="17.3" cy="6.7" r="2.6" fill="#4353FF" stroke="none"/></svg>`;
 
   const NAV_DROPDOWNS = [
     {
@@ -188,7 +188,7 @@
         <div class="dash-sidebar__brand">
           <a href="/dashboard.html" class="dash-sidebar__logo">
             <span class="logo-mark">${LOGO_SVG}</span>
-            <span>MailAgent</span>
+            <span>Mail Agent</span>
           </a>
         </div>
         <nav class="dash-nav" aria-label="Console">${links}</nav>
@@ -205,8 +205,7 @@
 
   function renderNavLinks() {
     if (mode === "marketing") {
-      return `${navLink("/#how", "How it works")}
-        ${navLink("/#integrations", "Integrations")}
+      return `${navLink("/#product", "Product")}
         ${navLink("/#compare", "Compare")}
         ${navLink("/#pricing", "Pricing")}
         ${navLink("/docs/", "Docs")}
@@ -226,7 +225,7 @@
       ? `<a class="btn btn-sm btn-primary btn-nav-console" href="${KEY_REQUEST}" data-analytics-event="mailagent_key_requested" data-analytics-surface="navigation">Get API key</a>`
       : `<a class="btn btn-sm btn-primary btn-nav-console" href="/dashboard.html">Open Mail Agent</a>`;
     const links = renderNavLinks();
-    const brandName = mode === "marketing" ? "Mail Agent" : "MailAgent";
+    const brandName = "Mail Agent";
 
     return `<header class="nav" id="site-header">
       <div class="nav-inner site-container">
@@ -283,8 +282,8 @@
         <div class="footer-col">
           <h4>Mail Agent</h4>
           <ul>
-            <li><a href="/#how">How it works</a></li>
-            <li><a href="/#integrations">Integrations</a></li>
+            <li><a href="/#product">Product</a></li>
+            <li><a href="/#trust">Safe in CI</a></li>
             <li><a href="/#compare">Compare</a></li>
             <li><a href="/#pricing">Pricing</a></li>
             <li><a href="/#faq">FAQ</a></li>

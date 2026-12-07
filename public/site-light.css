@@ -1,0 +1,202 @@
+/* Mail Agent site pages (docs, get-key, guides, legal, status, upgrade): light theme of the landing.
+   Loaded after styles.css. The panel pages use app-ledger.css instead. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
+
+body:not(.app-page) {
+  --paper: #ffffff;
+  --sunk: #f6f6f5;
+  --line: #e7e6e1;
+  --line-soft: #efeee9;
+  --ink: #0f1115;
+  --ink-2: #4e525a;
+  --ink-3: #82868e;
+  --ink-4: #b3b5b9;
+  --blue: #4353ff;
+  --blue-hover: #3442e6;
+  --blue-tint: #eef0ff;
+  --ring: 0 0 0 1px rgba(22, 24, 27, 0.1);
+  --lift: 0 1px 1px rgba(22, 24, 27, 0.06);
+
+  --bg: var(--paper);
+  --bg-elevated: var(--paper);
+  --surface: var(--sunk);
+  --surface-hover: #efefec;
+  --border: var(--line);
+  --border-strong: #d8d7d0;
+  --text: var(--ink);
+  --text-muted: var(--ink-2);
+  --text-dim: var(--ink-3);
+  --accent: var(--blue);
+  --accent-bright: var(--blue);
+  --accent-soft: var(--ink-3);
+  --accent-text: #ffffff;
+  --btn-bg: var(--blue);
+  --btn-bg-hover: var(--blue-hover);
+  --btn-border: var(--blue);
+  --btn-glow: transparent;
+  --glow: transparent;
+  --glow-strong: transparent;
+  --grid-line: transparent;
+  --grid-line-strong: transparent;
+  --grid-dot: transparent;
+  --code-green: #1a7f37;
+  --code-blue: #0550ae;
+  --code-purple: #8250df;
+  --code-orange: #bc4c00;
+  --scrollbar-thumb: rgba(15, 17, 21, 0.14);
+  --scrollbar-thumb-hover: rgba(15, 17, 21, 0.26);
+  --divider-gradient: linear-gradient(90deg, transparent, var(--line) 12%, var(--line) 88%, transparent);
+  --heading-gradient: none;
+  --heading-gradient-hero: none;
+  --heading-gradient-subtle: none;
+  --font: Inter, system-ui, -apple-system, sans-serif;
+  --font-display: Inter, system-ui, -apple-system, sans-serif;
+
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body:not(.app-page)::before { background: var(--paper); }
+body:not(.app-page)::after { display: none; }
+body:not(.app-page) ::selection { background: var(--blue-tint); color: var(--ink); }
+
+body:not(.app-page) :is(h1, h2, h3, h4) {
+  color: var(--ink);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  font-family: Inter, system-ui, sans-serif;
+}
+body:not(.app-page) :not(pre) > code {
+  background: var(--sunk);
+  border-color: var(--line);
+  color: var(--ink);
+}
+body:not(.app-page) pre,
+body:not(.app-page) .code-panel {
+  background: var(--sunk);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+body:not(.app-page) pre code { background: none; border: 0; color: inherit; }
+body:not(.app-page) :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- header: white, blurred, hairline, like the landing ---------- */
+body:not(.app-page) .nav::before {
+  background: rgba(255, 255, 255, 0.86);
+  opacity: 1;
+  border-bottom-color: var(--line-soft);
+}
+body:not(.app-page) :is(.nav.is-scrolled, .nav.is-open)::before {
+  border-bottom-color: var(--line);
+  box-shadow: none;
+}
+body:not(.app-page) .nav::after { display: none; }
+body:not(.app-page) .nav :is(.nav-links a, .nav-dropdown-trigger) { color: var(--ink-2); }
+body:not(.app-page) .nav :is(.nav-links a, .nav-dropdown-trigger):hover,
+body:not(.app-page) .nav .nav-links a[aria-current] { color: var(--ink); background: var(--sunk); }
+body:not(.app-page) .nav-dropdown-panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 32px rgba(15, 17, 21, 0.08);
+}
+body:not(.app-page) .logo { color: var(--ink); }
+body:not(.app-page) .logo-mark { background: none; }
+body:not(.app-page) .logo-mark :is(path) { stroke: var(--blue); }
+
+/* ---------- buttons: blue filled primary, white ring for the rest ---------- */
+body:not(.app-page) .btn-primary {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+  box-shadow: none;
+  border-radius: 14px;
+}
+body:not(.app-page) .btn-primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); color: #fff; }
+body:not(.app-page) .btn:not(.btn-primary) {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: transparent;
+  box-shadow: var(--ring), var(--lift);
+  border-radius: 14px;
+}
+body:not(.app-page) .btn:not(.btn-primary):hover { background: var(--sunk); color: var(--ink); }
+body:not(.app-page) .btn.nav-github { box-shadow: none; background: transparent; }
+
+body:not(.app-page) .pill {
+  background: var(--sunk);
+  color: var(--ink-2);
+  border-color: var(--line);
+}
+body:not(.app-page) .pill-dot { background: var(--blue); }
+
+/* ---------- forms ---------- */
+body:not(.app-page) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--lift) !important;
+}
+body:not(.app-page) :is(input, textarea)::placeholder { color: var(--ink-4); }
+body:not(.app-page) :is(input, select, textarea):focus {
+  border-color: var(--blue) !important;
+  box-shadow: 0 0 0 3px var(--blue-tint) !important;
+  outline: 0;
+}
+
+/* ---------- docs ---------- */
+body:not(.app-page) .doc-sidebar-title {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+body:not(.app-page) .doc-sidebar a { color: var(--ink-2); margin-left: 0; padding: 6px 10px; border-radius: 8px; }
+body:not(.app-page) .doc-sidebar-title { padding-left: 10px; }
+body:not(.app-page) .doc-sidebar a:hover { background: var(--sunk); color: var(--ink); }
+body:not(.app-page) .doc-sidebar a.is-active { background: var(--blue-tint); color: var(--blue); }
+body:not(.app-page) :is(.doc-content, main) a:not(.btn):not(.logo) { color: var(--blue); }
+body:not(.app-page) :is(table th) { color: var(--ink-3); background: transparent; border-color: var(--line); }
+body:not(.app-page) :is(table td) { border-color: var(--line-soft); }
+
+/* ---------- footer ---------- */
+body:not(.app-page) .footer { background: var(--paper); border-top: 1px solid var(--line-soft); }
+body:not(.app-page) .footer :is(h3, h4, .footer-col > p:first-child, strong) { color: var(--ink); }
+body:not(.app-page) .footer a { color: var(--ink-2); }
+body:not(.app-page) .footer a:hover { color: var(--ink); }
+body:not(.app-page) .footer-wordmark { color: var(--line-soft); -webkit-text-fill-color: currentColor; background: none; }
+
+/* gradient text from the dark theme: plain ink */
+body:not(.app-page) :is(h1, h2, h3, h4, .section-title, [class*="gradient"]) {
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+}
+
+/* logo mark: same tile as the landing header */
+body:not(.app-page) .logo-mark { width: 18px; height: 18px; border-radius: 0; background: none; box-shadow: none; }
+body:not(.app-page) .logo-mark svg { width: 18px; height: 18px; }
+body:not(.app-page) :is(.logo, .dash-sidebar__logo) { gap: 8px; }
+
+
+/* ---------- states from styles.css that stayed dark ---------- */
+body:not(.app-page) .nav-dropdown-panel { background: var(--paper) !important; }
+body:not(.app-page) .nav-dropdown-item { color: var(--ink-2); }
+body:not(.app-page) .nav-dropdown-item:hover,
+body:not(.app-page) :is(.nav-dropdown.is-open, .nav-dropdown:hover) .nav-dropdown-trigger,
+body:not(.app-page) .nav-links > a:hover,
+body:not(.app-page) .nav-toggle:hover { background: var(--sunk) !important; border-color: transparent !important; color: var(--ink) !important; }
+body:not(.app-page) .nav-links > a[aria-current="page"] { background: var(--sunk) !important; border-color: transparent !important; color: var(--ink) !important; }
+body:not(.app-page) .nav-toggle { border-color: var(--line); color: var(--ink); }
+body:not(.app-page) .nav.is-open { box-shadow: 0 12px 32px rgba(15, 17, 21, 0.08); }
+body:not(.app-page) .nav.is-open :is(.nav-links, .nav-mobile-actions) { background: var(--paper); }
+body:not(.app-page) .code-copy-btn { color: var(--ink-2); background: var(--paper); border-color: var(--line); }
+body:not(.app-page) .code-copy-btn:focus-visible { outline: 2px solid var(--blue); }
+body:not(.app-page) :is(.stack-chip, .btn-nav-cta):hover { background: var(--sunk); }
+body:not(.app-page) .footer-col a:hover { color: var(--ink); }
+body:not(.app-page) .footer-wordmark-char { color: var(--line-soft) !important; }
