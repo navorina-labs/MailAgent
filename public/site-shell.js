@@ -167,40 +167,36 @@
     </div>`;
   }
 
-  function renderAppSidebarLink(item) {
-    const cur = docId === item.id || isActive(item.href);
-    return `<a href="${item.href}" class="dash-nav__link${cur ? " is-active" : ""}"${cur ? ' aria-current="page"' : ""}>
-      <span class="dash-nav__icon">${item.icon}</span>
-      <span>${item.label}</span>
-    </a>`;
-  }
-
-  function renderAppInsightsRail() {
-    return `<aside class="dash-rail" id="dash-insights-rail" aria-label="Usage overview">
-      <div id="dash-insights"></div>
-    </aside>`;
-  }
-
+  /** Panel in the Genius concept 2 layout: a light top bar, one centred column, a dark dock. */
   function renderAppNav() {
-    const links = CONSOLE_ITEMS.map(renderAppSidebarLink).join("");
-    return `<aside class="dash-sidebar" id="site-header">
-      <div class="dash-sidebar__nav-island">
-        <div class="dash-sidebar__brand">
-          <a href="/dashboard.html" class="dash-sidebar__logo">
-            <span class="logo-mark">${LOGO_SVG}</span>
-            <span>Mail Agent</span>
+    return `<header class="c2-top" id="site-header">
+      <div class="c2-top__in">
+        <a href="/dashboard.html" class="c2-brand">
+          <span class="logo-mark">${LOGO_SVG}</span>
+          <span>Mail Agent</span>
+        </a>
+        <div class="c2-top__end">
+          <a class="c2-link" href="/docs/">Docs</a>
+          <a class="c2-icb" href="${GITHUB}" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
           </a>
-        </div>
-        <nav class="dash-nav" aria-label="Console">${links}</nav>
-      </div>
-      <div class="dash-sidebar__foot">
-        <div id="app-session-slot"></div>
-        <div class="dash-sidebar__links">
-          <a href="/docs/">Documentation</a>
-          <a href="${GITHUB}" rel="noopener noreferrer">GitHub</a>
+          <details class="c2-acct">
+            <summary class="c2-me" aria-label="API key and session">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="5.5" cy="10.5" r="3"/><path d="m7.6 8.4 5.9-5.9M11.5 4.5l1.5 1.5"/></svg>
+            </summary>
+            <div class="c2-menu"><div id="app-session-slot"></div></div>
+          </details>
         </div>
       </div>
-    </aside>`;
+    </header>`;
+  }
+
+  function renderAppDock() {
+    const links = CONSOLE_ITEMS.map((item) => {
+      const cur = docId === item.id || isActive(item.href);
+      return `<a href="${item.href}" class="c2-dock__a${cur ? " is-active" : ""}"${cur ? ' aria-current="page"' : ""} aria-label="${item.label}" data-label="${item.label}">${item.icon}</a>`;
+    }).join("");
+    return `<nav class="c2-dock" aria-label="Console">${links}</nav>`;
   }
 
   function renderNavLinks() {
@@ -602,20 +598,13 @@
   if (navMount) {
     navMount.outerHTML = renderNav();
     if (mode === "app") {
-      const sidebar = document.getElementById("site-header");
-      const main = document.querySelector(".dash-main");
-      if (sidebar && main && !document.querySelector(".dash-app")) {
-        const shell = document.createElement("div");
-        shell.className = "dash-app";
-        sidebar.parentNode.insertBefore(shell, sidebar);
-        shell.appendChild(sidebar);
-
-        const frame = document.createElement("div");
-        frame.className = "dash-frame";
-        frame.appendChild(main);
-        frame.insertAdjacentHTML("beforeend", renderAppInsightsRail());
-        shell.appendChild(frame);
-      }
+      document.body.classList.add("app-c2");
+      if (!document.querySelector(".c2-dock")) document.body.insertAdjacentHTML("beforeend", renderAppDock());
+      // close the session menu on a click outside it
+      const acct = document.querySelector(".c2-acct");
+      document.addEventListener("click", (event) => {
+        if (acct?.open && !acct.contains(event.target)) acct.open = false;
+      });
     } else {
       initNavDropdowns();
       initNavScroll();

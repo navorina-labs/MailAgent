@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Dashboard — MailAgent</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#f4f4f1" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,6 +14,7 @@
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/app-ledger.css?v=14" />
+    <link rel="stylesheet" href="/app-c2.css?v=3" />
   </head>
   <body class="app-page" data-site="app" data-doc="dashboard">
     <div id="site-nav"></div>
@@ -25,9 +26,8 @@
     </main>
 
     <div id="site-footer"></div>
-    <script src="/site-shell.js?v=20261207-arc3" defer></script>
+    <script src="/site-shell.js?v=20261207-c2" defer></script>
     <script src="/app-connect-gate.js" defer></script>
-    <script src="/app-insights.js" defer></script>
     <script src="/app-session.js" defer></script>
     <script>
       const App = () => window.MailAgentApp;
@@ -154,7 +154,7 @@
         let html = `<div class="dash-toolbar">
           <div>
             <h1>Overview</h1>
-            <p class="dash-toolbar__sub"><span class="console-plan">${esc(d.plan)}</span>${d.team?.name ? ` · ${esc(d.team.name)}` : ""}</p>
+            <p class="dash-toolbar__sub"><span class="console-plan">${esc(d.plan)}</span>${d.team?.name ? ` · ${esc(d.team.name)}` : ""}${d.teamId ? ` · <code>${esc(d.teamId)}</code>` : ""}${d.policies?.auditRetentionDays ? ` · audit kept ${d.policies.auditRetentionDays} days` : ""}</p>
           </div>
           <div class="dash-toolbar__actions">`;
 
@@ -166,6 +166,13 @@
         }
         html += `<a class="dash-btn dash-btn--sm" href="/workspace.html">Workspace</a>`;
         html += `</div></div>`;
+
+        html += `<div class="dash-metrics">
+          ${meter("Active inboxes", u.activeInboxes ?? 0, l.maxActiveInboxes ?? 0)}
+          ${stat("Messages, last 24h", u.messagesLast24h ?? 0)}
+          ${meter("Custom domains", u.customDomains ?? 0, l.maxCustomDomains ?? 0)}
+          ${d.rateLimit ? stat("API requests left", d.rateLimit.remaining, ` <span>resets in ${d.rateLimit.resetsInSeconds}s</span>`) : ""}
+        </div>`;
 
         const ob = d.capabilities?.outbound;
         if (ob?.enabled && !ob.verifiedFrom && !ob.dedicatedResend) {
@@ -186,16 +193,6 @@
           if (scope.readOnly) html += `<em>read-only</em>`;
           html += `</p>`;
         }
-
-        html += `<p class="console-meta dash-overview-meta">`;
-        if (d.rateLimit) {
-          html += `API rate: <strong>${d.rateLimit.remaining}</strong> left · resets ${d.rateLimit.resetsInSeconds}s`;
-        }
-        if (d.teamId) html += `${d.rateLimit ? " · " : ""}Team <code>${esc(d.teamId)}</code>`;
-        if (d.policies?.auditRetentionDays) {
-          html += ` · Audit ${d.policies.auditRetentionDays}d`;
-        }
-        html += ` · Metrics in the panel →</p>`;
 
         html += `<section class="dash-section">
           <h2 class="dash-section__title">Recent threads</h2>

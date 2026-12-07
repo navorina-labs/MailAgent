@@ -1,0 +1,264 @@
+/* Mail Agent panel in the Genius concept 2 layout.
+   Loaded after app-ledger.css on app pages. White page, one centred column,
+   light top bar, dark floating dock, ink pill buttons, 20px cards. */
+
+body.app-page.app-c2 {
+  --canvas: #ffffff;
+  --paper: #ffffff;
+  --sunk: #f7f7f8;
+  --line: #ededef;
+  --line-soft: #f2f2f4;
+  --ink: #18181b;
+  --ink-2: #52525b;
+  --ink-3: #8b8b94;
+  --ink-4: #b4b4bb;
+  --pill: #18181b;
+  --pill-hover: #000000;
+  --col: 1180px;
+  --border-strong: #d4d4d8;
+  --app-raised-hover: var(--sunk);
+
+  overflow: auto;
+  background: #fff;
+  font: 400 15px/1.45 Inter, system-ui, sans-serif;
+}
+body.app-page.app-c2::before { background: #fff; }
+
+/* ---------- top bar ---------- */
+body.app-page.app-c2 .c2-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+body.app-page.app-c2 .c2-top__in {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(var(--col) + 48px);
+  height: 72px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+body.app-page.app-c2 .c2-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font: 600 16px/1 Inter, sans-serif;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+body.app-page.app-c2 .c2-top__end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+body.app-page.app-c2 .c2-link {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-weight: 500;
+  text-decoration: none;
+}
+body.app-page.app-c2 .c2-link:hover { background: var(--sunk); color: var(--ink); }
+body.app-page.app-c2 :is(.c2-icb, .c2-me) {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink-2);
+  cursor: pointer;
+  list-style: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+body.app-page.app-c2 :is(.c2-icb, .c2-me):hover { background: var(--sunk); color: var(--ink); }
+body.app-page.app-c2 .c2-me::-webkit-details-marker { display: none; }
+body.app-page.app-c2 .c2-acct { position: relative; }
+body.app-page.app-c2 .c2-acct[open] .c2-me { border-color: var(--border-strong); color: var(--ink); }
+body.app-page.app-c2 .c2-menu {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  z-index: 40;
+  width: 320px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+body.app-page.app-c2 .c2-menu :is(.dash-session__idle-row, .dash-session__card--connected) {
+  border: 0;
+  background: none;
+  padding: 4px;
+}
+
+/* ---------- page column ---------- */
+body.app-page.app-c2 .dash-main {
+  overflow: visible;
+  padding: 24px 24px 140px;
+  background: #fff;
+}
+body.app-page.app-c2 .dash-container,
+body.app-page.app-c2 .dash-container--wide { max-width: var(--col); }
+
+body.app-page.app-c2 .dash-toolbar { align-items: flex-end; margin: 12px 0 32px; }
+body.app-page.app-c2 .dash-toolbar h1 {
+  font: 500 28px/1.2 Inter, sans-serif;
+  letter-spacing: -0.02em;
+}
+body.app-page.app-c2 .dash-toolbar__sub { margin-top: 6px; font-size: 15px; color: var(--ink-2); }
+body.app-page.app-c2 .dash-section { margin-top: 40px; }
+body.app-page.app-c2 .dash-section__title {
+  margin: 0 0 14px;
+  font: 500 20px/28px Inter, sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* metrics: plain figures in a row, no boxes */
+body.app-page.app-c2 .dash-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 48px;
+  margin-bottom: 32px;
+}
+body.app-page.app-c2 .dash-metric { min-width: 160px; padding: 0; border: 0; background: none; box-shadow: none; }
+body.app-page.app-c2 .dash-metric__label { font-size: 15px; font-weight: 400; color: var(--ink-3); }
+body.app-page.app-c2 .dash-metric__value { margin-top: 4px; font: 500 28px/1.15 Inter, sans-serif; letter-spacing: -0.02em; }
+body.app-page.app-c2 .dash-metric__bar { height: 6px; margin-top: 10px; background: var(--sunk); }
+body.app-page.app-c2 .dash-metric__bar span { background: var(--accent); }
+
+/* cards: one white card with a hairline and 20px corners, tables included */
+body.app-page.app-c2 :is(.dash-panel, .dash-onboard__card, .dash-gate__card, .ws-setup__card, .app-card),
+body.app-page.app-c2 .dash-panel:has(> .dash-panel__body > table:only-child),
+body.app-page.app-c2 .dash-panel:has(> .dash-panel__body > .app-empty-state:only-child) {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: none;
+}
+body.app-page.app-c2 .dash-panel:has(> .dash-panel__body > table:only-child) .dash-panel__body { padding: 4px 8px; }
+body.app-page.app-c2 .dash-panel__body--padded { padding: 20px 24px; }
+body.app-page.app-c2 .dash-panel__head { padding: 18px 24px 4px; font: 500 17px/24px Inter, sans-serif; }
+
+/* tables read like the Today list */
+body.app-page.app-c2 :is(.console-table, table) { border-collapse: collapse; width: 100%; }
+body.app-page.app-c2 :is(.console-table th, table th) {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-3);
+  text-align: left;
+}
+body.app-page.app-c2 :is(.console-table td, table td) {
+  height: 56px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 14px;
+}
+body.app-page.app-c2 :is(.console-table, table) tr:last-child td { border-bottom: 0; }
+body.app-page.app-c2 :is(.console-table tr:hover td, .app-list li:hover) { background: var(--sunk); }
+body.app-page.app-c2 :is(.console-table, table) td a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+body.app-page.app-c2 :is(.console-table, table) td a:hover { text-decoration-color: var(--ink-3); }
+
+/* ---------- buttons: ink pill primary, white pill for the rest ---------- */
+body.app-page.app-c2 :is(.app-btn, .app-form button):not(.app-btn--ghost):not(.app-btn--danger):not(:disabled),
+body.app-page.app-c2 .dash-btn--primary {
+  background: var(--pill) !important;
+  color: #fff !important;
+  border-radius: 999px;
+}
+body.app-page.app-c2 :is(.app-btn, .app-form button):not(.app-btn--ghost):not(.app-btn--danger):hover:not(:disabled),
+body.app-page.app-c2 .dash-btn--primary:hover { background: var(--pill-hover) !important; }
+body.app-page.app-c2 :is(.app-btn--ghost, .app-btn--danger, .app-btn:disabled, .dash-btn:not(.dash-btn--primary), .console-revoke-btn) {
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+}
+body.app-page.app-c2 :is(.app-btn--ghost, .dash-btn:not(.dash-btn--primary)):hover:not(:disabled) { background: var(--sunk) !important; }
+body.app-page.app-c2 :is(.app-btn, .dash-btn, .console-revoke-btn) { font-weight: 500; }
+
+/* controls: 12px corners on the white page */
+body.app-page.app-c2 :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { border-radius: 12px; }
+body.app-page.app-c2 :is(input, select, textarea):is(:disabled, [readonly]) { background-color: var(--sunk) !important; }
+
+/* small pieces */
+body.app-page.app-c2 .console-plan {
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--sunk);
+  color: var(--ink-2);
+}
+body.app-page.app-c2 :is(.console-banner, .workspace-banner) { border-radius: 14px; }
+body.app-page.app-c2 .log-terminal { border-radius: 20px; }
+body.app-page.app-c2 :is(.log-terminal__bar, .log-terminal__foot) { background: #fff !important; }
+body.app-page.app-c2 :is(.workspace-tab.is-active) { border-radius: 999px; }
+body.app-page.app-c2 :is(.inbox-msg-item, .workspace-thread-item).is-active { border-radius: 12px; }
+
+/* ---------- dock: dark pill floating at the bottom ---------- */
+body.app-page.app-c2 .c2-dock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--pill);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  transform: translateX(-50%);
+}
+body.app-page.app-c2 .c2-dock__a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #a1a1aa;
+  text-decoration: none;
+}
+body.app-page.app-c2 .c2-dock__a svg { width: 18px; height: 18px; }
+body.app-page.app-c2 .c2-dock__a:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+body.app-page.app-c2 .c2-dock__a.is-active { background: rgba(255, 255, 255, 0.14); color: #fff; }
+body.app-page.app-c2 .c2-dock__a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+body.app-page.app-c2 .c2-dock__a::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: 54px;
+  left: 50%;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--pill);
+  color: #fff;
+  font: 500 12px/1 Inter, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.15s, transform 0.15s;
+}
+body.app-page.app-c2 .c2-dock__a:is(:hover, :focus-visible)::after { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 640px) {
+  body.app-page.app-c2 .c2-top__in { height: 60px; padding: 0 16px; }
+  body.app-page.app-c2 .c2-link { display: none; }
+  body.app-page.app-c2 .dash-main { padding: 16px 16px 120px; }
+  body.app-page.app-c2 .dash-metrics { gap: 16px 32px; }
+  body.app-page.app-c2 .c2-menu { position: fixed; top: 64px; right: 12px; left: 12px; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.app-page.app-c2 .c2-dock__a::after { transition: none; }
+}
+
+/* forms inside cards: buttons keep their own width */
+body.app-page.app-c2 .console-key-form :is(button, .dash-btn, .app-btn) { width: auto; justify-self: start; align-self: start; padding: 0 18px; }
+body.app-page.app-c2 .dash-metric__value span { margin-left: 2px; font-size: 15px; font-weight: 400; color: var(--ink-3); letter-spacing: 0; }
