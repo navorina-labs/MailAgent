@@ -329,6 +329,99 @@ body.app-page :is(h1, h2, h3, h4, .section-title, [class*="gradient"]) {
   background-clip: border-box !important;
 }
 
+/* logo mark: same tile as the landing header */
+body.app-page .logo-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--blue); box-shadow: none; }
+body.app-page .logo-mark svg { width: 17px; height: 17px; }
+
+/* ---------- every state, checked against styles.css (hover, focus, active, open) ---------- */
+body.app-page {
+  --control-border: var(--line);
+  --control-border-hover: var(--border-strong);
+  --control-border-focus: var(--blue);
+  --focus-ring: 0 0 0 3px var(--blue-tint);
+  --danger: #b42318;
+  --danger-surface: #fef3f2;
+  --app-raised-hover: #f4f4f1;
+}
+body.app-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="hidden"]), select, textarea),
+body.app-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="hidden"]), select, textarea):is(:hover, :focus, :focus-visible, :open) {
+  background-color: var(--paper) !important;
+  color: var(--ink) !important;
+  caret-color: var(--ink) !important;
+}
+body.app-page :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):hover:not(:focus) { border-color: var(--border-strong) !important; }
+body.app-page :is(input, select, textarea):is(:disabled, [readonly]) { background-color: var(--sunk) !important; color: var(--ink-2) !important; }
+body.app-page select option:checked { background: var(--blue-tint); color: var(--ink); }
+body.app-page :is(input[type="checkbox"], input[type="radio"]):hover:not(:disabled) { background-color: var(--paper); border-color: var(--ink-3); }
+
+body.app-page :is(.app-btn, .app-form button):not(.app-btn--ghost):not(.app-btn--danger):not(:disabled),
+body.app-page .dash-btn--primary {
+  background: var(--blue) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body.app-page :is(.app-btn, .app-form button):not(.app-btn--ghost):not(.app-btn--danger):hover:not(:disabled),
+body.app-page .dash-btn--primary:hover { background: var(--blue-hover) !important; color: #fff !important; }
+body.app-page .dash-btn:not(.dash-btn--primary),
+body.app-page .dash-btn:not(.dash-btn--primary):hover {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border-color: transparent !important;
+  box-shadow: var(--ring), var(--lift) !important;
+}
+body.app-page :is(.app-btn--ghost, .dash-btn:not(.dash-btn--primary)):hover:not(:disabled) { background: #f7f7f5 !important; color: var(--ink) !important; }
+body.app-page .app-btn--danger,
+body.app-page .app-btn--danger:hover:not(:disabled) {
+  background: var(--paper) !important;
+  color: #b42318 !important;
+  border-color: transparent !important;
+  box-shadow: var(--ring), var(--lift) !important;
+}
+body.app-page .app-btn--danger:hover:not(:disabled) { background: #fef3f2 !important; }
+
+/* tabs, lists, small controls */
+body.app-page :is(.workspace-tab, .search-suggest__list button) { background: transparent; color: var(--ink-2); }
+body.app-page :is(.workspace-tab, .search-suggest__list button):hover,
+body[data-doc="workspace"] .workspace-tab:hover { background: #f4f4f1 !important; color: var(--ink) !important; }
+body.app-page .workspace-tab.is-active,
+body[data-doc="workspace"] .workspace-tab.is-active {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  box-shadow: var(--ring), var(--lift) !important;
+}
+body.app-page :is(.inbox-msg-item, .workspace-thread-item):hover,
+body.app-page :is(.inbox-load-more, .log-terminal__more):hover:not(:disabled),
+body.app-page .debug-actions button:hover,
+body.app-page .search-suggest__list li button:is(:hover, :focus-visible),
+body.app-page :is(.dash-session__gear, .dash-session__clear):hover,
+body[data-doc="workspace"] .workspace-actions-row--external .app-btn:hover { background: #f4f4f1 !important; color: var(--ink) !important; }
+body.app-page :is(.inbox-msg-item, .workspace-thread-item).is-active {
+  background: var(--blue-tint) !important;
+  border-color: var(--blue) !important;
+  color: var(--ink);
+}
+body.app-page .dash-session__dot { background: var(--ink-4); }
+body.app-page :is(.workspace-thread-state--error, .sync-badge--fail) { color: #b42318; }
+body.app-page .log-cursor { background: var(--blue); }
+body.app-page .log-meta { color: var(--ink-3) !important; }
+body.app-page .log-terminal__more:hover { color: var(--ink) !important; }
+
+/* toasts and the modal (console-ui.js) */
+body.app-page :is(.ma-toast, .ma-toast--ok) {
+  background: var(--ink) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+body.app-page .ma-toast--fail { background: #fef3f2 !important; color: #b42318 !important; border: 1px solid #fecdca !important; }
+body.app-page .ma-modal-backdrop { background: rgba(15, 17, 21, 0.32) !important; }
+body.app-page :is(.ma-modal, .ma-modal__card, .ma-modal__dialog) {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 24px 64px rgba(15, 17, 21, 0.16) !important;
+}
+
 /* ---------- narrow screens: nav on top, the panel below ---------- */
 @media (max-width: 860px) {
   body.app-page .dash-app { margin: 8px; inset: auto; gap: 8px; }

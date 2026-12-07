@@ -154,7 +154,8 @@ body:not(.app-page) .doc-sidebar-title {
   font-weight: 500;
   color: var(--ink-3);
 }
-body:not(.app-page) .doc-sidebar a { color: var(--ink-2); }
+body:not(.app-page) .doc-sidebar a { color: var(--ink-2); margin-left: 0; padding: 6px 10px; border-radius: 8px; }
+body:not(.app-page) .doc-sidebar-title { padding-left: 10px; }
 body:not(.app-page) .doc-sidebar a:hover { background: var(--sunk); color: var(--ink); }
 body:not(.app-page) .doc-sidebar a.is-active { background: var(--blue-tint); color: var(--blue); }
 body:not(.app-page) :is(.doc-content, main) a:not(.btn):not(.logo) { color: var(--blue); }
@@ -176,3 +177,25 @@ body:not(.app-page) :is(h1, h2, h3, h4, .section-title, [class*="gradient"]) {
   -webkit-background-clip: border-box !important;
   background-clip: border-box !important;
 }
+
+/* logo mark: same tile as the landing header */
+body:not(.app-page) .logo-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--blue); box-shadow: none; }
+body:not(.app-page) .logo-mark svg { width: 17px; height: 17px; }
+
+
+/* ---------- states from styles.css that stayed dark ---------- */
+body:not(.app-page) .nav-dropdown-panel { background: var(--paper) !important; }
+body:not(.app-page) .nav-dropdown-item { color: var(--ink-2); }
+body:not(.app-page) .nav-dropdown-item:hover,
+body:not(.app-page) :is(.nav-dropdown.is-open, .nav-dropdown:hover) .nav-dropdown-trigger,
+body:not(.app-page) .nav-links > a:hover,
+body:not(.app-page) .nav-toggle:hover { background: var(--sunk) !important; border-color: transparent !important; color: var(--ink) !important; }
+body:not(.app-page) .nav-links > a[aria-current="page"] { background: var(--sunk) !important; border-color: transparent !important; color: var(--ink) !important; }
+body:not(.app-page) .nav-toggle { border-color: var(--line); color: var(--ink); }
+body:not(.app-page) .nav.is-open { box-shadow: 0 12px 32px rgba(15, 17, 21, 0.08); }
+body:not(.app-page) .nav.is-open :is(.nav-links, .nav-mobile-actions) { background: var(--paper); }
+body:not(.app-page) .code-copy-btn { color: var(--ink-2); background: var(--paper); border-color: var(--line); }
+body:not(.app-page) .code-copy-btn:focus-visible { outline: 2px solid var(--blue); }
+body:not(.app-page) :is(.stack-chip, .btn-nav-cta):hover { background: var(--sunk); }
+body:not(.app-page) .footer-col a:hover { color: var(--ink); }
+body:not(.app-page) .footer-wordmark-char { color: var(--line-soft) !important; }

@@ -6,7 +6,7 @@
   const PORTFOLIO = "https://alexyoung33rd.com/";
   const CONTACT = "hello@webmailagent.com";
   const KEY_REQUEST = "/get-key.html";
-  const LOGO_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#ecfef5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>`;
+  const LOGO_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="17.3" cy="6.7" r="3.3" fill="#fff" stroke="#4353FF" stroke-width="2.6"/></svg>`;
 
   const NAV_DROPDOWNS = [
     {
@@ -188,7 +188,7 @@
         <div class="dash-sidebar__brand">
           <a href="/dashboard.html" class="dash-sidebar__logo">
             <span class="logo-mark">${LOGO_SVG}</span>
-            <span>MailAgent</span>
+            <span>Mail Agent</span>
           </a>
         </div>
         <nav class="dash-nav" aria-label="Console">${links}</nav>
@@ -225,7 +225,7 @@
       ? `<a class="btn btn-sm btn-primary btn-nav-console" href="${KEY_REQUEST}" data-analytics-event="mailagent_key_requested" data-analytics-surface="navigation">Get API key</a>`
       : `<a class="btn btn-sm btn-primary btn-nav-console" href="/dashboard.html">Open Mail Agent</a>`;
     const links = renderNavLinks();
-    const brandName = mode === "marketing" ? "Mail Agent" : "MailAgent";
+    const brandName = "Mail Agent";
 
     return `<header class="nav" id="site-header">
       <div class="nav-inner site-container">
