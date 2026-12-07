@@ -55,7 +55,7 @@
     const title = options?.title ?? "Connect your API key";
     const desc =
       options?.desc ??
-      "Paste your MailAgent key to load this page. Stored locally — no signup.";
+      "Paste your MailAgent key to load this page. Saved in this browser only. No signup.";
 
     document.body.classList.add("dash-gate-active");
     mount.innerHTML = `<div class="dash-gate">
@@ -69,7 +69,7 @@
             <input data-gate-base type="url" value="${DEFAULT_BASE}" aria-label="API base URL" />
           </details>
           <button type="button" class="dash-btn dash-btn--primary" data-gate-connect>Connect</button>
-          <p class="dash-onboard__hint">Stored in localStorage. Clear from the sidebar after connecting.</p>
+          <p class="dash-onboard__hint">Saved in this browser only. Remove it from the key menu in the top bar.</p>
           <div class="dash-onboard__links">
             <a href="/dashboard.html">Overview</a>
             <a href="mailto:hello@webmailagent.com?subject=MailAgent%20API%20key">Request key</a>

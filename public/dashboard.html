@@ -14,7 +14,7 @@
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/app-ledger.css?v=14" />
-    <link rel="stylesheet" href="/app-c2.css?v=3" />
+    <link rel="stylesheet" href="/app-c2.css?v=23" />
   </head>
   <body class="app-page" data-site="app" data-doc="dashboard">
     <div id="site-nav"></div>
@@ -27,7 +27,7 @@
 
     <div id="site-footer"></div>
     <script src="/site-shell.js?v=20261207-c2" defer></script>
-    <script src="/app-connect-gate.js" defer></script>
+    <script src="/app-connect-gate.js?v=20261207-c2" defer></script>
     <script src="/app-session.js" defer></script>
     <script>
       const App = () => window.MailAgentApp;
@@ -67,7 +67,7 @@
           <div class="dash-onboard__left">
             <div class="dash-onboard__card dash-gate__card">
               <h1 class="dash-gate__title">Connect your API key</h1>
-              <p class="dash-gate__desc">Temporary inboxes for agent verification, QA, and workspace triage. Keys stay in your browser — no signup.</p>
+              <p class="dash-gate__desc">Temporary inboxes for agent verification, QA, and workspace triage. The key stays in your browser. No signup.</p>
               <label for="onboard-key">API key</label>
               <input id="onboard-key" type="password" autocomplete="off" placeholder="ma_…" spellcheck="false" autofocus />
               <details class="dash-onboard__advanced">
@@ -75,7 +75,7 @@
                 <input id="onboard-base" type="url" value="https://api.webmailagent.com" aria-label="API base URL" />
               </details>
               <button type="button" class="dash-btn dash-btn--primary" id="onboard-connect">Connect</button>
-              <p class="dash-onboard__hint">Stored in localStorage. Clear from the sidebar after connecting.</p>
+              <p class="dash-onboard__hint">Saved in this browser only. Remove it from the key menu in the top bar.</p>
               <div class="dash-onboard__links">
                 <a href="mailto:hello@webmailagent.com?subject=MailAgent%20API%20key">Request hosted key</a>
                 <a href="/docs/integrate.html">Self-host</a>
@@ -176,7 +176,7 @@
 
         const ob = d.capabilities?.outbound;
         if (ob?.enabled && !ob.verifiedFrom && !ob.dedicatedResend) {
-          html += `<div class="console-banner">Outbound send works, but <code>OUTBOUND_FROM</code> is not set — deliverability may suffer. <a href="/docs/outbound.html">Setup guide</a></div>`;
+          html += `<div class="console-banner">Outbound send works, but <code>OUTBOUND_FROM</code> is not set, so deliverability may suffer. <a href="/docs/outbound.html">Setup guide</a></div>`;
         }
         if (
           d.plan === "enterprise" &&
@@ -198,12 +198,12 @@
           <h2 class="dash-section__title">Recent threads</h2>
           <div class="dash-panel"><div class="dash-panel__body">`;
         if (!d.recentThreads?.length) {
-          html += `<p class="app-empty-state">No conversations yet.</p>`;
+          html += `<p class="console-empty c2-pad">No conversations yet.</p>`;
         } else {
           html += `<table class="console-table"><thead><tr><th>Subject</th><th>Inbox</th><th>Msgs</th><th>Updated</th></tr></thead><tbody>`;
           for (const t of d.recentThreads) {
             html += `<tr>
-              <td>${esc(t.subject || "(no subject)")}</td>
+              <td class="c2-strong">${esc(t.subject || "(no subject)")}</td>
               <td><code>${esc(t.inboxAddress)}</code></td>
               <td>${t.messageCount}</td>
               <td>${esc(new Date(t.lastMessageAt).toLocaleString())}</td>
@@ -218,31 +218,31 @@
           <div class="dash-panel"><div class="dash-panel__body">`;
         const canCreateInbox = !scope?.readOnly && (u.inboxesRemaining ?? 0) > 0;
         if (canCreateInbox) {
-          html += `<form class="console-key-form" id="create-inbox-form">
-            <label for="inbox-label">Label</label>
-            <input id="inbox-label" type="text" maxlength="64" placeholder="manual-test" />
-            <label for="inbox-service">Service preset (optional)</label>
+          html += `<form class="console-key-form c2-form c2-form--bar" id="create-inbox-form">
+            <label class="sr-only" for="inbox-label">Label</label>
+            <input id="inbox-label" type="text" maxlength="64" placeholder="Label, e.g. manual-test" />
+            <label class="sr-only" for="inbox-service">Service preset</label>
             <select id="inbox-service">
-              <option value="">— any sender —</option>
+              <option value="">Any sender</option>
               ${services
                 .map((s) => `<option value="${esc(s)}">${esc(s)}</option>`)
                 .join("")}
             </select>
-            <button type="submit" class="app-btn app-btn--ghost">Create inbox</button>
+            <button type="submit" class="app-btn">Create inbox</button>
           </form>`;
         } else if (scope?.readOnly) {
-          html += `<p class="console-empty">Read-only key — create inboxes via API with a write key.</p>`;
+          html += `<p class="console-empty c2-pad">Read-only key. Create inboxes through the API with a write key.</p>`;
         }
         if (!d.recentInboxes?.length) {
-          html += `<p class="console-empty">No active inboxes yet.</p>`;
+          html += `<p class="console-empty c2-pad">No active inboxes yet.</p>`;
         } else {
-          html += `<table class="console-table"><thead><tr><th>Address</th><th>Label</th><th>Expires</th><th></th></tr></thead><tbody>`;
+          html += `<table class="console-table"><thead><tr><th>Label</th><th>Address</th><th>Expires</th><th></th></tr></thead><tbody>`;
           for (const i of d.recentInboxes) {
             html += `<tr>
+              <td class="c2-strong">${esc(i.label || "—")}</td>
               <td><code>${esc(i.address)}</code></td>
-              <td>${esc(i.label || "—")}</td>
-              <td>${esc(new Date(i.expiresAt).toLocaleString())}</td>
-              <td><a href="/console-inbox.html?inbox=${esc(i.id)}">Open</a> · <a href="/debug.html?inbox=${esc(i.id)}">Debug</a></td>
+              <td class="c2-muted">${esc(new Date(i.expiresAt).toLocaleString())}</td>
+              <td class="c2-acts"><a class="c2-act" href="/debug.html?inbox=${esc(i.id)}">Debug</a><a class="c2-act" href="/console-inbox.html?inbox=${esc(i.id)}">Open</a></td>
             </tr>`;
           }
           html += `</tbody></table>`;
@@ -253,12 +253,12 @@
           html += `<section class="dash-section">
             <h2 class="dash-section__title">Bulk cleanup</h2>
             <div class="dash-panel"><div class="dash-panel__body dash-panel__body--padded">
-            <form class="console-key-form" id="bulk-delete-form">
-              <label for="bulk-prefix">Label prefix (min 3 chars)</label>
-              <input id="bulk-prefix" type="text" maxlength="64" placeholder="ci-" />
+            <form class="console-key-form c2-form" id="bulk-delete-form">
+              <label class="sr-only" for="bulk-prefix">Label prefix, 3 characters or more</label>
+              <input id="bulk-prefix" type="text" maxlength="64" placeholder="Label prefix, e.g. ci-" />
               <button type="submit" class="console-revoke-btn">Delete matching inboxes</button>
             </form>
-            <p class="console-meta">API: <code>DELETE /v1/inboxes?labelPrefix=…</code> — respects scoped key prefix.</p>
+            <p class="console-meta">Same as <code>DELETE /v1/inboxes?labelPrefix=…</code>. A scoped key only deletes inside its prefix.</p>
             </div></div></section>`;
         }
 
@@ -291,7 +291,7 @@
               <button type="submit" class="app-btn app-btn--ghost">Save</button>
             </form>`;
           } else {
-            html += `<p class="console-empty">Not configured — use an admin team key to set up dedicated Resend.</p>`;
+            html += `<p class="console-empty">Not configured. Use an admin team key to set up dedicated Resend.</p>`;
           }
           html += `</div></div></section>`;
         }
@@ -299,16 +299,16 @@
         html += `<section class="dash-section"><h2 class="dash-section__title">Custom domains</h2><div class="dash-panel"><div class="dash-panel__body dash-panel__body--padded">`;
         const canWriteDomains = !scope?.readOnly;
         if (canWriteDomains && (u.domainsRemaining ?? 0) > 0) {
-          html += `<form class="console-key-form" id="add-domain-form">
-            <label for="domain-name">Domain name</label>
+          html += `<form class="console-key-form c2-form" id="add-domain-form">
+            <label class="sr-only" for="domain-name">Domain name</label>
             <input id="domain-name" type="text" placeholder="inbox.yourcompany.com" />
             <button type="submit" class="app-btn app-btn--ghost">Add domain</button>
           </form>`;
         } else if (scope?.readOnly) {
-          html += `<p class="console-empty">Read-only key — add domains via an unrestricted key.</p>`;
+          html += `<p class="console-empty">Read-only key. Add domains with an unrestricted key.</p>`;
         }
         if (!d.domains?.length) {
-          html += `<p class="console-empty">No domains yet. <a href="/docs/custom-domain.html">Setup guide</a></p>`;
+          html += `<p class="console-empty">No domains yet. <a class="c2-link-in" href="/docs/custom-domain.html">Setup guide</a></p>`;
         } else {
           html += `<table class="console-table"><thead><tr><th>Domain</th><th>Status</th><th></th></tr></thead><tbody>`;
           for (const dom of d.domains) {
@@ -329,15 +329,15 @@
         if (d.team) {
           html += `<section class="dash-section"><h2 class="dash-section__title">Team keys</h2><div class="dash-panel"><div class="dash-panel__body dash-panel__body--padded">`;
           if (!d.team.canManageKeys) {
-            html += `<p class="console-empty">Scoped key — create/revoke requires an unrestricted admin key.</p>`;
+            html += `<p class="console-empty">Scoped key. Creating and revoking keys needs an unrestricted admin key.</p>`;
           } else if ((d.usage.teamKeysRemaining ?? 0) <= 0) {
-            html += `<p class="console-empty">Team key limit reached (${d.limits.maxTeamKeys}). Revoke an unused key first.</p>`;
+            html += `<p class="console-empty">Team key limit reached${d.limits?.maxTeamKeys ? ` (${d.limits.maxTeamKeys})` : ""}. Revoke an unused key first.</p>`;
           } else {
-            html += `<form class="console-key-form" id="create-key-form">
-              <label for="key-label">Label</label>
-              <input id="key-label" type="text" maxlength="64" placeholder="ci-bot" />
-              <label for="key-prefix">Label prefix (optional)</label>
-              <input id="key-prefix" type="text" maxlength="64" placeholder="ci-" />
+            html += `<form class="console-key-form c2-form" id="create-key-form">
+              <label class="sr-only" for="key-label">Label</label>
+              <input id="key-label" type="text" maxlength="64" placeholder="Label, e.g. ci-bot" />
+              <label class="sr-only" for="key-prefix">Label prefix, optional</label>
+              <input id="key-prefix" type="text" maxlength="64" placeholder="Prefix, optional" />
               <label class="console-check"><input id="key-readonly" type="checkbox" /> Read-only</label>
               <button type="submit" class="app-btn app-btn--ghost">Create key</button>
             </form>`;
@@ -375,7 +375,7 @@
         } else if (!d.teamId) {
           html += `<section class="dash-section"><h2 class="dash-section__title">Team keys</h2>
             <div class="dash-panel"><div class="dash-panel__body dash-panel__body--padded">
-            <p class="console-empty">Legacy hosted key — run <code>npm run issue:key:db</code> for team invites and scoped keys. See <a href="/docs/teams.html">Teams &amp; keys</a>.</p>
+            <p class="console-empty">Legacy hosted key. Run <code>npm run issue:key:db</code> for team invites and scoped keys. See <a href="/docs/teams.html">Teams &amp; keys</a>.</p>
             </div></div></section>`;
         }
 
@@ -387,8 +387,8 @@
           if (wh?.configured) {
             html += `<p class="console-meta">Configured: <code>${esc(wh.urlMasked || "…")}</code></p>`;
           }
-          html += `<form class="console-key-form" id="team-webhook-form">
-            <label for="team-webhook-url">Webhook URL</label>
+          html += `<form class="console-key-form c2-form" id="team-webhook-form">
+            <label class="sr-only" for="team-webhook-url">Webhook URL</label>
             <input id="team-webhook-url" type="url" placeholder="https://hooks.example.com/mailagent" />
             <button type="submit" class="app-btn app-btn--ghost">Save</button>
             ${wh?.configured ? `<button type="button" class="console-revoke-btn" id="team-webhook-clear">Clear</button>` : ""}
@@ -397,15 +397,15 @@
         }
 
         html += `<section class="dash-section"><h2 class="dash-section__title">Agent runs</h2>
-          <div class="dash-panel"><div class="dash-panel__body dash-panel__body--padded">
-          <p class="console-meta"><a href="/agent-runs.html">Open run explorer →</a> filter by <code>runId</code> or <code>label</code></p>
-          </div></div></section>`;
+          <a class="dash-panel c2-rowlink" href="/agent-runs.html">
+            <span><strong>Run explorer</strong><span>Sessions, timelines and tool traces. Filter by <code>runId</code> or label.</span></span>
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg>
+          </a></section>`;
 
-        html += `<section class="dash-section"><h2 class="dash-section__title">Audit log</h2>
+        html += `<section class="dash-section"><div class="c2-head"><h2 class="dash-section__title">Audit log</h2><a class="c2-act" href="/audit.html">View all</a></div>
           <div class="dash-panel"><div class="dash-panel__body">`;
-        html += `<div class="dash-panel__head"><span>Recent events</span><a href="/audit.html">View all →</a></div>`;
         if (!d.recentAudit?.length) {
-          html += `<p class="console-empty">No events yet.</p>`;
+          html += `<p class="console-empty c2-pad">No events yet.</p>`;
         } else {
           html += `<table class="console-table"><thead><tr><th>Time</th><th>Action</th><th>Resource</th></tr></thead><tbody>`;
           for (const ev of d.recentAudit) {
@@ -422,7 +422,7 @@
         }
         html += `</div></div></section>`;
 
-        html += `<p class="console-links"><a href="/debug.html">Debug inboxes</a> · <a href="/agent-runs.html">Agent runs</a> · <a href="/status.html">Status</a> · <a href="/docs/billing.html">Billing docs</a></p>`;
+        html += `<p class="console-links c2-foot"><a href="/debug.html">Debug inboxes</a><a href="/agent-runs.html">Agent runs</a><a href="/status.html">Status</a><a href="/docs/billing.html">Billing</a></p>`;
 
         out.innerHTML = html;
         window.MailAgentInsights?.refresh?.();
@@ -605,7 +605,7 @@
           .join("");
         const wrap = document.createElement("div");
         wrap.className = "console-key-once";
-        wrap.innerHTML = `<p><strong>DNS for ${esc(name)}</strong> — add these records, then click Verify DNS:</p>
+        wrap.innerHTML = `<p><strong>DNS for ${esc(name)}</strong>. Add these records, then click Verify DNS.</p>
           <table class="console-table"><thead><tr><th>Type</th><th>Name</th><th>Value</th></tr></thead><tbody>${rows}</tbody></table>
           <button type="button" class="app-btn app-btn--ghost">Dismiss</button>`;
         wrap.querySelector("button")?.addEventListener("click", () => wrap.remove());
@@ -615,7 +615,7 @@
       function showKeyOnce(key, hint) {
         const wrap = document.createElement("div");
         wrap.className = "console-key-once";
-        wrap.innerHTML = `<p><strong>New key ${esc(hint || "")}</strong> — copy now, shown once:</p>
+        wrap.innerHTML = `<p><strong>New key ${esc(hint || "")}</strong>. Copy it now, it is shown once.</p>
           <input type="text" readonly value="${esc(key)}" onclick="this.select()" />
           <button type="button" class="app-btn app-btn--ghost">Dismiss</button>`;
         wrap.querySelector("button")?.addEventListener("click", () => wrap.remove());

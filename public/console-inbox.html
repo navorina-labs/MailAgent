@@ -14,7 +14,7 @@
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/app-ledger.css?v=14" />
-    <link rel="stylesheet" href="/app-c2.css?v=3" />
+    <link rel="stylesheet" href="/app-c2.css?v=23" />
   </head>
   <body class="app-page" data-site="app" data-doc="dashboard">
     <div id="site-nav"></div>
@@ -24,19 +24,20 @@
         <div id="connect-gate"></div>
         <header class="dash-toolbar" data-gate-hide>
           <div>
-            <p class="console-meta" style="margin:0 0 6px"><a href="/dashboard.html">← Overview</a></p>
+            <a class="c2-back" href="/dashboard.html">Overview</a>
             <h1 id="title">Inbox</h1>
             <p class="dash-toolbar__sub" id="lead">Loading…</p>
           </div>
+          <div class="c2-acts" id="head-acts"></div>
         </header>
-        <div class="dash-panel" id="out-wrap" data-gate-hide><div class="dash-panel__body dash-panel__body--padded" id="out"></div></div>
+        <div id="out" class="inbox-page" data-gate-hide></div>
       </div>
     </main>
 
     <div id="site-footer"></div>
     <script src="/console-ui.js"></script>
     <script src="/site-shell.js?v=20261207-c2" defer></script>
-    <script src="/app-connect-gate.js" defer></script>
+    <script src="/app-connect-gate.js?v=20261207-c2" defer></script>
     <script src="/app-session.js" defer></script>
     <script>
       const UI = () => window.MailAgentUI;
@@ -68,7 +69,7 @@
 
       function renderMessageDetail(m, d) {
         if (!m) {
-          return `<div class="inbox-detail"><p class="inbox-detail__empty">Select a message to preview OTP, links, and reply.</p></div>`;
+          return `<div class="inbox-detail"><p class="inbox-detail__empty">Pick a message to see its OTP, links and reply.</p></div>`;
         }
         const replyBtn = d.outbound?.enabled
           ? `<button type="button" class="app-btn" data-reply="${esc(m.id)}" data-from="${esc(m.from)}" data-subject="${esc(m.subject)}">Reply</button>`
@@ -78,17 +79,17 @@
             <dt>From</dt><dd>${esc(m.from)}</dd>
             <dt>Subject</dt><dd>${esc(m.subject)}</dd>
             <dt>Received</dt><dd>${esc(new Date(m.receivedAt).toLocaleString())}</dd>
-            <dt>OTP</dt><dd>${m.otp ? `<code>${esc(m.otp)}</code>` : "—"}</dd>
+            <dt>OTP</dt><dd>${m.otp ? `<code class="debug-otp">${esc(m.otp)}</code>` : '<span class="c2-muted">None</span>'}</dd>
             ${
               m.primaryLink
-                ? `<dt>Primary link</dt><dd><a href="${esc(m.primaryLink)}" target="_blank" rel="noopener">${esc(m.primaryLink)}</a></dd>`
+                ? `<dt>Primary link</dt><dd><a class="c2-link-in" href="${esc(m.primaryLink)}" target="_blank" rel="noopener">${esc(m.primaryLink)}</a></dd>`
                 : ""
             }
           </dl>
           <div class="workspace-actions-row">${replyBtn}
             ${
               m.hasRaw
-                ? `<a class="app-btn app-btn--ghost" href="${esc(m.rawUrl)}" target="_blank" rel="noopener">Raw MIME</a>`
+                ? `<a class="c2-act" href="${esc(m.rawUrl)}" target="_blank" rel="noopener">Raw MIME</a>`
                 : ""
             }
           </div>
@@ -98,6 +99,9 @@
       function renderMessageList(d) {
         const messages = d.messages || [];
         const slice = messages.slice(0, msgVisible);
+        const selected = messages.find((m) => m.id === selectedMsgId) || slice[0] || null;
+        if (!selectedMsgId && selected) selectedMsgId = selected.id;
+        const active = messages.find((m) => m.id === selectedMsgId) || selected;
         const items = slice
           .map(
             (m) => `<li><button type="button" class="inbox-msg-item${
@@ -113,16 +117,13 @@
           .join("");
         const loadMore =
           msgVisible < messages.length
-            ? `<button type="button" class="inbox-load-more" id="msg-load-more">Load more (${messages.length - msgVisible} remaining)</button>`
+            ? `<button type="button" class="inbox-load-more c2-act" id="msg-load-more">Load ${Math.min(MSG_PAGE, messages.length - msgVisible)} more</button>`
             : "";
-        const selected = messages.find((m) => m.id === selectedMsgId) || slice[0] || null;
-        if (!selectedMsgId && selected) selectedMsgId = selected.id;
-        const active = messages.find((m) => m.id === selectedMsgId) || selected;
 
         return `<div class="inbox-split">
           <div class="inbox-split__list">
-            <div class="inbox-split__head"><span>Messages</span><span class="console-meta">${messages.length} total</span></div>
-            <ul class="inbox-msg-list" role="listbox" aria-label="Inbox messages">${items || '<li class="inbox-detail__empty" style="padding:14px">No messages yet.</li>'}</ul>
+            <div class="inbox-split__head"><span>Messages</span><span>${messages.length}</span></div>
+            <ul class="inbox-msg-list" role="listbox" aria-label="Inbox messages">${items || '<li class="inbox-detail__empty">No messages yet.</li>'}</ul>
             ${loadMore}
           </div>
           <div class="inbox-split__detail" id="msg-detail-pane">${renderMessageDetail(active, d)}</div>
@@ -154,24 +155,25 @@
 
       function renderCompose(d) {
         if (!d.outbound?.enabled) {
-          return `<div class="console-banner">Outbound send unavailable (Resend not configured on API).</div>`;
+          return `<p class="console-empty">Sending is off. Resend is not configured on this API.</p>`;
         }
         let banner = "";
         if (!d.outbound.verifiedFrom) {
           const hint = d.outbound.hint
             ? esc(d.outbound.hint)
             : "Set <code>OUTBOUND_FROM</code> on the Worker for a verified send domain.";
-          banner = `<div class="console-banner">${hint} <a href="/docs/outbound.html">Setup guide</a></div>`;
+          banner = `<p class="console-empty">${hint} <a class="c2-link-in" href="/docs/outbound.html">Setup guide</a></p>`;
         }
         return `${banner}
           <div class="console-compose" id="compose">
-            <h2>Send email</h2>
-            <label for="send-to">To</label>
-            <input id="send-to" type="email" placeholder="user@example.com" />
-            <label for="send-subject">Subject</label>
-            <input id="send-subject" type="text" placeholder="Hello from MailAgent" />
-            <label for="send-text">Body</label>
-            <textarea id="send-text" placeholder="Plain text body…"></textarea>
+            <div class="inbox-compose__row">
+              <label class="sr-only" for="send-to">To</label>
+              <input id="send-to" type="email" placeholder="To, e.g. user@example.com" />
+              <label class="sr-only" for="send-subject">Subject</label>
+              <input id="send-subject" type="text" placeholder="Subject" />
+            </div>
+            <label class="sr-only" for="send-text">Body</label>
+            <textarea id="send-text" placeholder="Plain text body"></textarea>
             <button type="button" class="app-btn" id="send-btn">Send</button>
           </div>`;
       }
@@ -230,16 +232,16 @@
 
       function renderNotifyRows(rows) {
         if (!rows?.length) {
-          return `<p class="console-empty">No notify relay deliveries yet.</p>`;
+          return `<p class="console-empty c2-pad">No notify relay deliveries yet.</p>`;
         }
         let t = `<table class="console-table"><thead><tr><th>Status</th><th>To</th><th>Resend</th><th>Msg</th><th>When</th></tr></thead><tbody>`;
         for (const row of rows) {
           t += `<tr>
-            <td>${row.ok ? "OK" : "fail"}</td>
-            <td class="debug-mono">${esc(row.notifyEmail)}</td>
+            <td><span class="debug-badge ${row.ok ? "debug-badge--ok" : "debug-badge--err"}">${row.ok ? "ok" : "fail"}</span></td>
+            <td><code>${esc(row.notifyEmail)}</code></td>
             <td><code>${esc(row.resendId || row.error || "—")}</code></td>
             <td><code>${esc(row.messageId || "—")}</code></td>
-            <td>${esc(new Date(row.createdAt).toLocaleString())}</td>
+            <td class="c2-muted">${esc(new Date(row.createdAt).toLocaleString())}</td>
           </tr>`;
         }
         return `${t}</tbody></table>`;
@@ -248,12 +250,12 @@
       async function reloadNotify() {
         const box = document.getElementById("notify-log");
         if (!box) return;
-        box.textContent = "Loading…";
+        box.innerHTML = '<p class="console-empty c2-pad">Loading…</p>';
         const r = await api(
           `/v1/inboxes/${encodeURIComponent(inboxId)}/notify-deliveries?limit=50`
         );
         if (!r.ok) {
-          box.innerHTML = `<p class="app-err">${esc(r.json.error || r.status)}</p>`;
+          box.innerHTML = `<p class="console-empty c2-pad">${esc(r.json.error || r.status)}</p>`;
           return;
         }
         box.innerHTML = renderNotifyRows(r.json.deliveries);
@@ -261,16 +263,16 @@
 
       function renderCallbackRows(rows) {
         if (!rows?.length) {
-          return `<p class="console-empty">No webhook deliveries yet.</p>`;
+          return `<p class="console-empty c2-pad">No webhook deliveries yet.</p>`;
         }
         let t = `<table class="console-table"><thead><tr><th>Status</th><th>Code</th><th>URL</th><th>Msg</th><th>When</th></tr></thead><tbody>`;
         for (const cb of rows) {
           t += `<tr>
-            <td>${cb.ok ? "OK" : "fail"}</td>
+            <td><span class="debug-badge ${cb.ok ? "debug-badge--ok" : "debug-badge--err"}">${cb.ok ? "ok" : "fail"}</span></td>
             <td>${cb.statusCode ?? "—"}</td>
-            <td class="debug-mono">${esc(cb.callbackUrl)}</td>
+            <td><code>${esc(cb.callbackUrl)}</code></td>
             <td><code>${esc(cb.messageId || "—")}</code></td>
-            <td>${esc(new Date(cb.createdAt).toLocaleString())}</td>
+            <td class="c2-muted">${esc(new Date(cb.createdAt).toLocaleString())}</td>
           </tr>`;
         }
         return `${t}</tbody></table>`;
@@ -279,12 +281,12 @@
       async function reloadCallbacks() {
         const box = document.getElementById("callback-log");
         if (!box) return;
-        box.textContent = "Loading…";
+        box.innerHTML = '<p class="console-empty c2-pad">Loading…</p>';
         const r = await api(
           `/v1/inboxes/${encodeURIComponent(inboxId)}/callbacks?limit=50`
         );
         if (!r.ok) {
-          box.innerHTML = `<p class="app-err">${esc(r.json.error || r.status)}</p>`;
+          box.innerHTML = `<p class="console-empty c2-pad">${esc(r.json.error || r.status)}</p>`;
           return;
         }
         box.innerHTML = renderCallbackRows(r.json.deliveries);
@@ -322,99 +324,92 @@
       }
 
       function renderSimulate(scenarios) {
-        let opts = `<option value="">custom OTP</option>`;
+        let opts = `<option value="">Custom OTP</option>`;
         for (const s of scenarios) {
-          opts += `<option value="${esc(s.id)}">${esc(s.id)} — ${esc(s.description || "")}</option>`;
+          opts += `<option value="${esc(s.id)}">${esc(s.id)}${s.description ? `, ${esc(s.description)}` : ""}</option>`;
         }
-        return `<div class="console-key-form" id="simulate-box">
-          <h2>Simulate message</h2>
-          <p class="console-meta">Inject test mail without SMTP — same presets as MCP <code>scenario</code>.</p>
-          <label for="sim-scenario">Scenario</label>
+        return `<div class="console-key-form c2-form c2-form--bar" id="simulate-box">
+          <span class="inbox-tool__name">Simulate</span>
+          <label class="sr-only" for="sim-scenario">Scenario</label>
           <select id="sim-scenario">${opts}</select>
-          <button type="button" class="app-btn app-btn--ghost" id="sim-inject">Inject</button>
+          <button type="button" class="app-btn" id="sim-inject">Inject message</button>
         </div>`;
       }
 
       async function renderDetail(d) {
         titleEl.textContent = d.address || "Inbox";
-        leadEl.textContent = d.label
-          ? `Label: ${d.label} · expires ${new Date(d.expiresAt).toLocaleString()}`
-          : `Expires ${new Date(d.expiresAt).toLocaleString()}`;
-
-        let html = `<p class="console-meta"><code>${esc(d.id)}</code>`;
-        if (d.callbackUrl) html += ` · callback configured`;
-        if (d.notifyEmail) {
-          html += ` · notify <span class="debug-mono">${esc(d.notifyEmail)}</span> (${esc(d.notifyMode || "verification")})`;
-        }
-        html += `</p>`;
 
         const debugHref = d.debugUiUrl || d.links?.debug || `/debug.html?inbox=${esc(d.id)}`;
-        html += `<div class="console-banner">Timeout or wrong mail?
-          <a href="${esc(debugHref)}"><strong>Debug UI</strong></a>
-          · <a href="${esc(d.links?.diagnose || "#")}" target="_blank" rel="noopener">Diagnose JSON</a>
-        </div>`;
+        document.getElementById("head-acts").innerHTML = `<a class="c2-act" href="${esc(debugHref)}">Debug</a>${
+          d.links?.diagnose ? `<a class="c2-act" href="${esc(d.links.diagnose)}" target="_blank" rel="noopener">Diagnose JSON</a>` : ""
+        }`;
+        const facts = [`<code>${esc(d.id)}</code>`];
+        if (d.callbackUrl) facts.push("Callback on");
+        if (d.notifyEmail) facts.push(`Notify <code>${esc(d.notifyEmail)}</code>, ${esc(d.notifyMode || "verification")}`);
+
+        const section = (title, body, opts = {}) => `<section class="dash-section"${opts.id ? ` id="${opts.id}"` : ""}>
+          ${opts.action ? `<div class="c2-head"><h2 class="dash-section__title">${title}</h2>${opts.action}</div>` : `<h2 class="dash-section__title">${title}</h2>`}
+          <div class="dash-panel"><div class="dash-panel__body${opts.padded ? " dash-panel__body--padded" : ""}">${body}</div></div>
+        </section>`;
+
+        if (d.label) facts.unshift(esc(d.label));
+        facts.push(`Expires ${esc(new Date(d.expiresAt).toLocaleString())}`);
+        leadEl.innerHTML = facts.join('<span class="inbox-dot">·</span>');
+        let html = "";
+
+        html += `<section class="dash-section"><div class="dash-panel"><div class="dash-panel__body" id="inbox-split-mount">${renderMessageList(d)}</div></div></section>`;
 
         const scenarios = await loadSimulateScenarios();
-        html += renderSimulate(scenarios);
-
-        html += `<div class="console-key-form" id="search-box">
-          <h2>Search messages</h2>
-          <div class="search-suggest">
-            <label for="search-q">Query</label>
-            <input id="search-q" type="text" placeholder="verification code" autocomplete="off" aria-autocomplete="list" aria-controls="search-suggest" aria-expanded="false" />
-            <ul id="search-suggest" class="search-suggest__list" role="listbox" hidden></ul>
+        html += section("Test tools", `${renderSimulate(scenarios)}
+          <div class="console-key-form c2-form c2-form--bar" id="search-box">
+            <span class="inbox-tool__name">Search</span>
+            <div class="search-suggest">
+              <label class="sr-only" for="search-q">Query</label>
+              <input id="search-q" type="text" placeholder="e.g. verification code" autocomplete="off" aria-autocomplete="list" aria-controls="search-suggest" aria-expanded="false" />
+              <ul id="search-suggest" class="search-suggest__list" role="listbox" hidden></ul>
+            </div>
+            <label class="sr-only" for="search-mode">Mode</label>
+            <select id="search-mode">
+              <option value="auto">Auto</option>
+              <option value="keyword">Keyword</option>
+              <option value="semantic">Semantic</option>
+            </select>
+            <button type="button" class="app-btn" id="search-btn">Search</button>
           </div>
-          <label for="search-mode">Mode</label>
-          <select id="search-mode">
-            <option value="auto">auto</option>
-            <option value="keyword">keyword</option>
-            <option value="semantic">semantic</option>
-          </select>
-          <button type="button" class="app-btn app-btn--ghost" id="search-btn">Search</button>
-          <div id="search-results" class="console-meta"></div>
-        </div>`;
+          <div id="search-results" class="inbox-search-results"></div>`);
 
-        html += renderCompose(d);
+        html += section("Send email", renderCompose(d), { padded: true });
 
         if (d.troubleshooting?.length) {
-          html += `<h2>Hints</h2><ul class="console-keys">`;
-          for (const h of d.troubleshooting) html += `<li>${esc(h)}</li>`;
-          html += `</ul>`;
+          html += section("Hints", `<ul class="inbox-hints">${d.troubleshooting.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>`, { padded: true });
         }
 
-        html += `<div id="inbox-split-mount">${renderMessageList(d)}</div>`;
-
-        html += `<h2>Threads (${d.threads?.length ?? 0})</h2>`;
+        let threads;
         if (!d.threads?.length) {
-          html += `<p class="console-empty">No threads.</p>`;
+          threads = `<p class="console-empty c2-pad">No threads yet.</p>`;
         } else {
-          html += `<table class="console-table"><thead><tr><th>Subject</th><th>Msgs</th><th>Last</th></tr></thead><tbody>`;
+          threads = `<table class="console-table"><thead><tr><th>Subject</th><th>Messages</th><th>Last</th></tr></thead><tbody>`;
           for (const t of d.threads) {
-            html += `<tr>
-              <td>${esc(t.subject || "(no subject)")}</td>
+            threads += `<tr>
+              <td class="c2-strong">${esc(t.subject || "(no subject)")}</td>
               <td>${t.messageCount}</td>
-              <td>${esc(new Date(t.lastMessageAt).toLocaleString())}</td>
+              <td class="c2-muted">${esc(new Date(t.lastMessageAt).toLocaleString())}</td>
             </tr>`;
           }
-          html += `</tbody></table>`;
+          threads += `</tbody></table>`;
         }
+        html += section(`Threads <span class="c2-count">${d.threads?.length ?? 0}</span>`, threads);
 
         if (d.notifyEmail) {
-          html += `<h2>Notify relay</h2>
-            <p class="console-meta">OTP/summary to <code>notifyEmail</code>. API: <code>GET …/notify-deliveries</code></p>
-            <button type="button" class="app-btn app-btn--ghost" id="reload-notify">Refresh notify log</button>
-            <div id="notify-log">${renderNotifyRows(d.notifyDeliveries)}</div>`;
+          html += section("Notify relay", `<div id="notify-log">${renderNotifyRows(d.notifyDeliveries)}</div>`, {
+            action: `<button type="button" class="c2-act" id="reload-notify">Refresh</button>`,
+          });
         }
 
-        html += `<h2>Callback deliveries</h2>
-          <p class="console-meta">Per-inbox <code>callbackUrl</code> and team webhook deliveries. API: <code>GET …/callbacks</code></p>
-          <button type="button" class="app-btn app-btn--ghost" id="reload-callbacks">Refresh log</button>
-          <div id="callback-log">${renderCallbackRows(d.callbacks)}</div>`;
+        html += section("Callback deliveries", `<div id="callback-log">${renderCallbackRows(d.callbacks)}</div>`, {
+          action: `<button type="button" class="c2-act" id="reload-callbacks">Refresh</button>`,
+        });
 
-        html += `<p class="console-links">
-          <a href="${esc(debugHref)}">Full debug UI</a>
-          · <a href="${esc(d.links?.diagnose || "#")}" target="_blank" rel="noopener">GET diagnose</a>
-        </p>`;
         out.innerHTML = html;
         bindCompose(d);
         bindMessageList(d);
@@ -463,7 +458,7 @@
           `/v1/inboxes/${encodeURIComponent(inboxId)}/search?q=${encodeURIComponent(q)}&mode=${encodeURIComponent(mode)}&limit=20`
         );
         if (!r.ok) {
-          if (box) box.innerHTML = `<span class="app-err">${esc(r.json.error || r.status)}</span>`;
+          if (box) box.textContent = r.json.error || String(r.status);
           return;
         }
         const hits = r.json.results || r.json.matches || [];
@@ -474,7 +469,7 @@
         const rows = hits
           .map(
             (h) =>
-              `<tr><td>${esc(h.from || h.from_addr)}</td><td>${esc(h.subject)}</td><td>${esc(h.snippet || h.preview || "—")}</td></tr>`
+              `<tr><td><code>${esc(h.from || h.from_addr)}</code></td><td class="c2-strong">${esc(h.subject)}</td><td class="c2-muted">${esc(h.snippet || h.preview || "—")}</td></tr>`
           )
           .join("");
         if (box) {
@@ -565,7 +560,7 @@
 
         const r = await api(`/v1/console/inboxes/${encodeURIComponent(inboxId)}`);
         if (!r.ok) {
-          out.innerHTML = `<p class="app-err">${esc(r.json.error || r.status)}</p>`;
+          out.innerHTML = `<div class="dash-panel"><div class="dash-panel__body dash-panel__body--padded"><p class="console-empty">${esc(r.json.error || r.status)}</p></div></div>`;
           return;
         }
         lastDetail = r.json;

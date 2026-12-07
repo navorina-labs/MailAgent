@@ -14,7 +14,7 @@
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/app-ledger.css?v=14" />
-    <link rel="stylesheet" href="/app-c2.css?v=3" />
+    <link rel="stylesheet" href="/app-c2.css?v=23" />
   </head>
   <body class="app-page" data-site="app" data-doc="agent-runs">
     <div id="site-nav"></div>
@@ -25,26 +25,29 @@
         <header class="dash-toolbar" data-gate-hide>
           <div>
             <h1>Runs</h1>
-            <p class="dash-toolbar__sub">Autonomous agent sessions, timelines, and tool traces.</p>
+            <p class="dash-toolbar__sub">Agent sessions with their inboxes and timelines.</p>
           </div>
         </header>
-        <div class="dash-panel" data-gate-hide>
-          <div class="dash-panel__body dash-panel__body--padded">
-          <div class="workspace-form-grid" style="margin-bottom:16px">
-            <label for="filter">Filter runId (optional)<input id="filter" type="text" placeholder="cursor-session-42" /></label>
-            <label for="label-filter">Filter label prefix (optional)<input id="label-filter" type="text" placeholder="ci-" /></label>
-          </div>
-          <button type="button" class="app-btn app-btn--ghost" id="reload-runs">Refresh</button>
-          <div id="list"></div>
-          </div>
-        </div>
+        <section class="dash-section" data-gate-hide>
+          <div class="dash-panel"><div class="dash-panel__body">
+            <form class="console-key-form c2-form c2-form--bar" id="runs-form">
+              <label class="sr-only" for="filter">Run ID</label>
+              <input id="filter" type="text" placeholder="Run ID, e.g. cursor-session-42" />
+              <label class="sr-only" for="label-filter">Label prefix</label>
+              <input id="label-filter" type="text" placeholder="Label prefix, e.g. ci-" />
+              <button type="submit" class="app-btn">Refresh</button>
+            </form>
+            <p class="console-empty c2-pad" id="runs-note" hidden></p>
+          </div></div>
+        </section>
+        <section class="dash-section runs-list" id="list" data-gate-hide></section>
       </div>
     </main>
 
     <div id="site-footer"></div>
     <script src="/console-ui.js"></script>
     <script src="/site-shell.js?v=20261207-c2" defer></script>
-    <script src="/app-connect-gate.js" defer></script>
+    <script src="/app-connect-gate.js?v=20261207-c2" defer></script>
     <script src="/app-session.js" defer></script>
     <script>
       const UI = () => window.MailAgentUI;
@@ -65,49 +68,66 @@
         return UI().statusBadge(status);
       }
 
+      const noteEl = document.getElementById("runs-note");
+      function note(html) {
+        noteEl.innerHTML = html;
+        noteEl.hidden = !html;
+      }
+
+      function when(iso) {
+        if (!iso) return "";
+        const d = new Date(iso);
+        return Number.isNaN(d.getTime()) ? esc(iso) : esc(d.toLocaleString());
+      }
+
       function renderRuns(runs) {
         if (!runs.length) {
-          listEl.innerHTML =
-            '<p class="app-lead" style="margin-top:24px">No active agent runs. Use <code>runId</code> in MCP or <code>POST /v1/agent/verify</code>.</p>';
+          note('No agent runs yet. Pass a <code>runId</code> from MCP or call <code>POST /v1/agent/verify</code>.');
+          listEl.innerHTML = "";
           return;
         }
+        note("");
         const timelineHtml = (timeline) => {
           if (!Array.isArray(timeline) || !timeline.length) {
-            return '<p class="meta">No timeline events yet.</p>';
+            return '<p class="console-empty c2-pad">No timeline events yet.</p>';
           }
-          return `<ol class="timeline-list">${timeline
+          return `<ol class="run-timeline">${timeline
             .map(
               (e) => `<li>
-                <strong>${esc(e.title || e.type)}</strong>
+                <span class="run-timeline__dot"></span>
+                <div class="run-timeline__main">
+                  <strong>${esc(e.title || e.type)}</strong>
+                  ${
+                    e.inboxId || e.messageId
+                      ? `<span>${e.inboxId ? esc(e.inboxId) : ""}${e.inboxId && e.messageId ? " · " : ""}${e.messageId ? esc(e.messageId) : ""}</span>`
+                      : ""
+                  }
+                </div>
                 ${badgeForTimeline(e.status)}
-                <span class="meta">${esc(e.at)}</span>
-                ${
-                  e.inboxId || e.messageId
-                    ? `<div class="meta">${e.inboxId ? `inbox ${esc(e.inboxId)}` : ""}${
-                        e.messageId ? ` · message ${esc(e.messageId)}` : ""
-                      }</div>`
-                    : ""
-                }
+                <time>${when(e.at)}</time>
               </li>`
             )
             .join("")}</ol>`;
         };
         listEl.innerHTML = runs
           .map(
-            (r) => `<div class="run-card">
-              <h3><code>${esc(r.runId)}</code> · ${r.inboxCount} inbox(es)</h3>
-              <p class="meta">Latest: ${esc(r.latestAt)}</p>
-              <ul>${r.inboxes
+            (r) => `<article class="dash-panel run-card"><div class="dash-panel__body">
+              <header class="run-card__head">
+                <h2><code>${esc(r.runId)}</code></h2>
+                <span>${r.inboxCount} ${r.inboxCount === 1 ? "inbox" : "inboxes"} · latest ${when(r.latestAt)}</span>
+              </header>
+              <table class="console-table"><thead><tr><th>Label</th><th>Address</th><th>ID</th><th></th></tr></thead><tbody>${r.inboxes
                 .map(
-                  (i) =>
-                    `<li><code>${esc(i.id)}</code> ${esc(i.address)}${i.label ? ` <span class="meta">(${esc(i.label)})</span>` : ""}
-                      — <a href="/console-inbox.html?inbox=${encodeURIComponent(i.id)}">console</a>
-                      · <a href="/console-inbox.html?inbox=${encodeURIComponent(i.id)}#simulate-box">simulate</a>
-                      · <a href="/debug.html?inbox=${encodeURIComponent(i.id)}">debug</a></li>`
+                  (i) => `<tr>
+                    <td class="c2-strong">${i.label ? esc(i.label) : '<span class="c2-muted">No label</span>'}</td>
+                    <td><code>${esc(i.address)}</code></td>
+                    <td class="c2-muted"><code>${esc(i.id)}</code></td>
+                    <td class="c2-acts"><a class="c2-act" href="/console-inbox.html?inbox=${encodeURIComponent(i.id)}">Open</a><a class="c2-act" href="/debug.html?inbox=${encodeURIComponent(i.id)}">Debug</a></td>
+                  </tr>`
                 )
-                .join("")}</ul>
-              ${r.session ? `<h4>Timeline</h4>${timelineHtml(r.session.timeline)}` : ""}
-            </div>`
+                .join("")}</tbody></table>
+              ${r.session ? `<div class="run-card__sub">Timeline</div>${timelineHtml(r.session.timeline)}` : ""}
+            </div></article>`
           )
           .join("");
       }
@@ -131,6 +151,7 @@
           desc: "Autonomous agent sessions, timelines, and tool traces load after you connect.",
         });
         listEl.innerHTML = "";
+        note("");
       }
 
       document.addEventListener("mailagent:session-ready", () => {
@@ -144,7 +165,7 @@
           return;
         }
         Gate()?.clearConnectGate(gateEl);
-        listEl.innerHTML = '<p class="app-lead" style="margin-top:24px">Loading…</p>';
+        note("Loading runs…");
         const q = new URLSearchParams();
         const runId = filterEl.value.trim();
         const label = labelFilterEl.value.trim();
@@ -156,7 +177,8 @@
         const res = await App().api(path);
         const data = res.json;
         if (!res.ok) {
-          listEl.innerHTML = `<p class="app-err">${esc(data.error || res.status)}</p>`;
+          note(esc(data.error || res.status));
+          listEl.innerHTML = "";
           return;
         }
         cachedRuns = data.runs ?? (data.runId ? [data] : []);
@@ -167,7 +189,10 @@
         }
       }
 
-      document.getElementById("reload-runs").onclick = loadRuns;
+      document.getElementById("runs-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        loadRuns();
+      });
       document.addEventListener("mailagent:connect", loadRuns);
       document.addEventListener("mailagent:disconnect", showEmptyState);
       const debouncedFilter = UI().debounce(applyClientFilter, 320);
