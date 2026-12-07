@@ -179,8 +179,8 @@ body:not(.app-page) :is(h1, h2, h3, h4, .section-title, [class*="gradient"]) {
 }
 
 /* logo mark: same tile as the landing header */
-body:not(.app-page) .logo-mark { width: 20px; height: 20px; border-radius: 0; background: none; box-shadow: none; }
-body:not(.app-page) .logo-mark svg { width: 20px; height: 20px; }
+body:not(.app-page) .logo-mark { width: 18px; height: 18px; border-radius: 0; background: none; box-shadow: none; }
+body:not(.app-page) .logo-mark svg { width: 18px; height: 18px; }
 body:not(.app-page) :is(.logo, .dash-sidebar__logo) { gap: 8px; }
 
 
