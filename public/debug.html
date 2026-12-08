@@ -14,7 +14,7 @@
     </script>
     <title>Debug inboxes — MailAgent</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#f4f4f1" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -23,6 +23,7 @@
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/app-ledger.css?v=14" />
+    <link rel="stylesheet" href="/app-c2.css?v=23" />
     <style>
       .debug-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; margin: 1rem 0; }
       .debug-table th, .debug-table td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border, #333); vertical-align: top; }
@@ -44,27 +45,30 @@
         <header class="dash-toolbar" data-gate-hide>
           <div>
             <h1>Debug</h1>
-            <p class="dash-toolbar__sub">Inspect inboxes, simulate messages, and diagnose delivery.</p>
+            <p class="dash-toolbar__sub">Inspect an inbox, inject a test message, check callbacks.</p>
           </div>
         </header>
-        <div class="dash-panel" data-gate-hide>
-          <div class="dash-panel__body dash-panel__body--padded">
-          <div class="workspace-form-grid" style="margin-bottom:12px">
-            <label for="label">Label filter (optional)<input id="label" type="text" placeholder="ci-12345" /></label>
-          </div>
-          <button type="button" class="app-btn app-btn--ghost" id="reload-inboxes">Load inboxes</button>
-          <p class="app-err" id="err" hidden></p>
-          <ul class="app-list" id="list"></ul>
-          <div id="detail" hidden></div>
-          </div>
-        </div>
+        <section class="dash-section" data-gate-hide>
+          <div class="dash-panel"><div class="dash-panel__body">
+            <form class="console-key-form c2-form c2-form--bar" id="filter-form">
+              <label class="sr-only" for="label">Label filter</label>
+              <input id="label" type="text" placeholder="Filter by label, e.g. ci-12345" />
+              <button type="submit" class="app-btn">Load inboxes</button>
+            </form>
+            <p class="console-empty c2-pad" id="err" hidden></p>
+            <table class="console-table" id="list-table" hidden>
+              <thead><tr><th>Label</th><th>Address</th><th>ID</th><th></th></tr></thead>
+              <tbody id="list"></tbody>
+            </table>
+          </div></div>
+        </section>
+        <section class="dash-section debug-detail" id="detail" hidden></section>
       </div>
     </main>
 
     <div id="site-footer"></div>
-    <script src="/site-shell.js?v=20261207-arc3" defer></script>
-    <script src="/app-connect-gate.js" defer></script>
-    <script src="/app-insights.js" defer></script>
+    <script src="/site-shell.js?v=20261207-c2" defer></script>
+    <script src="/app-connect-gate.js?v=20261207-c2" defer></script>
     <script src="/app-session.js" defer></script>
     <script>
       const App = () => window.MailAgentApp;
@@ -99,7 +103,12 @@
         }
       });
 
-      document.getElementById("reload-inboxes").addEventListener("click", () => loadInboxList());
+      const listTable = document.getElementById("list-table");
+      const boxes = new Map();
+      document.getElementById("filter-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        loadInboxList();
+      });
       document.addEventListener("mailagent:connect", () => {
         Gate()?.clearConnectGate(gateEl);
         loadInboxList();
@@ -168,6 +177,7 @@
         errEl.hidden = true;
         detailEl.hidden = true;
         listEl.innerHTML = "";
+        listTable.hidden = true;
         const label = labelEl.value.trim();
         const q = label ? `?label=${encodeURIComponent(label)}&limit=50` : "?limit=50";
         try {
@@ -184,12 +194,19 @@
             return;
           }
           for (const box of inboxes) {
-            const li = document.createElement("li");
-            li.innerHTML = `<strong>${esc(box.id)}</strong><br /><span class="debug-mono">${esc(box.address)}</span>${box.label ? `<br />label: ${esc(box.label)}` : ""}`;
-            li.style.cursor = "pointer";
-            li.addEventListener("click", () => loadInboxDetail(box.id, box));
-            listEl.appendChild(li);
+            boxes.set(box.id, box);
+            const tr = document.createElement("tr");
+            tr.className = "debug-row";
+            tr.dataset.id = box.id;
+            tr.innerHTML = `<td class="c2-strong">${box.label ? esc(box.label) : '<span class="c2-muted">No label</span>'}</td>
+              <td><code>${esc(box.address)}</code></td>
+              <td class="c2-muted"><code>${esc(box.id)}</code></td>
+              <td class="c2-acts"><button type="button" class="c2-act">Inspect</button></td>`;
+            tr.addEventListener("click", () => loadInboxDetail(box.id, box));
+            listEl.appendChild(tr);
           }
+          listTable.hidden = false;
+          markActive(new URLSearchParams(location.search).get("inbox"));
         } catch (err) {
           errEl.textContent = String(err);
           errEl.hidden = false;
@@ -198,84 +215,88 @@
 
       async function loadInboxDetail(id, boxMeta) {
         detailEl.hidden = false;
-        detailEl.innerHTML = "<p>Loading…</p>";
+        markActive(id);
+        detailEl.innerHTML = `<div class="dash-panel"><div class="dash-panel__body dash-panel__body--padded"><p class="console-empty">Loading inbox…</p></div></div>`;
         const { base, res: diagRes, data: diag } = await authFetch(`/v1/inboxes/${id}/diagnose`);
         if (!diagRes.ok) {
-          detailEl.innerHTML = `<p class="app-err">${esc(diag.error || diagRes.statusText)}</p>`;
+          detailEl.innerHTML = `<div class="dash-panel"><div class="dash-panel__body dash-panel__body--padded"><p class="console-empty">${esc(diag.error || diagRes.statusText)}</p></div></div>`;
           return;
         }
         const messages = diag.messages || [];
         const deliveries = diag.callbacks || [];
 
-        let html = `<h2>Inbox ${esc(id)}</h2>`;
-        if (diag.address) html += `<p class="debug-mono">${esc(diag.address)}</p>`;
-        if (diag.label) html += `<p>label: ${esc(diag.label)}</p>`;
-
-        if (Array.isArray(diag.troubleshooting) && diag.troubleshooting.length) {
-          html += `<h3>Troubleshooting</h3><ul class="doc-list">`;
-          for (const step of diag.troubleshooting) {
-            html += `<li>${esc(step)}</li>`;
-          }
-          html += `</ul>`;
-        }
-
         const scenarios = await loadSimulateScenarios();
-        html += `<div class="debug-actions">`;
-        html += `<label>Simulate <select id="sim-scenario">`;
-        html += `<option value="">custom OTP</option>`;
-        for (const s of scenarios) {
-          html += `<option value="${esc(s.id)}">${esc(s.id)}</option>`;
-        }
-        html += `</select></label>`;
-        html += btn("Inject", () => {
+        boxMeta = boxes.get(id) || boxMeta;
+        const title = diag.label || boxMeta?.label || id;
+        const address = diag.address || boxMeta?.address;
+        let html = `<div class="c2-head"><div><h2 class="dash-section__title">${esc(title)}</h2>
+          <p class="debug-sub">${address ? `<code>${esc(address)}</code>` : ""}${title !== id ? `<span>${esc(id)}</span>` : ""}</p></div>
+          ${btn("Refresh", () => loadInboxDetail(id, boxMeta), "c2-act")}</div>`;
+
+        html += `<div class="dash-panel"><div class="dash-panel__body">`;
+        html += `<div class="console-key-form c2-form c2-form--bar debug-tools">`;
+        html += `<label class="sr-only" for="sim-scenario">Scenario</label><select id="sim-scenario"><option value="">Custom OTP</option>`;
+        for (const s of scenarios) html += `<option value="${esc(s.id)}">${esc(s.id)}</option>`;
+        html += `</select>`;
+        html += btn("Inject message", () => {
           const sel = document.getElementById("sim-scenario");
-          const scenario = sel?.value?.trim() || undefined;
-          simulateInbox(id, scenario);
-        });
-        html += btn("Copy wait curl", () => copyCurl(base, id, "wait"));
-        html += btn("Copy extract curl", () => copyCurl(base, id, "extract"));
-        html += btn("Copy diagnose curl", () => copyCurl(base, id, "diagnose"));
-        if (diag.debugUiUrl) {
-          html += `<a href="${esc(diag.debugUiUrl)}" target="_blank" rel="noopener"><button type="button">Open share link</button></a>`;
-        }
-        html += btn("Refresh", () => loadInboxDetail(id, boxMeta));
+          simulateInbox(id, sel?.value?.trim() || undefined);
+        }, "app-btn");
+        html += `<span class="debug-tools__sep"></span>`;
+        html += btn("Copy wait curl", () => copyCurl(base, id, "wait"), "c2-act");
+        html += btn("Copy extract curl", () => copyCurl(base, id, "extract"), "c2-act");
+        html += btn("Copy diagnose curl", () => copyCurl(base, id, "diagnose"), "c2-act");
+        if (diag.debugUiUrl) html += `<a class="c2-act" href="${esc(diag.debugUiUrl)}" target="_blank" rel="noopener">Share link</a>`;
         html += `</div>`;
 
-        html += `<h3>Messages (${messages.length})</h3>`;
+        if (Array.isArray(diag.troubleshooting) && diag.troubleshooting.length) {
+          html += `<div class="debug-tips"><h3>Troubleshooting</h3><ul>`;
+          for (const step of diag.troubleshooting) html += `<li>${esc(step)}</li>`;
+          html += `</ul></div>`;
+        }
+        html += `</div></div>`;
+
+        html += `<div class="dash-panel"><div class="dash-panel__body"><div class="c2-card-head"><h3>Messages</h3><span>${messages.length}</span></div>`;
         if (!messages.length) {
-          html += `<p class="doc-note">No messages — check webhook, allowlist, staging send.</p>`;
+          html += `<p class="console-empty c2-pad">No messages yet. Check the webhook, the sender allowlist or send from staging.</p>`;
         } else {
-          html += `<table class="debug-table"><thead><tr><th>From</th><th>Subject</th><th>OTP</th><th>Links</th><th>Meta</th></tr></thead><tbody>`;
+          html += `<table class="console-table"><thead><tr><th>From</th><th>Subject</th><th>OTP</th><th>Links</th><th></th></tr></thead><tbody>`;
           for (const m of messages) {
             const badges = [];
             if (m.hasRaw) badges.push('<span class="debug-badge debug-badge--ok">raw</span>');
             if (m.attachmentCount > 0) badges.push(`<span class="debug-badge">${m.attachmentCount} att</span>`);
-            const links = (m.links || []).slice(0, 2).map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">link</a>`).join(" ");
-            html += `<tr><td class="debug-mono">${esc(m.from || "")}</td><td>${esc(m.subject || "")}</td><td><strong>${esc(m.otp || "—")}</strong></td><td>${links || "—"}</td><td>${badges.join("")}${m.rawUrl ? ` <a href="${esc(base + m.rawUrl)}" target="_blank">.eml</a>` : ""}</td></tr>`;
+            const links = (m.links || []).slice(0, 2).map((u, i) => `<a class="c2-link-in" href="${esc(u)}" target="_blank" rel="noopener">Link ${i + 1}</a>`).join(" ");
+            html += `<tr><td><code>${esc(m.from || "")}</code></td><td class="c2-strong">${esc(m.subject || "")}</td><td>${m.otp ? `<code class="debug-otp">${esc(m.otp)}</code>` : '<span class="c2-muted">None</span>'}</td><td>${links || '<span class="c2-muted">None</span>'}</td><td class="c2-acts">${badges.join("")}${m.rawUrl ? `<a class="c2-act" href="${esc(base + m.rawUrl)}" target="_blank">.eml</a>` : ""}</td></tr>`;
           }
           html += `</tbody></table>`;
         }
+        html += `</div></div>`;
 
-        html += `<h3>Callback log (${deliveries.length})</h3>`;
+        html += `<div class="dash-panel"><div class="dash-panel__body"><div class="c2-card-head"><h3>Callback log</h3><span>${deliveries.length}</span></div>`;
         if (!deliveries.length) {
-          html += `<p class="doc-note">No callback deliveries (callbackUrl not set or no messages yet).</p>`;
+          html += `<p class="console-empty c2-pad">No callback deliveries. Set a callbackUrl on the inbox to see them here.</p>`;
         } else {
-          html += `<table class="debug-table"><thead><tr><th>OK</th><th>Status</th><th>URL</th><th>Error</th><th>At</th></tr></thead><tbody>`;
+          html += `<table class="console-table"><thead><tr><th>Result</th><th>Status</th><th>URL</th><th>Error</th><th>At</th></tr></thead><tbody>`;
           for (const d of deliveries) {
             const okCls = d.ok ? "debug-badge--ok" : "debug-badge--err";
-            html += `<tr><td><span class="debug-badge ${okCls}">${d.ok ? "ok" : "fail"}</span></td><td>${esc(String(d.statusCode ?? "—"))}</td><td class="debug-mono">${esc(d.callbackUrl || "")}</td><td>${esc(d.error || "—")}</td><td>${esc(d.createdAt || "")}</td></tr>`;
+            html += `<tr><td><span class="debug-badge ${okCls}">${d.ok ? "ok" : "fail"}</span></td><td>${esc(String(d.statusCode ?? "—"))}</td><td><code>${esc(d.callbackUrl || "")}</code></td><td class="c2-muted">${esc(d.error || "—")}</td><td class="c2-muted">${esc(d.createdAt ? new Date(d.createdAt).toLocaleString() : "")}</td></tr>`;
           }
           html += `</tbody></table>`;
         }
+        html += `</div></div>`;
 
         detailEl.innerHTML = html;
         history.replaceState(null, "", `?inbox=${encodeURIComponent(id)}`);
       }
 
-      function btn(label, fn) {
+      function btn(label, fn, cls = "c2-act") {
         const id = "b" + Math.random().toString(36).slice(2);
         setTimeout(() => document.getElementById(id)?.addEventListener("click", fn), 0);
-        return `<button type="button" id="${id}">${label}</button>`;
+        return `<button type="button" class="${cls}" id="${id}">${label}</button>`;
+      }
+
+      function markActive(id) {
+        listEl.querySelectorAll(".debug-row").forEach((tr) => tr.classList.toggle("is-active", tr.dataset.id === id));
       }
 
       function copyCurl(base, inboxId, kind) {
@@ -296,7 +317,7 @@
 
       if (deepInbox && !App()?.getKey()) {
         detailEl.hidden = false;
-        detailEl.innerHTML = `<p class="doc-note">Connect with your API key above — inbox <code>${esc(deepInbox)}</code> will open automatically.</p>`;
+        detailEl.innerHTML = `<div class="dash-panel"><div class="dash-panel__body dash-panel__body--padded"><p class="console-empty">Connect your API key and inbox <code>${esc(deepInbox)}</code> opens here.</p></div></div>`;
       }
     </script>
   </body>

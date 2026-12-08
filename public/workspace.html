@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Workspace — MailAgent Console</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#f4f4f1" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,6 +14,7 @@
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/app-ledger.css?v=14" />
+    <link rel="stylesheet" href="/app-c2.css?v=23" />
   </head>
   <body class="app-page" data-site="app" data-doc="workspace">
     <div id="site-nav"></div>
@@ -24,7 +25,7 @@
         <header class="dash-toolbar" data-gate-hide>
           <div>
             <h1>Workspace</h1>
-            <p class="dash-toolbar__sub">Workspace automation without Google Gmail or Calendar OAuth.</p>
+            <p class="dash-toolbar__sub">Summaries, drafts and reminders for inbox mail. No Gmail or Calendar OAuth.</p>
           </div>
           <div id="status-banner" class="workspace-banner" hidden></div>
         </header>
@@ -34,9 +35,8 @@
 
     <div id="site-footer"></div>
     <script src="/console-ui.js"></script>
-    <script src="/site-shell.js?v=20261207-arc3" defer></script>
-    <script src="/app-connect-gate.js" defer></script>
-    <script src="/app-insights.js" defer></script>
+    <script src="/site-shell.js?v=20261207-c2" defer></script>
+    <script src="/app-connect-gate.js?v=20261207-c2" defer></script>
     <script src="/app-session.js" defer></script>
     <script>
       /** Workspace console — Inbox / Triage / Digest / Calendar / Rules / Monitors. */
@@ -177,25 +177,19 @@
           .join("");
         const inbox = selectedNativeInbox();
         const message = selectedNativeMessage();
-        out.innerHTML = `<div class="workspace-toolbar">
-            <div class="workspace-toolbar__field">
-              <label for="native-inbox">MailAgent inbox</label>
-              <select id="native-inbox">${inboxOptions || '<option value="">No inboxes</option>'}</select>
-            </div>
-            <div class="workspace-toolbar__actions">
-              <button type="button" class="app-btn app-btn--ghost" id="native-refresh">Refresh</button>
-              ${inbox ? `<a class="app-btn app-btn--ghost" href="/console-inbox.html?id=${encodeURIComponent(inbox.id)}">Open inbox</a>` : ""}
-            </div>
+        out.innerHTML = `<div class="workspace-toolbar c2-bar">
+            <label class="sr-only" for="native-inbox">MailAgent inbox</label>
+            <select id="native-inbox">${inboxOptions || '<option value="">No inboxes</option>'}</select>
+            <button type="button" class="app-btn app-btn--ghost" id="native-refresh">Refresh</button>
+            ${inbox ? `<a class="app-btn app-btn--ghost" href="/console-inbox.html?id=${encodeURIComponent(inbox.id)}">Open inbox</a>` : ""}
           </div>
           <div class="workspace-grid">
             <section class="workspace-panel-card">
-              <h3>Inbox messages</h3>
-              <p class="console-meta">${inbox ? esc(inbox.address) : "Create an inbox from Dashboard or API first."}</p>
+              <div class="c2-card-head"><h3>Messages</h3><span>${inbox ? esc(inbox.address) : "Create an inbox on Overview or through the API first."}</span></div>
               ${renderNativeMessageList()}
             </section>
             <section class="workspace-panel-card">
-              <h3>Workspace actions</h3>
-              <p class="console-meta">${message ? `${esc(message.subject || "(no subject)")} · ${esc(message.from || "")}` : "Select a message to summarize or draft."}</p>
+              <div class="c2-card-head"><h3>Actions</h3><span>${message ? esc(message.subject || "(no subject)") : "Select a message to summarize or draft."}</span></div>
               <div class="workspace-actions-row workspace-actions-row--ai">
                 <button type="button" class="app-btn" id="native-summarize"${message ? "" : " disabled"}>Summarize</button>
                 <button type="button" class="app-btn app-btn--ghost" id="native-draft"${message ? "" : " disabled"}>Draft reply</button>
@@ -205,8 +199,8 @@
             </section>
           </div>
           <div class="workspace-panel-card">
-            <h3>Forwarding workflow</h3>
-            <p class="console-meta">Use MailAgent addresses directly in tests, forward real mail to a dedicated inbox, or simulate messages for local QA. No Gmail or Calendar OAuth is used.</p>
+            <h3>Forwarding</h3>
+            <p class="console-meta">Use Mail Agent addresses straight in tests, forward real mail to a dedicated inbox, or simulate messages for local QA. No Gmail or Calendar OAuth.</p>
           </div>`;
 
         document.getElementById("native-inbox")?.addEventListener("change", async (e) => {
@@ -1709,7 +1703,7 @@
         const readiness = modelRes.json?.readiness || modelRes.json;
         if (!readiness?.configured) {
           setBanner(
-            `LLM not configured — set DEEPSEEK_API_KEY, QWEN_API_KEY, or local Ollama. <a href="https://github.com/navorina-labs/MailAgent/blob/main/docs/WORKSPACE-LOCAL-LLM.md">Local LLM guide</a>`
+            `No LLM configured. Set <code>DEEPSEEK_API_KEY</code>, <code>QWEN_API_KEY</code> or a local Ollama. <a href="https://github.com/navorina-labs/MailAgent/blob/main/docs/WORKSPACE-LOCAL-LLM.md">Local LLM guide</a>`
           );
         } else {
           setBanner(`Model: ${esc(readiness.model || readiness.provider || "configured")}`);
