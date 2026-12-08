@@ -95,8 +95,8 @@ body.app-page .dash-sidebar__foot {
   border: 0;
 }
 body.app-page .dash-sidebar__logo { color: var(--ink); font-weight: 600; }
-body.app-page .logo-mark { background: none; color: var(--blue); border: 0; box-shadow: none; }
-body.app-page .logo-mark :is(path) { stroke: var(--blue); }
+body.app-page .logo-mark { background: none; color: #18181b; border: 0; box-shadow: none; }
+body.app-page .logo-mark :is(path, circle) { stroke: #18181b; }
 body.app-page .dash-nav__link {
   color: var(--ink-2);
   font-weight: 500;
