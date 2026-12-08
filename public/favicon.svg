@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="2.6 2.6 18.8 18.8" role="img" aria-label="Mail Agent">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.8 0.8 22.4 22.4" role="img" aria-label="Mail Agent">
   <g fill="none" stroke="#4353FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M19.48 11.42A7.5 7.5 0 1 1 12.58 4.52"/><circle cx="17.3" cy="6.7" r="2.6" fill="#4353FF" stroke="none"/>
+    <circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>
   </g>
 </svg>

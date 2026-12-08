@@ -618,7 +618,8 @@
     print(dim("3  "), ["hi", "new"], dim(", then "), ["hi", "sim otp"], dim(": a test email, the code shows up here"));
   }
   updatePlaceholder();
-  input.focus();
+  // Inside the landing hero the terminal is a preview: it must not pull focus or scroll the page
+  if (window.self === window.top) input.focus();
   if (location.hash === "#demo") {
     history.replaceState(null, "", location.pathname + location.search);
     queue.push("demo");

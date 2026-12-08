@@ -90,24 +90,22 @@
         ]
       }
     </script>
-    <link rel="icon" href="/favicon.ico?v=20261207-arc" sizes="any" />
-    <link rel="icon" href="/favicon.svg?v=20261207-arc" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png?v=20261207-arc" type="image/png" sizes="32x32" />
-    <link rel="icon" href="/favicon-16.png?v=20261207-arc" type="image/png" sizes="16x16" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261207-arc" />
+    <link rel="icon" href="/favicon.ico?v=20261207-at" sizes="any" />
+    <link rel="icon" href="/favicon.svg?v=20261207-at" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png?v=20261207-at" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-16.png?v=20261207-at" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261207-at" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/landing.css?v=20261207-galaxy2" />
+    <link rel="stylesheet" href="/landing.css?v=20261207-c2i" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <a class="ann" href="/term#demo" data-analytics-event="mailagent_demo_opened" data-analytics-surface="announcement">New: run the whole flow on a sample email, no key needed <span>Open the demo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-
     <header class="nv">
-      <a class="lg" href="/" aria-label="Mail Agent home"><i><svg viewBox="3 3 18 18" fill="none" stroke="#4353FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.48 11.42A7.5 7.5 0 1 1 12.58 4.52"/><circle cx="17.3" cy="6.7" r="2.6" fill="#4353FF" stroke="none"/></svg></i>Mail Agent</a>
+      <a class="lg" href="/" aria-label="Mail Agent home"><i><svg viewBox="0.8 0.8 22.4 22.4" fill="none" stroke="#4353FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></i>Mail Agent</a>
       <nav class="nl" aria-label="Site">
         <a href="#product">Product</a>
         <a href="#compare">Compare</a>
@@ -123,43 +121,49 @@
 
     <main id="main">
       <section class="hx" aria-labelledby="hero-title">
-        <div class="dots" aria-hidden="true"><canvas class="gx"></canvas></div>
-        <div class="pops" aria-hidden="true">
-          <div class="pop" style="left:17%;top:600px;--d:0s"><span class="pc"><span class="pspin"></span>Waiting for the Acme email</span><span class="pm"></span></div>
-          <div class="pop" style="left:80%;top:570px;--d:5s"><span class="pc"><span class="pok"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>OTP <code>482901</code> in 1.8 s</span><span class="pm"></span></div>
-          <div class="pop" style="left:46%;top:650px;--d:10s"><span class="pc"><span class="pok"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>Magic link found, inbox deleted</span><span class="pm"></span></div>
-        </div>
         <div class="hi">
-          <span class="kick">Email testing for Playwright, Cypress and coding agents</span>
+          <a class="hchip" href="/term#demo" data-analytics-event="mailagent_demo_opened" data-analytics-surface="announcement"><b>New</b><span>Run the whole flow on a sample email, no key</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <h1 id="hero-title">The signup email,<br />already read for your test</h1>
-          <p class="hs">An inbox per test run. Mail Agent waits for the email and returns the OTP or link your test types or clicks next. No SMTP container, no regex over HTML.</p>
+          <p class="hs">An inbox per test run. Mail Agent waits for the email and returns the OTP or link your test types or clicks next.</p>
           <div class="ha">
             <a class="bd" href="/get-key.html" data-analytics-event="mailagent_key_requested" data-analytics-surface="hero">Get a free API key</a>
-            <a class="tl" href="/term#demo" data-analytics-event="mailagent_demo_opened" data-analytics-surface="hero">Try it, no key <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="tl bp" href="/term#demo" data-analytics-event="mailagent_demo_opened" data-analytics-surface="hero">Try it, no key <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
-          <p class="hn">Free plan with 10 inboxes. No card.</p>
         </div>
         <div class="lgs">
-          <div class="lgv">
-            <ul class="lgt" aria-label="Works with"><li><img src="/img/logos/playwright.svg" alt="" width="20" height="20" />Playwright</li><li><img src="/img/logos/cypress.svg" alt="" width="20" height="20" />Cypress</li><li><img src="/img/logos/github.svg" alt="" width="20" height="20" />GitHub Actions</li><li><img src="/img/logos/claude-ai.svg" alt="" width="20" height="20" />Claude Code</li><li><img src="/img/logos/openai.svg" alt="" width="20" height="20" />Codex</li><li><img src="/img/logos/cursor.svg" alt="" width="20" height="20" />Cursor</li><li><img src="/img/logos/python.svg" alt="" width="20" height="20" />Python</li><li><img src="/img/logos/nodejs.svg" alt="" width="20" height="20" />Node.js</li></ul>
-            <ul class="lgt" aria-hidden="true"><li><img src="/img/logos/playwright.svg" alt="" width="20" height="20" />Playwright</li><li><img src="/img/logos/cypress.svg" alt="" width="20" height="20" />Cypress</li><li><img src="/img/logos/github.svg" alt="" width="20" height="20" />GitHub Actions</li><li><img src="/img/logos/claude-ai.svg" alt="" width="20" height="20" />Claude Code</li><li><img src="/img/logos/openai.svg" alt="" width="20" height="20" />Codex</li><li><img src="/img/logos/cursor.svg" alt="" width="20" height="20" />Cursor</li><li><img src="/img/logos/python.svg" alt="" width="20" height="20" />Python</li><li><img src="/img/logos/nodejs.svg" alt="" width="20" height="20" />Node.js</li></ul>
+          <span>Works with your runner and your agent</span>
+          <ul aria-label="Works with"><li><img src="/img/logos/playwright.svg" alt="" width="20" height="20" />Playwright</li><li><img src="/img/logos/cypress.svg" alt="" width="20" height="20" />Cypress</li><li><img src="/img/logos/github.svg" alt="" width="20" height="20" />GitHub Actions</li><li><img src="/img/logos/claude-ai.svg" alt="" width="20" height="20" />Claude Code</li><li><img src="/img/logos/openai.svg" alt="" width="20" height="20" />Codex</li><li><img src="/img/logos/cursor.svg" alt="" width="20" height="20" />Cursor</li></ul>
+        </div>
+        <div class="stg">
+          <input type="radio" class="vh" name="stg" id="stg-0" /><input type="radio" class="vh" name="stg" id="stg-1" /><input type="radio" class="vh" name="stg" id="stg-2" /><input type="radio" class="vh" name="stg" id="stg-3" />
+          <img class="stg-bg" src="/img/cta-lake.webp?v=blue2" alt="" width="2560" height="1440" />
+          <div class="stg-t"><div class="stg-s" role="group" aria-label="Product screens"><label for="stg-0" style="--i:0">Test run</label><label for="stg-1" style="--i:1">Inbox</label><label for="stg-2" style="--i:2">Agent</label><label for="stg-3" style="--i:3">Terminal</label></div></div>
+          <div class="stg-w">
+            <div class="sgs sgs-0" style="--i:0"><iframe src="/hero/run.html" title="Test run" loading="lazy"></iframe></div>
+            <div class="sgs sgs-1" style="--i:1"><iframe src="/hero/inbox.html" title="Inbox" loading="lazy"></iframe></div>
+            <div class="sgs sgs-2" style="--i:2"><iframe src="/hero/agent.html" title="Agent" loading="lazy"></iframe></div>
+            <div class="sgs sgs-3" style="--i:3"><iframe src="/term.html" title="Terminal" loading="lazy"></iframe></div>
           </div>
         </div>
       </section>
 
       <section class="st" aria-labelledby="st-title">
+        <span class="eyb">Why Mail Agent</span>
         <h2 class="h2" id="st-title">Email steps that behave in CI. <span class="in">One inbox per job, so parallel runs never read each other's mail.</span></h2>
         <ul class="sts">
-          <li><b>1</b><span>call waits for the email and returns the next step</span></li>
-          <li><b>0</b><span>SMTP containers in CI when you simulate the email</span></li>
-          <li><b>10</b><span>free inboxes, every API, MCP and SDK feature</span></li>
+          <li><b>1</b><span>call waits for the email and returns the code or link</span></li>
+          <li><b>25</b><span>sender presets: Auth0, Clerk, Supabase, GitHub and more</span></li>
+          <li><b>70</b><span>MCP tools for Claude Code, Codex and Cursor</span></li>
+          <li><b>30<sup>min</sup></b><span>inbox lifetime, then it deletes itself</span></li>
         </ul>
       </section>
 
       <section class="wk" id="product" aria-labelledby="wk-title">
+        <span class="eyb">Product</span>
         <h2 class="h2" id="wk-title">Three calls<span class="in">from a new inbox to a verified signup</span></h2>
+        <p class="sub">Your test or your agent asks for an inbox, your app sends the email, Mail Agent hands back the code or the link.</p>
 
-        <div class="grp">
+        <div class="grp grp1">
           <input class="vh r1" type="radio" name="g1" id="g1-1" checked /><input class="vh r2" type="radio" name="g1" id="g1-2" /><input class="vh r3" type="radio" name="g1" id="g1-3" />
           <div class="gn"><b>In your tests</b><div class="gt"><label class="l1" for="g1-1">Playwright</label><label class="l2" for="g1-2">Cypress</label><label class="l3" for="g1-3">GitHub Actions</label></div></div>
           <div class="gc">
@@ -213,7 +217,7 @@
           </div>
         </div>
 
-        <div class="grp">
+        <div class="grp grp2">
           <input class="vh r1" type="radio" name="g2" id="g2-1" checked /><input class="vh r2" type="radio" name="g2" id="g2-2" /><input class="vh r3" type="radio" name="g2" id="g2-3" />
           <div class="gn"><b>For coding agents</b><div class="gt"><label class="l1" for="g2-1">Claude Code</label><label class="l2" for="g2-2">Codex</label><label class="l3" for="g2-3">Cursor</label></div></div>
           <div class="gc">
@@ -259,7 +263,7 @@
           </div>
         </div>
 
-        <div class="grp">
+        <div class="grp grp3">
           <input class="vh r1" type="radio" name="g3" id="g3-1" checked /><input class="vh r2" type="radio" name="g3" id="g3-2" />
           <div class="gn"><b>When it breaks</b><div class="gt"><label class="l1" for="g3-1">Timeout details</label><label class="l2" for="g3-2">Simulate</label></div></div>
           <div class="gc">
@@ -297,6 +301,7 @@
       <section class="tr" id="trust" aria-labelledby="tr-title">
         <div class="cfg">
           <div>
+            <span class="eyb">Security</span>
             <h2 class="h2" id="tr-title">Safe to put in CI.<span class="in">Built for apps you own.</span></h2>
             <ul class="cpt">
               <li><b>Inboxes expire after the run</b><span>Default lifetime is 30 minutes. Delete on success with one flag.</span></li>
@@ -319,6 +324,7 @@
       </section>
 
       <section class="cmp" id="compare" aria-labelledby="cmp-title">
+        <span class="eyb">Compare</span>
         <h2 class="h2" id="cmp-title">Next to the tools<span class="in">you might use today</span></h2>
         <div class="tbw">
           <table class="tb">
@@ -336,6 +342,7 @@
       </section>
 
       <section class="pr" id="pricing" aria-labelledby="pr-title" data-analytics-view="mailagent_pricing_viewed" data-analytics-surface="pricing">
+        <span class="eyb">Pricing</span>
         <h2 class="h2" id="pr-title">Start free.<span class="in">Pay when the suite grows.</span></h2>
         <ul class="pls">
           <li class="pl">
@@ -349,6 +356,7 @@
             <a class="bd" href="/get-key.html" data-analytics-event="mailagent_key_requested" data-analytics-surface="pricing">Get a free API key</a>
           </li>
           <li class="pl pop2">
+            <span class="pbad">For teams</span>
             <span class="pn">Pro</span><span class="pd">For a team with parallel CI</span>
             <p class="pp"><b>$29</b>a month</p>
             <ul>
@@ -376,6 +384,7 @@
       <section class="pi" id="pilot" aria-labelledby="pilot-title">
         <div class="pig">
           <div>
+            <span class="eyb">Pilot</span>
             <h2 class="h2" id="pilot-title">Become a pilot.<span class="in">Pro limits and help with your first flow.</span></h2>
             <p class="sub">Tell us which flow to start with. We reply within a day and can send the pull request for your test.</p>
             <a class="tl" href="mailto:hello@webmailagent.com?subject=Mail%20Agent%20pilot" data-analytics-event="mailagent_pilot_requested" data-analytics-surface="pilot_email">Or write to hello@webmailagent.com</a>
@@ -402,6 +411,7 @@
       </section>
 
       <section class="fq" id="faq" aria-labelledby="faq-title">
+        <span class="eyb">FAQ</span>
         <h2 class="h2" id="faq-title">Questions,<span class="in">answered</span></h2>
         <div class="frs">
           <div class="fr"><h3>Does my app need changes?</h3><p>No. Your app sends email as usual, to the inbox address the test types into the form.</p></div>
@@ -419,7 +429,7 @@
           <p class="sub c">Free plan with 10 inboxes. No card.</p>
           <div class="ha">
             <a class="bd" href="/get-key.html" data-analytics-event="mailagent_key_requested" data-analytics-surface="final_cta">Get a free API key</a>
-            <a class="tl" href="/term#demo" data-analytics-event="mailagent_demo_opened" data-analytics-surface="final_cta">Try it, no key <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="tl bp" href="/term#demo" data-analytics-event="mailagent_demo_opened" data-analytics-surface="final_cta">Try it, no key <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </section>
@@ -428,7 +438,7 @@
     <footer class="ft">
       <div class="fti">
         <div class="fab">
-          <a class="lg" href="/" aria-label="Mail Agent home"><i><svg viewBox="3 3 18 18" fill="none" stroke="#4353FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.48 11.42A7.5 7.5 0 1 1 12.58 4.52"/><circle cx="17.3" cy="6.7" r="2.6" fill="#4353FF" stroke="none"/></svg></i>Mail Agent</a>
+          <a class="lg" href="/" aria-label="Mail Agent home"><i><svg viewBox="0.8 0.8 22.4 22.4" fill="none" stroke="#4353FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></i>Mail Agent</a>
           <p>Temporary inboxes for e2e tests and coding agents. Open source under MIT, built by Navorina Labs.</p>
         </div>
         <div><b>Developers</b><a href="/docs/">API reference</a><a href="/docs/qa.html">Playwright and Cypress</a><a href="/docs/agents.html">MCP and agents</a><a href="/docs/integrate.html">Self-host</a><a href="https://api.webmailagent.com/v1/openapi.json" rel="noopener noreferrer">OpenAPI</a></div>
@@ -438,7 +448,6 @@
       <div class="ftb"><span>© 2026 Mail Agent</span><span>Free plan with 10 inboxes, Pro $29 a month</span></div>
     </footer>
 
-    <script src="/hero-galaxy.js?v=7" defer></script>
     <script src="/product-analytics.js?v=20261110-pro-1" defer></script>
     <script src="/pilot-form.js?v=20261104-pilot-1" defer></script>
     <script src="/billing-flag.js?v=20261110-pro-1" defer></script>
