@@ -464,5 +464,6 @@ main>section>*{max-width:var(--max);margin-left:auto;margin-right:auto}
 @media (max-width:900px){.sts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}
 @media (max-width:640px){.sts{grid-template-columns:repeat(2,minmax(0,1fr))}.sts li+li{border-top:1px solid var(--q-line)}.sts b{font-size:48px}.sts span{font-size:14px;line-height:20px}}
 /* the lake as it is: no tint, no fades over the photo */
-.ctab{background:#cfe0ee url("/img/lake.webp?v=1") center 52%/cover no-repeat}
+.ctab{position:relative;isolation:isolate;overflow:hidden;background:#cfe0ee}
+.ctab-bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:center 52%}
 .stg-bg{filter:none}
