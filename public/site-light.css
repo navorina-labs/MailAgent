@@ -104,7 +104,7 @@ body:not(.app-page) .nav-dropdown-panel {
 }
 body:not(.app-page) .logo { color: var(--ink); }
 body:not(.app-page) .logo-mark { background: none; }
-body:not(.app-page) .logo-mark :is(path) { stroke: var(--blue); }
+body:not(.app-page) .logo-mark :is(path, circle) { stroke: #18181b; }
 
 /* ---------- buttons: blue filled primary, white ring for the rest ---------- */
 body:not(.app-page) .btn-primary {
