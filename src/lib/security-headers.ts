@@ -20,14 +20,24 @@ export function isKeyPage(path: string): boolean {
   return KEY_PAGES.has(path);
 }
 
+/** Static product screens shown inside the landing hero. Only our own pages may frame them. */
+export function isHeroScreen(path: string): boolean {
+  return path.startsWith("/hero/") && !path.includes("..");
+}
+
 /** Headers to add to a static asset response for this path. */
 export function securityHeadersFor(path: string): Record<string, string> {
+  const hero = isHeroScreen(path);
   const headers: Record<string, string> = {
-    "X-Frame-Options": "DENY",
+    "X-Frame-Options": hero ? "SAMEORIGIN" : "DENY",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
   };
-  headers["Content-Security-Policy"] = isKeyPage(path) ? KEY_PAGE_CSP : "frame-ancestors 'none'";
+  headers["Content-Security-Policy"] = isKeyPage(path)
+    ? KEY_PAGE_CSP
+    : hero
+      ? "frame-ancestors 'self'"
+      : "frame-ancestors 'none'";
   return headers;
 }
 
