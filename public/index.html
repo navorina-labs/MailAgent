@@ -99,7 +99,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/landing.css?v=20261208-mono" />
+    <link rel="stylesheet" href="/landing.css?v=20261208-video3" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -136,7 +136,7 @@
         </div>
         <div class="stg">
           <input type="radio" class="vh" name="stg" id="stg-0" /><input type="radio" class="vh" name="stg" id="stg-1" /><input type="radio" class="vh" name="stg" id="stg-2" /><input type="radio" class="vh" name="stg" id="stg-3" />
-          <img class="stg-bg" src="/img/lake-mono.webp?v=1" alt="" width="2560" height="1440" />
+          <video class="stg-bg" autoplay muted loop playsinline preload="auto" poster="/video/lake-poster.webp?v=1" aria-hidden="true"><source src="/video/lake.mp4?v=1" type="video/mp4" /></video>
           <div class="stg-t"><div class="stg-s" role="group" aria-label="Product screens"><label for="stg-0" style="--i:0">Test run</label><label for="stg-1" style="--i:1">Inbox</label><label for="stg-2" style="--i:2">Agent</label><label for="stg-3" style="--i:3">Terminal</label></div></div>
           <div class="stg-w">
             <div class="sgs sgs-0" style="--i:0"><iframe src="/hero/run.html" title="Test run" loading="lazy"></iframe></div>
@@ -425,6 +425,7 @@
 
       <section class="cta" aria-labelledby="cta-title">
         <div class="ctab">
+          <video class="ctab-bg" autoplay muted loop playsinline preload="none" poster="/video/lake-poster.webp?v=1" aria-hidden="true"><source src="/video/lake.mp4?v=1" type="video/mp4" /></video>
           <h2 class="h2 c" id="cta-title">Your next email test<br />is three calls away.</h2>
           <p class="sub c">Free plan with 10 inboxes. No card.</p>
           <div class="ha">
