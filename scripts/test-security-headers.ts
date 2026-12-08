@@ -1,7 +1,7 @@
 /** Pages that show an API key: strict CSP, no third-party scripts, no framing anywhere. */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { KEY_PAGE_CSP, isKeyPage, securityHeadersFor, withSecurityHeaders } from "../src/lib/security-headers";
+import { KEY_PAGE_CSP, isHeroScreen, isKeyPage, securityHeadersFor, withSecurityHeaders } from "../src/lib/security-headers";
 
 for (const p of ["/term", "/term.html", "/get-key", "/get-key.html"]) {
   assert.equal(isKeyPage(p), true, p);
@@ -12,6 +12,14 @@ for (const p of ["/", "/index.html", "/upgrade.html", "/docs/agents.html"]) {
   assert.equal(securityHeadersFor(p)["Content-Security-Policy"], "frame-ancestors 'none'");
   assert.equal(securityHeadersFor(p)["X-Frame-Options"], "DENY");
 }
+// Hero screens may be framed by our own landing only; key pages never.
+for (const p of ["/hero/run", "/hero/run.html", "/hero/terminal.html"]) {
+  assert.equal(isHeroScreen(p), true, p);
+  assert.equal(securityHeadersFor(p)["Content-Security-Policy"], "frame-ancestors 'self'");
+  assert.equal(securityHeadersFor(p)["X-Frame-Options"], "SAMEORIGIN");
+}
+for (const p of ["/hero", "/heroes.html", "/term", "/hero/../term"]) assert.equal(isHeroScreen(p), false, p);
+
 assert.match(KEY_PAGE_CSP, /script-src 'self'(;|$)/);
 assert.match(KEY_PAGE_CSP, /connect-src 'self' https:\/\/api\.webmailagent\.com/);
 assert.match(KEY_PAGE_CSP, /frame-ancestors 'none'/);
