@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Mail Agent">
-  <rect width="512" height="512" fill="#ffffff" />
-  <g transform="translate(91.429 91.429) scale(13.71429)" fill="none" stroke="#18181B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="24" height="24" rx="5.5" fill="#4353FF"/><g stroke="white" stroke-width="2.75" transform="translate(3 3) scale(.75)"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/><circle stroke="none" fill="#74CDFF" cx="18" cy="20" r="1.8"/></g></svg>

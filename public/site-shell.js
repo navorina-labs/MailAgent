@@ -6,7 +6,7 @@
   const PORTFOLIO = "https://alexyoung33rd.com/";
   const CONTACT = "hello@webmailagent.com";
   const KEY_REQUEST = "/get-key.html";
-  const LOGO_SVG = `<svg viewBox="0.8 0.8 22.4 22.4" fill="none" stroke="#18181B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>`;
+  const LOGO_IMG = `<img src="/logo.svg?v=20261212" width="18" height="18" alt="">`;
 
   const NAV_DROPDOWNS = [
     {
@@ -172,7 +172,7 @@
     return `<header class="c2-top" id="site-header">
       <div class="c2-top__in">
         <a href="/dashboard.html" class="c2-brand">
-          <span class="logo-mark">${LOGO_SVG}</span>
+          <span class="logo-mark">${LOGO_IMG}</span>
           <span>Mail Agent</span>
         </a>
         <div class="c2-top__end">
@@ -227,7 +227,7 @@
       <div class="nav-inner site-container">
         <div class="nav-start">
           <a href="/" class="logo">
-            <span class="logo-mark">${LOGO_SVG}</span>
+            <span class="logo-mark">${LOGO_IMG}</span>
             ${brandName}
           </a>
         </div>
