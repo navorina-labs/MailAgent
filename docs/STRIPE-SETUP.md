@@ -1,6 +1,6 @@
 # Stripe setup (Pro self-serve)
 
-MailAgent billing is **optional**. Without all three `STRIPE_*` secrets the API returns `stripe_not_configured` and teams stay on **free** (or operator-assigned **pro** / **enterprise**). The landing and `/upgrade` show "Request Pro" until `GET /v1/upgrade/config` returns `{"billing": true}`.
+MailAgent billing is **optional**. Without all four `STRIPE_*` secrets the API returns `stripe_not_configured` and teams stay on **free** (or operator-assigned **pro** / **enterprise**). The landing and `/upgrade` show "Request Pro" until `GET /v1/upgrade/config` returns `{"billing": true}`.
 
 Price: **Pro $29/month**. `wizard:stripe` and `doctor:billing` reject any other price.
 
@@ -21,7 +21,8 @@ When you have a Stripe account, follow this once — same pattern as OIDC (`wiza
 # 1) Dashboard checklist + save keys to .dev.vars
 npm run wizard:stripe
 
-# 2) Push secrets to Cloudflare Worker
+# 2) Only after local verification and approval, replace all four values with live values.
+# Never deploy test credentials.
 npm run wizard:stripe -- --deploy
 # or: npm run setup:stripe-prod
 
@@ -35,7 +36,7 @@ npm run test:contract:qa:billing
 ### 1. Product + Price
 
 1. [Stripe Dashboard](https://dashboard.stripe.com) → **Product catalog** → **Add product**
-2. Name: `MailAgent Pro`
+2. Name: `MailAgent Pro`, statement descriptor `MAILAGENT`
 3. Pricing: **Recurring**, **29.00 USD**, **Monthly**
 4. Copy **Price ID** → `price_…` → `STRIPE_PRICE_PRO`
 
@@ -43,7 +44,9 @@ Use **test mode** keys (`sk_test_…`, `price_…` from test catalog) until go-l
 
 ### 2. Customer Portal
 
-**Settings → Billing → Customer portal** → enable:
+Create a separate MailAgent configuration via `POST /v1/billing_portal/configurations` in each mode.
+Keep the account default unchanged. Save the new `bpc_…` as `STRIPE_PORTAL_CONFIGURATION_ID`.
+Enable the following features.
 
 - Cancel subscription
 - Update payment method
@@ -51,7 +54,7 @@ Use **test mode** keys (`sk_test_…`, `price_…` from test catalog) until go-l
 
 Return URL is set by API (`dashboard.html?billing=portal`).
 
-### 3. Webhook
+### 3. Webhook (production endpoint for live mode only)
 
 **Developers → Webhooks → Add endpoint**
 
@@ -62,7 +65,7 @@ Return URL is set by API (`dashboard.html?billing=portal`).
 
 Copy **Signing secret** → `whsec_…` → `STRIPE_WEBHOOK_SECRET`
 
-**Local dev** (optional):
+**Local test mode**:
 
 ```bash
 stripe listen --forward-to http://127.0.0.1:8787/webhooks/stripe
@@ -78,7 +81,9 @@ Recommended: [restricted key](https://docs.stripe.com/keys/restricted-api-keys) 
 - Checkout Sessions: Write
 - Customers: Write
 - Billing Portal: Write
-- Prices: Read
+- Subscriptions: Read
+
+The wizard and doctor also query Prices. Validate separately if the runtime key lacks Prices read access.
 
 → `STRIPE_SECRET_KEY`
 
@@ -88,6 +93,7 @@ Recommended: [restricted key](https://docs.stripe.com/keys/restricted-api-keys) 
 |--------|--------|
 | `STRIPE_SECRET_KEY` | wrangler secret + optional `.dev.vars` |
 | `STRIPE_WEBHOOK_SECRET` | wrangler secret + optional `.dev.vars` |
+| `STRIPE_PORTAL_CONFIGURATION_ID` | wrangler secret + local `.dev.vars` |
 | `STRIPE_PRICE_PRO` | wrangler secret + optional `.dev.vars` |
 
 `.dev.vars` is for local `wrangler dev` and `setup:stripe-prod` — never commit.
@@ -100,7 +106,7 @@ Recommended: [restricted key](https://docs.stripe.com/keys/restricted-api-keys) 
 2. [/upgrade](https://webmailagent.com/upgrade.html): email + "Upgrade to Pro" or "Manage subscription"
 3. `POST /v1/upgrade/request { email, action: "checkout" | "portal" }` emails a one-time link (30 min). Same 202 answer for unknown emails
 4. Link opens `/upgrade.html#t=…` → `POST /v1/upgrade/confirm { token }` → `{ url }` → Stripe Checkout or Customer Portal
-5. Webhook → `teams.plan = pro`; cancel or any status other than `active` / `trialing` → `free`
+5. The webhook matches the Checkout session’s `mailagent_price` metadata to `STRIPE_PRICE_PRO`. Unmarked sessions are ignored. Webhook → `teams.plan = pro`; cancel or any status other than `active` / `trialing` → `free`
 
 ### With an API key (dashboard)
 
@@ -116,6 +122,7 @@ Dashboard: [dashboard.html](https://webmailagent.com/dashboard.html) — **Upgra
 
 - [ ] Switch Dashboard to **live mode**
 - [ ] Create live Product + Price → update `STRIPE_PRICE_PRO`
+- [ ] Create a separate live portal configuration and set `STRIPE_PORTAL_CONFIGURATION_ID`
 - [ ] Live webhook endpoint (same URL)
 - [ ] Live `STRIPE_SECRET_KEY` + `STRIPE_WEBHOOK_SECRET`
 - [ ] `npm run setup:stripe-prod`

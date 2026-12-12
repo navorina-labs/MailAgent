@@ -26,6 +26,7 @@ export interface Env {
   WEBHOOK_SIGNING_SECRET?: string;
   /** Price id (price_…) for Pro subscription */
   STRIPE_PRICE_PRO?: string;
+  STRIPE_PORTAL_CONFIGURATION_ID?: string;
   /** OAuth access token TTL for MCP (seconds, default 3600) */
   MCP_OAUTH_TOKEN_TTL_SEC?: string;
   /** HMAC secret for stateless mat_ JWT (default: API_KEY) */

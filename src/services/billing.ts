@@ -4,10 +4,11 @@ import type { PlanId } from "../lib/plans";
 import { stripeAction, verifyStripeSignature, type StripeEvent } from "../lib/stripe-core";
 import { findTeamByStripeSubscription, setTeamPlan } from "./api-key-store";
 
-/** Billing is on only when all three Stripe secrets are set. */
+/** Billing is on only when all four Stripe secrets are set. */
 export function stripeConfigured(env: Env): boolean {
   return Boolean(
-    env.STRIPE_SECRET_KEY?.trim() && env.STRIPE_PRICE_PRO?.trim() && env.STRIPE_WEBHOOK_SECRET?.trim()
+    env.STRIPE_SECRET_KEY?.trim() && env.STRIPE_PRICE_PRO?.trim() &&
+    env.STRIPE_WEBHOOK_SECRET?.trim() && env.STRIPE_PORTAL_CONFIGURATION_ID?.trim()
   );
 }
 
@@ -31,6 +32,7 @@ export async function createCheckoutSession(
     cancel_url: input.cancelUrl,
     client_reference_id: input.teamId,
     "metadata[team_id]": input.teamId,
+    "metadata[mailagent_price]": price,
     "subscription_data[metadata][team_id]": input.teamId,
   });
   if (input.email) body.set("customer_email", input.email);
@@ -59,8 +61,11 @@ export async function createBillingPortalSession(
   env: Env,
   input: { customerId: string; returnUrl: string }
 ): Promise<{ url: string }> {
+  const configuration = env.STRIPE_PORTAL_CONFIGURATION_ID?.trim();
+  if (!configuration) throw new Error("stripe_not_configured");
   const secret = env.STRIPE_SECRET_KEY!.trim();
   const body = new URLSearchParams({
+    configuration,
     customer: input.customerId,
     return_url: input.returnUrl,
   });
@@ -105,7 +110,7 @@ export async function handleStripeWebhook(
     return { duplicate: true };
   }
 
-  const action = stripeAction(event);
+  const action = stripeAction(event, env.STRIPE_PRICE_PRO?.trim());
   if (action.kind === "upgrade") {
     await setTeamPlan(env, action.teamId, "pro", {
       customerId: action.customerId ?? undefined,
