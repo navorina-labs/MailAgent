@@ -4,10 +4,11 @@ import type { PlanId } from "../lib/plans";
 import { stripeAction, verifyStripeSignature, type StripeEvent } from "../lib/stripe-core";
 import { findTeamByStripeSubscription, setTeamPlan } from "./api-key-store";
 
-/** Billing is on only when all three Stripe secrets are set. */
+/** Billing is on only when all four Stripe secrets are set. */
 export function stripeConfigured(env: Env): boolean {
   return Boolean(
-    env.STRIPE_SECRET_KEY?.trim() && env.STRIPE_PRICE_PRO?.trim() && env.STRIPE_WEBHOOK_SECRET?.trim()
+    env.STRIPE_SECRET_KEY?.trim() && env.STRIPE_PRICE_PRO?.trim() &&
+    env.STRIPE_WEBHOOK_SECRET?.trim() && env.STRIPE_PORTAL_CONFIGURATION_ID?.trim()
   );
 }
 
@@ -25,12 +26,23 @@ export async function createCheckoutSession(
 
   const body = new URLSearchParams({
     mode: "subscription",
+    // Keep Checkout independent of account branding. Colors match public/site-light.css.
+    "branding_settings[display_name]": "Mail Agent",
+    "branding_settings[background_color]": "#eef0ff",
+    "branding_settings[button_color]": "#4353ff",
+    "branding_settings[font_family]": "inter",
+    "branding_settings[border_style]": "rounded",
+    "branding_settings[icon][type]": "url",
+    "branding_settings[icon][url]": "https://webmailagent.com/logo-512.png",
+    "branding_settings[logo][type]": "url",
+    "branding_settings[logo][url]": "https://webmailagent.com/logo-512.png",
     "line_items[0][price]": price,
     "line_items[0][quantity]": "1",
     success_url: input.successUrl,
     cancel_url: input.cancelUrl,
     client_reference_id: input.teamId,
     "metadata[team_id]": input.teamId,
+    "metadata[mailagent_price]": price,
     "subscription_data[metadata][team_id]": input.teamId,
   });
   if (input.email) body.set("customer_email", input.email);
@@ -59,8 +71,11 @@ export async function createBillingPortalSession(
   env: Env,
   input: { customerId: string; returnUrl: string }
 ): Promise<{ url: string }> {
+  const configuration = env.STRIPE_PORTAL_CONFIGURATION_ID?.trim();
+  if (!configuration) throw new Error("stripe_not_configured");
   const secret = env.STRIPE_SECRET_KEY!.trim();
   const body = new URLSearchParams({
+    configuration,
     customer: input.customerId,
     return_url: input.returnUrl,
   });
@@ -105,7 +120,7 @@ export async function handleStripeWebhook(
     return { duplicate: true };
   }
 
-  const action = stripeAction(event);
+  const action = stripeAction(event, env.STRIPE_PRICE_PRO?.trim());
   if (action.kind === "upgrade") {
     await setTeamPlan(env, action.teamId, "pro", {
       customerId: action.customerId ?? undefined,

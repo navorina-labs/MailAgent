@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { monthKey, stripeAction, subscriptionIsActive, verifyStripeSignature } from "../src/lib/stripe-core";
 import { billingLinkEmail, noAccountEmail, parseBillingAction } from "../src/lib/billing-link";
 import { PLAN_LIMITS } from "../src/lib/plans";
-import { stripeConfigured } from "../src/services/billing";
+import { createBillingPortalSession, createCheckoutSession, stripeConfigured } from "../src/services/billing";
 import type { Env } from "../src/env";
 import { monthlyQuotaStatus } from "../src/services/email-usage";
 
@@ -35,8 +35,18 @@ assert.equal(await verifyStripeSignature(payload, `v1=${v1}`, secret, now), fals
 assert.equal(await verifyStripeSignature(payload, undefined, secret, now), false);
 
 // Events → plan decisions.
+assert.equal(stripeAction({ type: "checkout.session.completed", data: { object: {
+  mode: "subscription", payment_status: "paid", client_reference_id: "team_1", metadata: { product: "other" },
+} } }, "price_pro").kind, "ignore", "unrelated checkout on the shared account");
 const completed = (obj: Record<string, unknown>) =>
-  stripeAction({ type: "checkout.session.completed", data: { object: obj } });
+  stripeAction({
+    type: "checkout.session.completed",
+    data: { object: { ...obj, metadata: { mailagent_price: "price_pro", ...(obj.metadata as object) } } },
+  }, "price_pro");
+assert.equal(completed({
+  mode: "subscription", payment_status: "paid", client_reference_id: "team_1",
+  metadata: { mailagent_price: "price_other" },
+}).kind, "ignore");
 assert.deepEqual(
   completed({ mode: "subscription", payment_status: "paid", client_reference_id: "team_1", customer: "cus_1", subscription: "sub_1" }),
   { kind: "upgrade", teamId: "team_1", customerId: "cus_1", subscriptionId: "sub_1" }
@@ -60,14 +70,57 @@ assert.equal(stripeAction({ type: "invoice.paid", data: { object: {} } }).kind, 
 assert.equal(subscriptionIsActive("active"), true);
 assert.equal(subscriptionIsActive(undefined), false);
 
-// Billing is on only with all three secrets.
+// Billing is on only with a dedicated portal configuration.
 const env = (over: Partial<Env>) => over as Env;
 assert.equal(stripeConfigured(env({})), false);
 assert.equal(stripeConfigured(env({ STRIPE_SECRET_KEY: "sk", STRIPE_PRICE_PRO: "price" })), false);
-assert.equal(
-  stripeConfigured(env({ STRIPE_SECRET_KEY: "sk", STRIPE_PRICE_PRO: "price", STRIPE_WEBHOOK_SECRET: "whsec" })),
-  true
-);
+const base = { STRIPE_SECRET_KEY: "sk", STRIPE_PRICE_PRO: "price", STRIPE_WEBHOOK_SECRET: "whsec" };
+const configured = env({ ...base, STRIPE_PORTAL_CONFIGURATION_ID: " bpc_mailagent " });
+const input = { customerId: "cus_test", returnUrl: "https://example.com/dashboard" };
+const originalFetch = globalThis.fetch;
+let calls = 0;
+try {
+  globalThis.fetch = async (url, init) => {
+    calls++;
+    assert.equal(url, "https://api.stripe.com/v1/billing_portal/sessions");
+    const body = new URLSearchParams(String(init?.body));
+    assert.equal(body.get("configuration"), "bpc_mailagent");
+    assert.equal(body.get("customer"), input.customerId);
+    assert.equal(body.get("return_url"), input.returnUrl);
+    return Response.json({ url: "https://example.com/portal" });
+  };
+  await createBillingPortalSession(configured, input);
+  assert.equal(stripeConfigured(configured), true);
+  for (const id of [undefined, " "]) {
+    const missing = env({ ...base, STRIPE_PORTAL_CONFIGURATION_ID: id });
+    assert.equal(stripeConfigured(missing), false);
+    await assert.rejects(createBillingPortalSession(missing, input), /stripe_not_configured/);
+  }
+  assert.equal(calls, 1);
+
+  globalThis.fetch = async (url, init) => {
+    assert.equal(url, "https://api.stripe.com/v1/checkout/sessions");
+    const body = new URLSearchParams(String(init?.body));
+    assert.equal(body.get("line_items[0][price]"), base.STRIPE_PRICE_PRO);
+    assert.equal(body.get("metadata[mailagent_price]"), base.STRIPE_PRICE_PRO);
+    // The shared Stripe account must not supply another product's branding.
+    assert.equal(body.get("branding_settings[display_name]"), "Mail Agent");
+    assert.equal(body.get("branding_settings[background_color]"), "#eef0ff");
+    assert.equal(body.get("branding_settings[button_color]"), "#4353ff");
+    assert.equal(body.get("branding_settings[font_family]"), "inter");
+    assert.equal(body.get("branding_settings[border_style]"), "rounded");
+    for (const image of ["icon", "logo"]) {
+      assert.equal(body.get(`branding_settings[${image}][type]`), "url");
+      assert.equal(body.get(`branding_settings[${image}][url]`), "https://webmailagent.com/logo-512.png");
+    }
+    return Response.json({ id: "cs_test", url: "https://example.com/checkout" });
+  };
+  await createCheckoutSession(configured, {
+    teamId: "team_1", successUrl: input.returnUrl, cancelUrl: input.returnUrl,
+  });
+} finally {
+  globalThis.fetch = originalFetch;
+}
 
 // Email links.
 assert.equal(parseBillingAction("checkout"), "checkout");

@@ -11,7 +11,7 @@ const devVarsPath = join(root, ".dev.vars");
 const publicApi = apiOrigin();
 const apiKey = process.env.MAILAGENT_API_KEY ?? process.env.API_KEY;
 
-const STRIPE_KEYS = ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "STRIPE_PRICE_PRO"];
+const STRIPE_KEYS = ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "STRIPE_PRICE_PRO", "STRIPE_PORTAL_CONFIGURATION_ID"];
 const WEBHOOK_URL = apiUrl("/webhooks/stripe");
 
 function parseDevVars(path) {
@@ -45,7 +45,7 @@ console.log("MailAgent billing (Stripe) check\n");
 console.log("Stripe Dashboard:");
 console.log(`  Webhook URL: ${WEBHOOK_URL}`);
 console.log("  Events: checkout.session.completed, customer.subscription.updated, customer.subscription.deleted");
-console.log("  Customer portal: enable cancel + payment method\n");
+console.log("  Dedicated MailAgent portal: cancel, payment method, invoices\n");
 
 const devVars = parseDevVars(devVarsPath);
 let localOk = true;

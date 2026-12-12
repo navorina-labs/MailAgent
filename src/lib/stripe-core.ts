@@ -23,14 +23,17 @@ function str(value: unknown): string | null {
   return typeof value === "string" && value ? value : null;
 }
 
-export function stripeAction(event: StripeEvent): StripeAction {
+export function stripeAction(event: StripeEvent, proPrice?: string): StripeAction {
   const obj = event.data?.object ?? {};
   switch (event.type) {
     case "checkout.session.completed": {
       if (obj.mode !== "subscription") return { kind: "ignore" };
       const paid = obj.payment_status === "paid" || obj.payment_status === "no_payment_required";
       if (!paid) return { kind: "ignore" };
-      const teamId = str(obj.client_reference_id) ?? str((obj.metadata as Record<string, unknown> | null)?.team_id);
+      // Other products on the account can also set client_reference_id.
+      const metadata = obj.metadata as Record<string, unknown> | null;
+      if (!proPrice || metadata?.mailagent_price !== proPrice) return { kind: "ignore" };
+      const teamId = str(obj.client_reference_id) ?? str(metadata.team_id);
       if (!teamId) return { kind: "ignore" };
       return { kind: "upgrade", teamId, customerId: str(obj.customer), subscriptionId: str(obj.subscription) };
     }

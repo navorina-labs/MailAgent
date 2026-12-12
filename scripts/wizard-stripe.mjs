@@ -11,7 +11,7 @@ import { apiUrl, workspaceUrl } from "./lib/public-origins.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const devVarsPath = join(root, ".dev.vars");
 const WEBHOOK_URL = apiUrl("/webhooks/stripe");
-const STRIPE_KEYS = ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "STRIPE_PRICE_PRO"];
+const STRIPE_KEYS = ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "STRIPE_PRICE_PRO", "STRIPE_PORTAL_CONFIGURATION_ID"];
 
 function printSteps() {
   console.log(`
@@ -22,9 +22,9 @@ Stripe — Pro subscription (10–15 мин, test mode сначала)
 2. Product catalog → Add product "MailAgent Pro"
    Recurring price: 29.00 USD, Monthly → скопируй Price ID (price_…)
 
-3. Settings → Billing → Customer portal → включи cancel / payment method
+3. Создай отдельную конфигурацию портала MailAgent через API (bpc_…): cancel, payment method, invoices
 
-4. Developers → Webhooks → Add endpoint
+4. Только для live: Developers → Webhooks → Add endpoint
    URL: ${WEBHOOK_URL}
    Events:
      • checkout.session.completed
@@ -34,7 +34,7 @@ Stripe — Pro subscription (10–15 мин, test mode сначала)
 
 5. Developers → API keys → Secret key (sk_test_…) или Restricted key (rk_test_…)
 
-Локальный webhook (опционально):
+Локальный webhook для test mode:
   stripe listen --forward-to http://127.0.0.1:8787/webhooks/stripe
 
 Docs: docs/STRIPE-SETUP.md · ${workspaceUrl("/docs/billing.html")}
@@ -101,7 +101,7 @@ async function collect() {
   const fromEnv = Object.fromEntries(
     STRIPE_KEYS.map((k) => [k, process.env[k]?.trim() ?? ""]).filter(([, v]) => v)
   );
-  if (fromEnv.STRIPE_SECRET_KEY && fromEnv.STRIPE_WEBHOOK_SECRET && fromEnv.STRIPE_PRICE_PRO) {
+  if (STRIPE_KEYS.every((k) => fromEnv[k])) {
     return fromEnv;
   }
 
@@ -110,14 +110,16 @@ async function collect() {
     const secret = await prompt(rl, "STRIPE_SECRET_KEY");
     const webhook = await prompt(rl, "STRIPE_WEBHOOK_SECRET");
     const price = await prompt(rl, "STRIPE_PRICE_PRO");
-    if (!secret || !webhook || !price) {
-      console.error("\nНужны все три значения.");
+    const portal = await prompt(rl, "STRIPE_PORTAL_CONFIGURATION_ID");
+    if (!secret || !webhook || !price || !portal) {
+      console.error("\nНужны все четыре значения.");
       process.exit(1);
     }
     return {
       STRIPE_SECRET_KEY: secret,
       STRIPE_WEBHOOK_SECRET: webhook,
       STRIPE_PRICE_PRO: price,
+      STRIPE_PORTAL_CONFIGURATION_ID: portal,
     };
   } finally {
     rl.close();
