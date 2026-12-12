@@ -31,16 +31,28 @@ async function main() {
     process.exit(1);
   }
 
+  // /v1/me reports eligibility for this key. The host can be live with a legacy CI key.
+  const cfg = await contractApi(base, headers, "/v1/upgrade/config");
+  if (!cfg.ok || typeof cfg.json?.billing !== "boolean") {
+    throw new Error("Invalid /v1/upgrade/config response");
+  }
+  const enabled = cfg.json.billing;
+  if (b.stripeEnabled !== (enabled && Boolean(me.json.teamId))) {
+    throw new Error("Billing status inconsistent with host config and team membership");
+  }
+
   if (!b.stripeEnabled) {
     const checkout = await contractApi(base, headers, "/v1/billing/checkout", {
       method: "POST",
       body: {},
     });
-    if (checkout.status !== 503 || checkout.json?.error !== "stripe_not_configured") {
-      console.error("expected stripe_not_configured 503", checkout.status, checkout.json);
+    const status = enabled ? 400 : 503;
+    const error = enabled ? "billing_requires_registered_key" : "stripe_not_configured";
+    if (checkout.status !== status || checkout.json?.error !== error) {
+      console.error("expected", error, status, "received", checkout.status, checkout.json?.error);
       process.exit(1);
     }
-    console.log("contract-qa-billing SKIP live checkout (Stripe disabled on host — expected)");
+    console.log("contract-qa-billing OK", error, status);
     console.log("billing shape OK", {
       plan: me.json.plan,
       stripeEnabled: b.stripeEnabled,
