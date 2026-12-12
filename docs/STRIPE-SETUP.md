@@ -42,6 +42,12 @@ npm run test:contract:qa:billing
 
 Use **test mode** keys (`sk_test_…`, `price_…` from test catalog) until go-live.
 
+### Project branding on a shared account
+
+Set each project's name, colors, typography, icon and logo on its own [Checkout Sessions](https://docs.stripe.com/api/checkout/sessions/create#checkout_session_create-branding_settings). Keep the account's Branding settings unchanged. Mail Agent uses the blue and tinted background from `public/site-light.css` and the public `/logo-512.png` mark. Check both the upgrade link and dashboard flow when changing the brand.
+
+Stripe's [hosted portal](https://docs.stripe.com/customer-management/configure-portal) uses account branding. Give each project its own portal headline and return URL. Checkout styling does not change shared receipts or emails.
+
 ### 2. Customer Portal
 
 Create a separate MailAgent configuration via `POST /v1/billing_portal/configurations` in each mode.

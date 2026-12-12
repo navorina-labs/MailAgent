@@ -26,6 +26,16 @@ export async function createCheckoutSession(
 
   const body = new URLSearchParams({
     mode: "subscription",
+    // Keep Checkout independent of account branding. Colors match public/site-light.css.
+    "branding_settings[display_name]": "Mail Agent",
+    "branding_settings[background_color]": "#eef0ff",
+    "branding_settings[button_color]": "#4353ff",
+    "branding_settings[font_family]": "inter",
+    "branding_settings[border_style]": "rounded",
+    "branding_settings[icon][type]": "url",
+    "branding_settings[icon][url]": "https://webmailagent.com/logo-512.png",
+    "branding_settings[logo][type]": "url",
+    "branding_settings[logo][url]": "https://webmailagent.com/logo-512.png",
     "line_items[0][price]": price,
     "line_items[0][quantity]": "1",
     success_url: input.successUrl,
