@@ -99,7 +99,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/landing.css?v=20261213-graphite" />
+    <link rel="stylesheet" href="/landing.css?v=20261213-brand" />
+    <link rel="stylesheet" href="/brand.css?v=1" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -135,14 +136,14 @@
           <ul aria-label="Works with"><li><img src="/img/logos/playwright.svg" alt="" width="20" height="20" />Playwright</li><li><img src="/img/logos/cypress.svg" alt="" width="20" height="20" />Cypress</li><li><img src="/img/logos/github.svg" alt="" width="20" height="20" />GitHub Actions</li><li><img src="/img/logos/claude-ai.svg" alt="" width="20" height="20" />Claude Code</li><li><img src="/img/logos/openai.svg" alt="" width="20" height="20" />Codex</li><li><img src="/img/logos/cursor.svg" alt="" width="20" height="20" />Cursor</li></ul>
         </div>
         <div class="stg">
-          <input type="radio" class="vh" name="stg" id="stg-0" /><input type="radio" class="vh" name="stg" id="stg-1" /><input type="radio" class="vh" name="stg" id="stg-2" /><input type="radio" class="vh" name="stg" id="stg-3" />
-          <video class="stg-bg" autoplay muted loop playsinline preload="auto" poster="/video/lake-poster.webp?v=1" aria-hidden="true"><source src="/video/lake.mp4?v=2" type="video/mp4" /></video>
-          <div class="stg-t"><div class="stg-s" role="group" aria-label="Product screens"><label for="stg-0" style="--i:0">Test run</label><label for="stg-1" style="--i:1">Inbox</label><label for="stg-2" style="--i:2">Agent</label><label for="stg-3" style="--i:3">Terminal</label></div></div>
+          <input type="radio" class="vh" name="stg" id="stg-0" checked /><input type="radio" class="vh" name="stg" id="stg-1" /><input type="radio" class="vh" name="stg" id="stg-2" /><input type="radio" class="vh" name="stg" id="stg-3" />
+          <video class="stg-bg" autoplay muted loop playsinline preload="auto" poster="/video/silver-lake-poster.webp" aria-hidden="true"><source src="/video/silver-lake.mp4" type="video/mp4" /></video>
+          <div class="stg-t"><div class="stg-s" role="group" aria-label="Product screens"><label for="stg-0">Test run</label><label for="stg-1">Inbox</label><label for="stg-2">Agent</label><label for="stg-3">Terminal</label></div></div>
           <div class="stg-w">
-            <div class="sgs sgs-0" style="--i:0"><iframe src="/hero/run.html" title="Test run" loading="lazy"></iframe></div>
-            <div class="sgs sgs-1" style="--i:1"><iframe src="/hero/inbox.html" title="Inbox" loading="lazy"></iframe></div>
-            <div class="sgs sgs-2" style="--i:2"><iframe src="/hero/agent.html" title="Agent" loading="lazy"></iframe></div>
-            <div class="sgs sgs-3" style="--i:3"><iframe src="/hero/terminal.html" title="Terminal" loading="lazy"></iframe></div>
+            <div class="sgs sgs-0"><iframe src="/hero/run.html?v=20261213-mono" title="Test run" loading="lazy"></iframe></div>
+            <div class="sgs sgs-1"><iframe src="/hero/inbox.html?v=20261213-mono" title="Inbox" loading="lazy"></iframe></div>
+            <div class="sgs sgs-2"><iframe src="/hero/agent.html?v=20261213-mono" title="Agent" loading="lazy"></iframe></div>
+            <div class="sgs sgs-3"><iframe src="/hero/terminal.html?v=20261213-mono" title="Terminal" loading="lazy"></iframe></div>
           </div>
         </div>
       </section>
@@ -425,7 +426,7 @@
 
       <section class="cta" aria-labelledby="cta-title">
         <div class="ctab">
-          <video class="ctab-bg" autoplay muted loop playsinline preload="none" poster="/video/lake-poster.webp?v=1" aria-hidden="true"><source src="/video/lake.mp4?v=2" type="video/mp4" /></video>
+          <video class="ctab-bg" autoplay muted loop playsinline preload="none" poster="/video/silver-lake-poster.webp" aria-hidden="true"><source src="/video/silver-lake.mp4" type="video/mp4" /></video>
           <h2 class="h2 c" id="cta-title">Your next email test<br />is three calls away.</h2>
           <p class="sub c">Free plan with 10 inboxes. No card.</p>
           <div class="ha">
@@ -439,7 +440,7 @@
     <footer class="ft">
       <div class="fti">
         <div class="fab">
-          <a class="lg" href="/" aria-label="Mail Agent home"><i><img src="/mail-agent-mark.png" width="18" height="18" alt=""></i>Mail Agent</a>
+          <a class="lg" href="/" aria-label="Mail Agent home"><i><img src="/mail-agent-mark.png" width="18" height="18" alt=""></i><span>Mail Agent</span></a>
           <p>Temporary inboxes for e2e tests and coding agents. Open source under MIT, built by Navorina Labs.</p>
         </div>
         <div><b>Developers</b><a href="/docs/">API reference</a><a href="/docs/qa.html">Playwright and Cypress</a><a href="/docs/agents.html">MCP and agents</a><a href="/docs/integrate.html">Self-host</a><a href="https://api.webmailagent.com/v1/openapi.json" rel="noopener noreferrer">OpenAPI</a></div>
@@ -450,6 +451,7 @@
     </footer>
 
     <script src="/product-analytics.js?v=20261110-pro-1" defer></script>
+    <script src="/landing-demo.js?v=1" defer></script>
     <script src="/pilot-form.js?v=20261104-pilot-1" defer></script>
     <script src="/billing-flag.js?v=20261110-pro-1" defer></script>
   </body>

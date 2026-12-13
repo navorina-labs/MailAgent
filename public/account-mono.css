@@ -1,0 +1,17 @@
+/* Key and upgrade pages share the marketing shell. */
+body:not(.app-page) {
+  --blue: #181818;
+  --blue-hover: #383838;
+  --blue-tint: #ededed;
+  --ink: #181818;
+  --ink-2: #525252;
+  --ink-3: #707070;
+  --code-green: #292929;
+  --code-blue: #333;
+  --code-purple: #181818;
+  --code-orange: #333;
+  accent-color: var(--ink);
+}
+body:not(.app-page) main a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
+body:not(.app-page) .pilot-status.is-error { color: var(--ink); font-weight: 600; }
+body:not(.app-page) .pilot-form input[aria-invalid=true] { outline: 2px solid var(--ink); outline-offset: 1px; }

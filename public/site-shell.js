@@ -228,7 +228,7 @@
         <div class="nav-start">
           <a href="/" class="logo">
             ${LOGO_IMG}
-            ${brandName}
+            <span>${brandName}</span>
           </a>
         </div>
         <nav class="nav-links" id="nav-links" aria-label="Primary">${links}</nav>
