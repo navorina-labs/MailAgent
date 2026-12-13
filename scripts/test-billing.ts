@@ -105,13 +105,14 @@ try {
     assert.equal(body.get("metadata[mailagent_price]"), base.STRIPE_PRICE_PRO);
     // The shared Stripe account must not supply another product's branding.
     assert.equal(body.get("branding_settings[display_name]"), "Mail Agent");
-    assert.equal(body.get("branding_settings[background_color]"), "#eef0ff");
-    assert.equal(body.get("branding_settings[button_color]"), "#4353ff");
+    assert.equal(body.get("branding_settings[background_color]"), "#f6f6f6");
+    assert.equal(body.get("branding_settings[button_color]"), "#181818");
     assert.equal(body.get("branding_settings[font_family]"), "inter");
     assert.equal(body.get("branding_settings[border_style]"), "rounded");
     for (const image of ["icon", "logo"]) {
       assert.equal(body.get(`branding_settings[${image}][type]`), "url");
-      assert.equal(body.get(`branding_settings[${image}][url]`), "https://webmailagent.com/logo-512.png");
+      const file = image === "icon" ? "mail-agent-mark.png" : "mail-agent-glass.png";
+      assert.equal(body.get(`branding_settings[${image}][url]`), `https://webmailagent.com/${file}`);
     }
     return Response.json({ id: "cs_test", url: "https://example.com/checkout" });
   };
