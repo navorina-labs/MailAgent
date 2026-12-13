@@ -99,7 +99,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/landing.css?v=20261213-mono2" />
+    <link rel="stylesheet" href="/landing.css?v=20261213-tabs" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -135,14 +135,14 @@
           <ul aria-label="Works with"><li><img src="/img/logos/playwright.svg" alt="" width="20" height="20" />Playwright</li><li><img src="/img/logos/cypress.svg" alt="" width="20" height="20" />Cypress</li><li><img src="/img/logos/github.svg" alt="" width="20" height="20" />GitHub Actions</li><li><img src="/img/logos/claude-ai.svg" alt="" width="20" height="20" />Claude Code</li><li><img src="/img/logos/openai.svg" alt="" width="20" height="20" />Codex</li><li><img src="/img/logos/cursor.svg" alt="" width="20" height="20" />Cursor</li></ul>
         </div>
         <div class="stg">
-          <input type="radio" class="vh" name="stg" id="stg-0" /><input type="radio" class="vh" name="stg" id="stg-1" /><input type="radio" class="vh" name="stg" id="stg-2" /><input type="radio" class="vh" name="stg" id="stg-3" />
+          <input type="radio" class="vh" name="stg" id="stg-0" checked /><input type="radio" class="vh" name="stg" id="stg-1" /><input type="radio" class="vh" name="stg" id="stg-2" /><input type="radio" class="vh" name="stg" id="stg-3" />
           <video class="stg-bg" autoplay muted loop playsinline preload="auto" poster="/video/silver-lake-poster.webp" aria-hidden="true"><source src="/video/silver-lake.mp4" type="video/mp4" /></video>
-          <div class="stg-t"><div class="stg-s" role="group" aria-label="Product screens"><label for="stg-0" style="--i:0">Test run</label><label for="stg-1" style="--i:1">Inbox</label><label for="stg-2" style="--i:2">Agent</label><label for="stg-3" style="--i:3">Terminal</label></div></div>
+          <div class="stg-t"><div class="stg-s" role="group" aria-label="Product screens"><label for="stg-0">Test run</label><label for="stg-1">Inbox</label><label for="stg-2">Agent</label><label for="stg-3">Terminal</label></div></div>
           <div class="stg-w">
-            <div class="sgs sgs-0" style="--i:0"><iframe src="/hero/run.html?v=20261213-mono" title="Test run" loading="lazy"></iframe></div>
-            <div class="sgs sgs-1" style="--i:1"><iframe src="/hero/inbox.html?v=20261213-mono" title="Inbox" loading="lazy"></iframe></div>
-            <div class="sgs sgs-2" style="--i:2"><iframe src="/hero/agent.html?v=20261213-mono" title="Agent" loading="lazy"></iframe></div>
-            <div class="sgs sgs-3" style="--i:3"><iframe src="/hero/terminal.html?v=20261213-mono" title="Terminal" loading="lazy"></iframe></div>
+            <div class="sgs sgs-0"><iframe src="/hero/run.html?v=20261213-mono" title="Test run" loading="lazy"></iframe></div>
+            <div class="sgs sgs-1"><iframe src="/hero/inbox.html?v=20261213-mono" title="Inbox" loading="lazy"></iframe></div>
+            <div class="sgs sgs-2"><iframe src="/hero/agent.html?v=20261213-mono" title="Agent" loading="lazy"></iframe></div>
+            <div class="sgs sgs-3"><iframe src="/hero/terminal.html?v=20261213-mono" title="Terminal" loading="lazy"></iframe></div>
           </div>
         </div>
       </section>
@@ -450,6 +450,7 @@
     </footer>
 
     <script src="/product-analytics.js?v=20261110-pro-1" defer></script>
+    <script src="/landing-demo.js?v=1" defer></script>
     <script src="/pilot-form.js?v=20261104-pilot-1" defer></script>
     <script src="/billing-flag.js?v=20261110-pro-1" defer></script>
   </body>
