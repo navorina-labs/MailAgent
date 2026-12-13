@@ -1,0 +1,13 @@
+body :is(.lg, .c2-brand, .bar .term-brand, .nav-start .logo){display:inline-flex;align-items:center;gap:5px;justify-self:start;white-space:nowrap;text-decoration:none;color:var(--ink, #181818);font:600 calc(16px * 22 / 18)/1 var(--sans, Inter, system-ui, sans-serif);letter-spacing:-.01em}
+:is(.lg, .c2-brand, .bar .term-brand, .nav-start .logo) i{display:grid;place-items:center}
+@supports (background-clip:text){
+  @media screen and (forced-colors:none){
+    :is(.lg, .c2-brand, .bar .term-brand, .nav-start .logo) span{
+      background:linear-gradient(175deg,#151515 12%,#565656 25%,#181818 38%,#454545 44%,#c9c9c9 48%,#535353 51%,#191919 57%,#080808 70%,#757575 83%,#151515 94%);
+      background-clip:text;
+      color:transparent;
+      -webkit-text-stroke:.35px #1c1c1c;
+    }
+  }
+}
+:is(.lg, .c2-brand, .bar .term-brand, .nav-start .logo) i,:is(.lg, .c2-brand, .bar .term-brand, .nav-start .logo) img{width:22px;height:22px}
