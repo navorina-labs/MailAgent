@@ -6,7 +6,7 @@
   const PORTFOLIO = "https://alexyoung33rd.com/";
   const CONTACT = "hello@webmailagent.com";
   const KEY_REQUEST = "/get-key.html";
-  const LOGO_IMG = `<img src="/favicon.svg?v=20261213-glass" width="22" height="22" alt="">`;
+  const LOGO_IMG = `<img src="/mail-agent-mark.png" width="22" height="22" alt="">`;
 
   const NAV_DROPDOWNS = [
     {
