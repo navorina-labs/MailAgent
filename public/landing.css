@@ -421,30 +421,30 @@ main>section>*{max-width:var(--max);margin-left:auto;margin-right:auto}
 .stg-t::before,.stg-t::after{content:"";position:absolute;top:0;width:30px;height:30px;background:radial-gradient(circle at 0 100%,transparent 29.5px,#fff 30px)}
 .stg-t::before{right:calc(100% - 1px)}
 .stg-t::after{left:calc(100% - 1px);transform:scaleX(-1)}
-.stg-s{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;--rg:14px;--rm:8px}
-.stg-s label{flex:none;padding:9px 16px;border-radius:999px;font:500 15px/22px var(--sans);letter-spacing:-.01em;color:#71717A;white-space:nowrap;cursor:pointer}
+.stg-s{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.stg-s label{display:inline-flex;align-items:center;gap:8px;flex:none;padding:9px 16px;border-radius:999px;font:500 15px/22px var(--sans);letter-spacing:-.01em;color:#71717A;white-space:nowrap;cursor:pointer}
+/* Reserve the slot on every tab, but paint only the active ring. */
+@property --sgp{syntax:"<angle>";inherits:true;initial-value:0deg}
+.stg-s label::before{content:"";opacity:var(--ring-visible,0);width:14px;height:14px;border-radius:50%;background:conic-gradient(#18181B var(--sgp),#D4D4D8 0);mask:radial-gradient(farthest-side,transparent 61%,#000 70%)}
 .stg-s label:hover{color:#18181B}
-@property --sgp{syntax:"<angle>";inherits:false;initial-value:360deg}
-.stg-s label::before{content:"";display:inline-block;width:0;height:var(--rg);opacity:0;vertical-align:-2px;border-radius:50%;background:conic-gradient(#18181B var(--sgp),#D4D4D8 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))}
 .stg-w{position:relative;max-width:1180px;margin:0 auto;aspect-ratio:1240/775;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(16,40,100,.08),0 32px 80px -16px rgba(10,30,90,.45)}
 .sgs{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .25s}
 .sgs iframe{display:block;width:108%;height:108%;border:0;background:#fff;transform:scale(.92593);transform-origin:0 0}
 /* picked by hand */
 .stg:has(#stg-0:checked) .sgs-0,.stg:has(#stg-1:checked) .sgs-1,.stg:has(#stg-2:checked) .sgs-2,.stg:has(#stg-3:checked) .sgs-3{opacity:1;visibility:visible}
-.stg:has(#stg-0:checked) label[for=stg-0],.stg:has(#stg-1:checked) label[for=stg-1],.stg:has(#stg-2:checked) label[for=stg-2],.stg:has(#stg-3:checked) label[for=stg-3]{background:#F4F4F5;color:#18181B}
+.stg:has(#stg-0:checked) label[for=stg-0],.stg:has(#stg-1:checked) label[for=stg-1],.stg:has(#stg-2:checked) label[for=stg-2],.stg:has(#stg-3:checked) label[for=stg-3]{--ring-visible:1;--sgp:360deg;background:#F4F4F5;color:#18181B}
 .stg>.vh:focus-visible{outline:0}
 .stg:has(#stg-0:focus-visible) label[for=stg-0],.stg:has(#stg-1:focus-visible) label[for=stg-1],.stg:has(#stg-2:focus-visible) label[for=stg-2],.stg:has(#stg-3:focus-visible) label[for=stg-3]{outline:2px solid var(--accent);outline-offset:-2px}
-/* autoplay: 7 s per screen, a ring fills in the active tab */
-@media (prefers-reduced-motion:reduce){.stg:not(:has(>.vh:checked)) .sgs-0{opacity:1;visibility:visible}.stg:not(:has(>.vh:checked)) label[for=stg-0]{background:#F4F4F5;color:#18181B}}
+/* autoplay: 7 s per screen */
+@media (prefers-reduced-motion:reduce){.stg:not(:has(>.vh:checked)) .sgs-0{opacity:1;visibility:visible}.stg:not(:has(>.vh:checked)) label[for=stg-0]{--ring-visible:1;--sgp:360deg;background:#F4F4F5;color:#18181B}}
 @media (prefers-reduced-motion:no-preference){
  .stg:not(:has(>.vh:checked)) .sgs{animation:sgs 28s linear calc(var(--i) * 7s) infinite}
- .stg:not(:has(>.vh:checked)) .stg-s label{animation:sgl 28s linear calc(var(--i) * 7s) infinite}
- .stg:not(:has(>.vh:checked)) .stg-s label::before{animation:sgr 28s linear calc(var(--i) * 7s) infinite}
- .stg:has(.stg-w:hover) :is(.sgs,.stg-s label,.stg-s label::before){animation-play-state:paused!important}
+ .stg:not(:has(>.vh:checked)) .stg-s label{animation:sgl 28s step-end calc(var(--i) * 7s) infinite,sgr 28s linear calc(var(--i) * 7s) infinite}
+ .stg:has(.stg-w:hover) :is(.sgs,.stg-s label){animation-play-state:paused!important}
 }
-@keyframes sgr{0%{width:0;margin-right:0;opacity:0;--sgp:0deg}1%{width:var(--rg);margin-right:var(--rm);opacity:1}24.9%{width:var(--rg);margin-right:var(--rm);opacity:1;--sgp:360deg}25.9%,100%{width:0;margin-right:0;opacity:0;--sgp:360deg}}
 @keyframes sgs{0%{opacity:0;visibility:visible}1.5%,25%{opacity:1;visibility:visible}26.5%{opacity:0;visibility:visible}26.6%,100%{opacity:0;visibility:hidden}}
-@keyframes sgl{0%,24.9%{background:#F4F4F5;color:#18181B}25%,100%{background:transparent;color:#71717A}}
+@keyframes sgl{0%{--ring-visible:1;background:#F4F4F5;color:#18181B}25%,100%{--ring-visible:0;background:transparent;color:#71717A}}
+@keyframes sgr{0%{--sgp:0deg}25%,100%{--sgp:360deg}}
 @media (max-width:760px){
  .hx{padding-top:48px}
  .hx .lgs{padding:40px 0 48px}
@@ -452,10 +452,12 @@ main>section>*{max-width:var(--max);margin-left:auto;margin-right:auto}
  .hx>.stg{width:calc(100vw - 16px);padding:76px 16px 32px;border-radius:24px}
  .stg-t{max-width:calc(100% - 52px);padding:0 8px 8px;border-radius:0 0 22px 22px}
  .stg-t::before,.stg-t::after{width:22px;height:22px;background:radial-gradient(circle at 0 100%,transparent 21.5px,#fff 22px)}
- .stg-s{gap:0;--rg:10px;--rm:4px}.stg-s label{padding:7px 6px;font-size:13px;line-height:18px}
+ .stg-s{gap:0}.stg-s label{gap:4px;padding:7px 5px;font-size:13px;line-height:18px}
+ .stg-s label::before{width:10px;height:10px}
  .stg-w{max-width:340px;aspect-ratio:390/720;border-radius:22px}
  .sgs iframe{width:118%;height:118%;transform:scale(.8475)}
 }
+@media (max-width:370px){.stg-s label{padding-inline:3px;font-size:12px;gap:3px}.stg-t{padding-inline:4px}}
 @media (max-width:560px){.hchip{height:auto;min-height:28px;max-width:100%;padding:4px 10px 4px 4px;border-radius:16px;font-size:12.5px;line-height:17px;text-align:left}.hchip b,.hchip svg{flex:none}}
 /* stats: four product numbers */
 .sts{grid-template-columns:repeat(4,minmax(0,1fr))}
