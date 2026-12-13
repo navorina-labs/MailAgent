@@ -3,22 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Python agent email verification — MailAgent</title>
-    <meta
-      name="description"
-      content="Verify signup emails from Python agents with mailagent-agent on PyPI — disposable inboxes, OTP and magic links, parity with @mailagent/agent."
-    />
-    <link rel="canonical" href="https://webmailagent.com/python-agent-verify.html" />
-    <meta name="robots" content="index, follow" />
+    <title>Python Email Verification with OTPs and Magic Links | Mail Agent</title>
+    <meta name="description" content="Install the Mail Agent Python SDK, retrieve a signup code or magic link and simulate a verification email in CI without an SMTP server." />
+    <link rel="canonical" href="https://webmailagent.com/python-agent-verify" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="MailAgent" />
-    <meta property="og:url" content="https://webmailagent.com/python-agent-verify.html" />
-    <meta property="og:title" content="Python agent email verification — MailAgent" />
-    <meta
-      property="og:description"
-      content="Verify signup emails from Python agents with mailagent-agent on PyPI."
-    />
+    <meta property="og:site_name" content="Mail Agent" />
+    <meta property="og:url" content="https://webmailagent.com/python-agent-verify" />
+    <meta property="og:title" content="Python Email Verification with OTPs and Magic Links | Mail Agent" />
+    <meta property="og:description" content="Install the Mail Agent Python SDK, retrieve a signup code or magic link and simulate a verification email in CI without an SMTP server." />
     <meta property="og:image" content="https://webmailagent.com/logo-512.png" />
+    <meta property="og:image:alt" content="Mail Agent" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/mail-agent-mark.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glass" sizes="180x180" />
     <link rel="stylesheet" href="/styles.css" />
@@ -28,46 +26,48 @@
     <div id="site-nav"></div>
     <main class="landing site-container" style="padding: 48px 24px 80px">
       <p class="pill pill-oss"><span class="pill-dot"></span> Python · PyPI</p>
-      <h1>Python agent email verification</h1>
-      <p class="hero-lead" style="max-width: 640px">
-        <a href="https://pypi.org/project/mailagent-agent/" rel="noopener noreferrer">mailagent-agent</a>
-        on PyPI — same verify loop as <code>@mailagent/agent</code>: create inbox,
-        wait for mail, return OTP or magic link. No MCP required.
-      </p>
+      <h1>Verify signup emails in Python</h1>
+      <p class="hero-lead" style="max-width: 640px">Use the
+        <a href="https://pypi.org/project/mailagent-agent/">Mail Agent Python SDK</a>
+        to create a temporary inbox and extract a one-time code or a magic link.</p>
 
-      <h2>Quick start</h2>
-      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>pip install mailagent-agent
+      <h2>Install the SDK</h2>
+      <p>Store your <a href="/get-key">API key</a> in the <code>MAILAGENT_API_KEY</code>
+        environment variable before running the example.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>python -m pip install mailagent-agent</code></pre>
 
+      <h2>Test a magic link without SMTP</h2>
+      <p>Inject a sample email and verify it in the same inbox. The example prints the action type
+        so the full link stays out of CI logs.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>import os
 from mailagent import MailAgent
 
-client = MailAgent(
-    "https://api.webmailagent.com",
-    "ma_…",
-)
-result = client.verify_signup(
-    service="github",
-    timeout_seconds=90,
-    delete_after=True,
-)
-action = result.get("agent", {}).get("primaryAction")
-print(action)  # otp or magic_link</code></pre>
+client = MailAgent("https://api.webmailagent.com", os.environ["MAILAGENT_API_KEY"])
+inbox = client.create_inbox(label="ci-test")
+try:
+    client.simulate_message(inbox["id"], scenario="magic_link")
+    result = client.verify_signup(inboxId=inbox["id"], timeoutSeconds=30, deleteAfter=False)
+    action = result["agent"]["primaryAction"]
+    print(action["type"])
+finally:
+    client.delete_inbox(inbox["id"])</code></pre>
 
-      <h2>Simulate in CI (no SMTP)</h2>
-      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>inbox = client.create_inbox(label="ci-test", service="github")
-client.simulate_message(inbox["id"], scenario="magic_link")
-# then wait / extract as usual</code></pre>
+      <h2>Use a real signup email</h2>
+      <p>Replace the simulation call with a signup in your own app using
+        <code>inbox["address"]</code>. Read <code>action["value"]</code> after checking the
+        action type. For a missing email, see the <a href="/docs/qa#troubleshooting">debugging guide</a>.</p>
 
       <h2>Also available</h2>
       <ul class="console-keys">
         <li>MCP — <code>mailagent_verify_signup</code> from Cursor / Codex</li>
         <li>TypeScript — <code>npm install @mailagent/agent</code></li>
-        <li>Playwright — <code>@mailagent/qa</code> · <a href="/playwright-email-verification.html">QA guide</a></li>
+        <li>Playwright — <code>@mailagent/qa</code> · <a href="/playwright-email-verification">QA guide</a></li>
       </ul>
 
       <p class="hero-ctas" style="margin-top: 32px">
-        <a class="btn btn-primary" href="/docs/agents.html">Agent docs</a>
+        <a class="btn btn-primary" href="/docs/agents">Agent docs</a>
         <a class="btn btn-outline" href="https://pypi.org/project/mailagent-agent/" rel="noopener noreferrer">PyPI</a>
-        <a class="btn btn-outline" href="/mcp-signup-qa.html">MCP signup QA</a>
+        <a class="btn btn-outline" href="/mcp-signup-qa">MCP signup QA</a>
       </p>
     </main>
     <div id="site-footer"></div>

@@ -3,7 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Security &amp; compliance — MailAgent</title>
+    <title>Email Testing Security and Access Controls | Mail Agent</title>
+    <meta name="description" content="Review Mail Agent access controls, data handling and operational safeguards. Find instructions for reporting a security issue." />
+    <link rel="canonical" href="https://webmailagent.com/docs/security" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mail Agent" />
+    <meta property="og:url" content="https://webmailagent.com/docs/security" />
+    <meta property="og:title" content="Email Testing Security and Access Controls | Mail Agent" />
+    <meta property="og:description" content="Review Mail Agent access controls, data handling and operational safeguards. Find instructions for reporting a security issue." />
+    <meta property="og:image" content="https://webmailagent.com/logo-512.png" />
+    <meta property="og:image:alt" content="Mail Agent" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/mail-agent-mark.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glass" sizes="180x180" />
     <meta name="theme-color" content="#ffffff" />
@@ -45,7 +58,7 @@
             <tr><td>Secrets in clients</td><td>No API keys in static bundles; env / Worker secrets only</td></tr>
           </tbody>
         </table>
-        <p><a href="/docs/scoped-keys.html">Scoped keys guide →</a> · <a href="/docs/oauth-idp.html">MCP OAuth →</a></p>
+        <p><a href="/docs/scoped-keys">Scoped keys guide →</a> · <a href="/docs/oauth-idp">MCP OAuth →</a></p>
 
         <h2>Operations (CC7)</h2>
         <table class="doc-table">
@@ -75,13 +88,13 @@
           <li>Per-team webhook path: <code>POST /webhooks/resend/team/:teamId</code></li>
           <li>Configure in <a href="/dashboard.html">Dashboard</a> or <code>PUT /v1/team/dedicated-resend</code></li>
         </ul>
-        <p><a href="/docs/dedicated-domains.html">Dedicated Resend setup →</a> · <a href="/docs/enterprise.html">Enterprise overview →</a></p>
+        <p><a href="/docs/dedicated-domains">Dedicated Resend setup →</a> · <a href="/docs/enterprise">Enterprise overview →</a></p>
 
         <h2>Availability (A1)</h2>
         <ul class="doc-list">
           <li>Cloudflare Workers edge deployment</li>
           <li>Email queue DLQ: <code>mailagent-email-dlq</code></li>
-          <li>Self-host option — no vendor lock-in (<a href="/docs/integrate.html">Integrate</a>)</li>
+          <li>Self-host option — no vendor lock-in (<a href="/docs/integrate">Integrate</a>)</li>
         </ul>
 
         <h2>Before SOC 2 Type II</h2>

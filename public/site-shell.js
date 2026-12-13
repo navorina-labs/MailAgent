@@ -28,8 +28,8 @@
       label: "Developers",
       items: [
         { href: "/docs/", label: "API reference", desc: "REST endpoints and schemas" },
-        { href: "/docs/agents.html", label: "AI agents", desc: "Cursor, Codex, remote MCP" },
-        { href: "/docs/integrate.html", label: "Self-host", desc: "Deploy on Cloudflare Workers" },
+        { href: "/docs/agents", label: "AI agents", desc: "Cursor, Codex, remote MCP" },
+        { href: "/docs/integrate", label: "Self-host", desc: "Deploy on Cloudflare Workers" },
         { href: "https://api.webmailagent.com/v1/openapi.json", label: "OpenAPI", desc: "Machine-readable spec", external: true },
       ],
     },
@@ -37,10 +37,10 @@
       id: "resources",
       label: "Resources",
       items: [
-        { href: "/docs/qa.html", label: "QA guide", desc: "Playwright, labels, simulate" },
-        { href: "/docs/autotests.html", label: "Autotests", desc: "Contract tests without SMTP" },
-        { href: "/docs/agent-skills.html", label: "Agent Skills", desc: "Install mailagent skill" },
-        { href: "/status.html", label: "Status", desc: "Hosted API availability" },
+        { href: "/docs/qa", label: "QA guide", desc: "Playwright, labels, simulate" },
+        { href: "/docs/autotests", label: "Autotests", desc: "Contract tests without SMTP" },
+        { href: "/docs/agent-skills", label: "Agent Skills", desc: "Install mailagent skill" },
+        { href: "/status", label: "Status", desc: "Hosted API availability" },
       ],
     },
   ];
@@ -85,7 +85,7 @@
       title: "Start",
       items: [
         { id: "api", href: "/docs/", label: "API reference" },
-        { id: "integrate", href: "/docs/integrate.html", label: "Self-host" },
+        { id: "integrate", href: "/docs/integrate", label: "Self-host" },
       ],
     },
     {
@@ -98,25 +98,25 @@
     {
       title: "Guides",
       items: [
-        { id: "agents", href: "/docs/agents.html", label: "AI agents" },
-        { id: "agent-skills", href: "/docs/agent-skills.html", label: "Agent Skills" },
-        { id: "autotests", href: "/docs/autotests.html", label: "Autotests" },
-        { id: "codex", href: "/docs/codex.html", label: "OpenAI Codex" },
-        { id: "oauth-idp", href: "/docs/oauth-idp.html", label: "MCP OAuth (IdP)" },
-        { id: "teams", href: "/docs/teams.html", label: "Teams & keys" },
-        { id: "qa", href: "/docs/qa.html", label: "QA / Playwright" },
-        { id: "scoped-keys", href: "/docs/scoped-keys.html", label: "Scoped keys" },
-        { id: "webhooks", href: "/docs/webhooks.html", label: "Signed webhooks" },
-        { id: "raw-mime", href: "/docs/raw-mime.html", label: "Raw MIME" },
-        { id: "attachments", href: "/docs/attachments.html", label: "Attachments" },
-        { id: "custom-domain", href: "/docs/custom-domain.html", label: "Custom domain" },
-        { id: "dedicated-domains", href: "/docs/dedicated-domains.html", label: "Dedicated Resend" },
-        { id: "outbound", href: "/docs/outbound.html", label: "Outbound send" },
-        { id: "billing", href: "/docs/billing.html", label: "Billing" },
-        { id: "enterprise", href: "/docs/enterprise.html", label: "Enterprise" },
-        { id: "sla", href: "/docs/sla.html", label: "SLA (draft)" },
-        { id: "security", href: "/docs/security.html", label: "Security" },
-        { id: "qa-troubleshoot", href: "/docs/qa-troubleshooting.html", label: "Troubleshooting" },
+        { id: "agents", href: "/docs/agents", label: "AI agents" },
+        { id: "agent-skills", href: "/docs/agent-skills", label: "Agent Skills" },
+        { id: "autotests", href: "/docs/autotests", label: "Autotests" },
+        { id: "codex", href: "/docs/codex", label: "OpenAI Codex" },
+        { id: "oauth-idp", href: "/docs/oauth-idp", label: "MCP OAuth (IdP)" },
+        { id: "teams", href: "/docs/teams", label: "Teams & keys" },
+        { id: "qa", href: "/docs/qa", label: "QA / Playwright" },
+        { id: "scoped-keys", href: "/docs/scoped-keys", label: "Scoped keys" },
+        { id: "webhooks", href: "/docs/webhooks", label: "Signed webhooks" },
+        { id: "raw-mime", href: "/docs/raw-mime", label: "Raw MIME" },
+        { id: "attachments", href: "/docs/attachments", label: "Attachments" },
+        { id: "custom-domain", href: "/docs/custom-domain", label: "Custom domain" },
+        { id: "dedicated-domains", href: "/docs/dedicated-domains", label: "Dedicated Resend" },
+        { id: "outbound", href: "/docs/outbound", label: "Outbound send" },
+        { id: "billing", href: "/docs/billing", label: "Billing" },
+        { id: "enterprise", href: "/docs/enterprise", label: "Enterprise" },
+        { id: "sla", href: "/docs/sla", label: "SLA (draft)" },
+        { id: "security", href: "/docs/security", label: "Security" },
+        { id: "qa-troubleshoot", href: "/docs/qa#troubleshooting", label: "Troubleshooting" },
       ],
     },
   ];
@@ -142,7 +142,7 @@
     const h = href.replace(/\/$/, "") || "/";
     const pathNorm = path.replace(/\.html$/, "");
     const hNorm = h.replace(/\.html$/, "");
-    if (hNorm === "/docs" && (pathNorm === "/docs" || path.endsWith("/docs/index.html"))) return true;
+    if (hNorm === "/docs" && (pathNorm === "/docs" || pathNorm === "/docs/index")) return true;
     return path === h || path.endsWith(h) || pathNorm === hNorm;
   }
 
@@ -208,8 +208,8 @@
         ${navLink("/term", "Terminal")}`;
     }
     return `${navLink("/docs/", "Docs")}
-      ${navLink("/docs/integrate.html", "Self-host")}
-      ${navLink("/docs/agents.html", "Agents")}
+      ${navLink("/docs/integrate", "Self-host")}
+      ${navLink("/docs/agents", "Agents")}
       ${navLink("/dashboard.html", "Dashboard")}
       ${navLink("/workspace.html", "Workspace")}`;
   }
@@ -289,10 +289,10 @@
           <h4>Developers</h4>
           <ul>
             <li><a href="/docs/">API reference</a></li>
-            <li><a href="/docs/agents.html">MCP and AI agents</a></li>
-            <li><a href="/docs/qa.html">Playwright and Cypress</a></li>
-            <li><a href="/docs/autotests.html">Autotests</a></li>
-            <li><a href="/docs/integrate.html">Self-host</a></li>
+            <li><a href="/docs/agents">MCP and AI agents</a></li>
+            <li><a href="/docs/qa">Playwright and Cypress</a></li>
+            <li><a href="/docs/autotests">Autotests</a></li>
+            <li><a href="/docs/integrate">Self-host</a></li>
             <li><a href="https://api.webmailagent.com/v1/openapi.json" rel="noopener noreferrer">OpenAPI</a></li>
           </ul>
         </div>
@@ -300,8 +300,8 @@
           <h4>Console</h4>
           <ul>
             <li><a href="/dashboard.html">Hosted console</a></li>
-            <li><a href="/status.html">Service status</a></li>
-            <li><a href="/docs/security.html">Security</a></li>
+            <li><a href="/status">Service status</a></li>
+            <li><a href="/docs/security">Security</a></li>
             <li><a href="mailto:${CONTACT}">${CONTACT}</a></li>
           </ul>
         </div>
@@ -311,8 +311,8 @@
             <li><a href="${GITHUB}" rel="noopener noreferrer">AgentsOS on GitHub</a></li>
             <li><a href="${GITHUB}/tree/main/agents/mail-agent" rel="noopener noreferrer">Mail Agent source</a></li>
             <li><a href="${GITHUB}/blob/main/LICENSE" rel="noopener noreferrer">MIT License</a></li>
-            <li><a href="/privacy.html">Privacy</a></li>
-            <li><a href="/terms.html">Terms</a></li>
+            <li><a href="/privacy">Privacy</a></li>
+            <li><a href="/terms">Terms</a></li>
           </ul>
         </div>
       </div>`;

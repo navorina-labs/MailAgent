@@ -3,22 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MCP signup QA — MailAgent</title>
-    <meta
-      name="description"
-      content="Verify signups from Cursor, Codex, or any MCP client with mailagent_verify_signup — disposable inboxes, service presets, and debug UI."
-    />
-    <link rel="canonical" href="https://webmailagent.com/mcp-signup-qa.html" />
-    <meta name="robots" content="index, follow" />
+    <title>Test Signup Emails with an MCP Server | Mail Agent</title>
+    <meta name="description" content="Give Cursor or Codex a temporary inbox, verify a signup email with mailagent_verify_signup and diagnose missing messages without parsing HTML." />
+    <link rel="canonical" href="https://webmailagent.com/mcp-signup-qa" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="MailAgent" />
-    <meta property="og:url" content="https://webmailagent.com/mcp-signup-qa.html" />
-    <meta property="og:title" content="MCP signup QA — MailAgent" />
-    <meta
-      property="og:description"
-      content="Verify signups from Cursor, Codex, or any MCP client with mailagent_verify_signup."
-    />
+    <meta property="og:site_name" content="Mail Agent" />
+    <meta property="og:url" content="https://webmailagent.com/mcp-signup-qa" />
+    <meta property="og:title" content="Test Signup Emails with an MCP Server | Mail Agent" />
+    <meta property="og:description" content="Give Cursor or Codex a temporary inbox, verify a signup email with mailagent_verify_signup and diagnose missing messages without parsing HTML." />
     <meta property="og:image" content="https://webmailagent.com/logo-512.png" />
+    <meta property="og:image:alt" content="Mail Agent" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/mail-agent-mark.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glass" sizes="180x180" />
     <link rel="stylesheet" href="/styles.css" />
@@ -28,19 +26,23 @@
     <div id="site-nav"></div>
     <main class="landing site-container" style="padding: 48px 24px 80px">
       <p class="pill pill-oss"><span class="pill-dot"></span> Agent track</p>
-      <h1>MCP signup QA</h1>
+      <h1>Verify signup emails with an MCP agent</h1>
       <p class="hero-lead" style="max-width: 640px">
         Connect the MailAgent MCP server and call <code>mailagent_verify_signup</code>
         with a <code>service</code> preset (GitHub, GitLab, Google, …). The tool returns
         <code>agent.primaryAction</code> — OTP or magic link — without parsing HTML manually.
       </p>
 
-      <h2>Recommended flow</h2>
+      <h2>Test your staging signup in Cursor or Codex</h2>
+      <p>After <a href="/docs/agents">connecting the MCP server</a>, give your agent the signup URL
+        and the expected result. For example, ask it to create a test inbox, register on staging,
+        enter the emailed code and confirm that the welcome page appears.</p>
+      <h2>Which tools does the agent use?</h2>
       <ol class="console-keys">
-        <li><code>mailagent_create_inbox</code> with <code>service=github</code></li>
+        <li><code>mailagent_create_inbox</code> with a label for this run</li>
         <li>Submit <code>address</code> on the signup form (browser automation)</li>
         <li><code>mailagent_verify_signup</code> with <code>inboxId</code></li>
-        <li>On timeout: response includes <code>debugUiUrl</code> or <code>mailagent_diagnose_inbox</code></li>
+        <li>On timeout, inspect <code>debugUiUrl</code> or call <code>mailagent_diagnose_inbox</code></li>
       </ol>
 
       <h2>Install</h2>
@@ -50,10 +52,10 @@
 npx skills add navorina-labs/MailAgent --skill mailagent</code></pre>
 
       <p class="hero-ctas" style="margin-top: 32px">
-        <a class="btn btn-primary" href="/docs/agents.html">Agent docs</a>
-        <a class="btn btn-outline" href="/docs/codex.html">Codex</a>
-        <a class="btn btn-outline" href="/playwright-email-verification.html">Playwright QA</a>
-        <a class="btn btn-outline" href="/python-agent-verify.html">Python SDK</a>
+        <a class="btn btn-primary" href="/docs/agents">Agent docs</a>
+        <a class="btn btn-outline" href="/docs/codex">Codex</a>
+        <a class="btn btn-outline" href="/playwright-email-verification">Playwright QA</a>
+        <a class="btn btn-outline" href="/python-agent-verify">Python SDK</a>
       </p>
     </main>
     <div id="site-footer"></div>

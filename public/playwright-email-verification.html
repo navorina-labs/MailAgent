@@ -3,22 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Playwright email verification — MailAgent</title>
-    <meta
-      name="description"
-      content="Automate signup email verification in Playwright with MailAgent disposable inboxes, OTP extraction, and @mailagent/qa helpers."
-    />
-    <link rel="canonical" href="https://webmailagent.com/playwright-email-verification.html" />
-    <meta name="robots" content="index, follow" />
+    <title>How to Test Email Verification in Playwright | Mail Agent</title>
+    <meta name="description" content="Use a temporary inbox in a Playwright signup test. Submit the address, wait for the verification email, enter the OTP and clean up after the test." />
+    <link rel="canonical" href="https://webmailagent.com/playwright-email-verification" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="MailAgent" />
-    <meta property="og:url" content="https://webmailagent.com/playwright-email-verification.html" />
-    <meta property="og:title" content="Playwright email verification — MailAgent" />
-    <meta
-      property="og:description"
-      content="Automate signup email verification in Playwright with disposable inboxes and OTP extraction."
-    />
+    <meta property="og:site_name" content="Mail Agent" />
+    <meta property="og:url" content="https://webmailagent.com/playwright-email-verification" />
+    <meta property="og:title" content="How to Test Email Verification in Playwright | Mail Agent" />
+    <meta property="og:description" content="Use a temporary inbox in a Playwright signup test. Submit the address, wait for the verification email, enter the OTP and clean up after the test." />
     <meta property="og:image" content="https://webmailagent.com/logo-512.png" />
+    <meta property="og:image:alt" content="Mail Agent" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/mail-agent-mark.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glass" sizes="180x180" />
     <link rel="stylesheet" href="/styles.css" />
@@ -28,36 +26,57 @@
     <div id="site-nav"></div>
     <main class="landing site-container" style="padding: 48px 24px 80px">
       <p class="pill pill-oss"><span class="pill-dot"></span> QA track</p>
-      <h1>Playwright email verification</h1>
+      <h1>How to test email verification in Playwright</h1>
       <p class="hero-lead" style="max-width: 640px">
-        MailAgent gives Playwright tests a disposable inbox API: create an address,
-        fill the signup form, wait for the verification mail, read OTP or magic link —
-        no Mailpit wiring in CI when you use <code>POST …/simulate</code> or hosted API.
+        Give each Playwright test its own email address. When your app sends a signup code,
+        Mail Agent waits for the matching message and returns the code to the test.
       </p>
 
-      <h2>Quick start</h2>
-      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>npm install @mailagent/qa@latest
+      <h2>Install the QA SDK</h2>
+      <p>In a Playwright project, install the SDK and save your <a href="/get-key">API key</a>
+        as <code>MAILAGENT_API_KEY</code> in the test runner environment.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>npm install -D @mailagent/qa</code></pre>
 
+      <h2>Submit the form and verify the OTP</h2>
+      <p>Set Playwright’s <code>baseURL</code> to your staging site. Adjust the form labels,
+        email subject and success message to match your app.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>import { test, expect } from "@playwright/test";
 import { createMailAgentQa } from "@mailagent/qa";
 
-const qa = createMailAgentQa({ apiKey: process.env.MAILAGENT_API_KEY });
-const inbox = await qa.createInbox({ service: "github", label: "pw-signup" });
-// page.fill('[name=email]', inbox.address)
-const v = await qa.waitForVerification(inbox.id, { subjectContains: "verify" });
-// v.otp or v.primaryLink</code></pre>
+test("signup with an email code", async ({ page }) =&gt; {
+  test.setTimeout(90_000);
+  const mail = createMailAgentQa();
+  const inbox = await mail.createInbox({ label: "ci-signup" });
+  try {
+    await page.goto("/signup");
+    await page.getByLabel("Email").fill(inbox.address);
+    await page.getByRole("button", { name: "Sign up" }).click();
+    const { otp } = await mail.waitForVerification(inbox.id, {
+      subjectContains: "Verify",
+      timeoutSeconds: 45,
+    });
+    if (!otp) throw new Error("No signup code in the email");
+    await page.getByLabel("Code").fill(otp);
+    await page.getByRole("button", { name: "Confirm" }).click();
+    await expect(page.getByText("Email verified")).toBeVisible();
+  } finally {
+    await mail.deleteInbox(inbox.id);
+  }
+});</code></pre>
 
-      <h2>Why MailAgent</h2>
-      <ul class="console-keys">
-        <li>REST + MCP — same flow for Cursor agents and Playwright</li>
-        <li><code>mailagent_simulate_message</code> / <code>scenario=magic_link</code> in CI without SMTP</li>
-        <li>Scoped team keys with <code>labelPrefix=ci-</code> for parallel runs</li>
-      </ul>
+      <h2>What if the test times out?</h2>
+      <p>Check the inbox for a message with a different subject. If the inbox is empty,
+        confirm the recipient address and check your staging mail provider.
+        The <a href="/docs/qa#troubleshooting">timeout guide</a> explains the diagnostic fields.</p>
+      <p>For a test that runs without an email provider, use
+        <a href="/docs/qa">email simulation in CI</a>. A simulated email tests how your code
+        handles the message. Use a real send to check delivery.</p>
 
       <p class="hero-ctas" style="margin-top: 32px">
-        <a class="btn btn-primary" href="/docs/qa.html">QA docs</a>
+        <a class="btn btn-primary" href="/docs/qa">QA docs</a>
         <a class="btn btn-outline" href="/dashboard.html">Console</a>
-        <a class="btn btn-outline" href="/mcp-signup-qa.html">MCP signup QA</a>
-        <a class="btn btn-outline" href="/python-agent-verify.html">Python SDK</a>
+        <a class="btn btn-outline" href="/mcp-signup-qa">MCP signup QA</a>
+        <a class="btn btn-outline" href="/python-agent-verify">Python SDK</a>
       </p>
     </main>
     <div id="site-footer"></div>
