@@ -3,8 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Signed webhooks: Mail Agent</title>
-    <meta name="description" content="Verify that inbox callbacks and team webhooks come from Mail Agent: HMAC-SHA256 signature in the MailAgent-Signature header." />
+    <title>Verify Signed Email Webhooks in Node.js | Mail Agent</title>
+    <meta name="description" content="Verify inbox callbacks and team webhook deliveries using the MailAgent-Signature header, the raw request body and an HMAC-SHA256 signing secret." />
+    <link rel="canonical" href="https://webmailagent.com/docs/webhooks" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mail Agent" />
+    <meta property="og:url" content="https://webmailagent.com/docs/webhooks" />
+    <meta property="og:title" content="Verify Signed Email Webhooks in Node.js | Mail Agent" />
+    <meta property="og:description" content="Verify inbox callbacks and team webhook deliveries using the MailAgent-Signature header, the raw request body and an HMAC-SHA256 signing secret." />
+    <meta property="og:image" content="https://webmailagent.com/logo-512.png" />
+    <meta property="og:image:alt" content="Mail Agent" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/mail-agent-mark.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glass" sizes="180x180" />
     <meta name="theme-color" content="#ffffff" />
@@ -69,8 +81,8 @@ def verify_mailagent(raw_body: bytes, header: str, secret: str) -&gt; bool:
 
       <h2>More</h2>
       <ul class="doc-list">
-        <li><a href="/docs/qa.html">QA guide</a>: <code>callbackUrl</code> on inboxes</li>
-        <li><a href="/docs/teams.html">Teams</a>: team webhook for all inboxes</li>
+        <li><a href="/docs/qa">QA guide</a>: <code>callbackUrl</code> on inboxes</li>
+        <li><a href="/docs/teams">Teams</a>: team webhook for all inboxes</li>
       </ul>
       </article>
     </div>

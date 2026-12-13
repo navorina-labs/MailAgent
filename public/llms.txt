@@ -6,7 +6,7 @@ API base: https://api.webmailagent.com
 Auth: `Authorization: Bearer ma_...`
 No key yet: `POST /v1/demo` with `{"scenario": "otp"}` runs a sample email through the same extraction (nothing stored), or open https://webmailagent.com/term#demo
 Free key (10 inboxes, 60 requests/min, 500 emails/month), one email confirmation: https://webmailagent.com/get-key
-Pro: $29/month, 100 inboxes, 5000 emails/month: https://webmailagent.com/upgrade.html
+Pro: $29/month, 100 inboxes, 5000 emails/month: https://webmailagent.com/upgrade
 
 ## Quick flow
 
@@ -20,7 +20,7 @@ One call for steps 1 to 4: `POST /v1/inboxes/open`.
 No SMTP in CI: `POST /v1/inboxes/{id}/simulate` with `{"scenario": "otp"}` injects a test email.
 Stuck: `GET /v1/inboxes/{id}/diagnose`.
 Plan, limits and usage: `GET /v1/me`.
-Webhooks are signed (`MailAgent-Signature`); secret from `GET /v1/webhook-secret`: https://webmailagent.com/docs/webhooks.html
+Webhooks are signed (`MailAgent-Signature`); secret from `GET /v1/webhook-secret`: https://webmailagent.com/docs/webhooks
 
 ## MCP
 
@@ -32,9 +32,12 @@ claude mcp add mailagent -e MAILAGENT_API_KEY=ma_... -- npx -y -p @mailagent/mcp
 
 ## Docs
 
-- [Agent setup](https://webmailagent.com/docs/agents.html): MCP, skills, Codex
-- [QA and CI](https://webmailagent.com/docs/qa.html): Playwright and Cypress starters
-- [Troubleshooting](https://webmailagent.com/docs/qa-troubleshooting.html)
+- [Playwright email verification](https://webmailagent.com/playwright-email-verification)
+- [Python SDK](https://webmailagent.com/python-agent-verify)
+- [MCP signup verification](https://webmailagent.com/mcp-signup-qa)
+- [Agent setup](https://webmailagent.com/docs/agents): MCP, skills, Codex
+- [QA and CI](https://webmailagent.com/docs/qa): Playwright and Cypress starters
+- [Troubleshooting](https://webmailagent.com/docs/qa#troubleshooting)
 - [OpenAPI](https://api.webmailagent.com/v1/openapi.json)
 - [Terminal](https://webmailagent.com/term): the same API as typed commands
 - [Source](https://github.com/navorina-labs/MailAgent)

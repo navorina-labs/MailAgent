@@ -13,22 +13,20 @@
       gtag("js", new Date());
       gtag("config", "G-41B4KG53D1");
     </script>
-    <title>QA guide — MailAgent</title>
-    <meta
-      name="description"
-      content="Playwright and Cypress email verification with MailAgent disposable inboxes, simulate in CI, isolated labels per worker, and OTP extraction without SMTP."
-    />
-    <link rel="canonical" href="https://webmailagent.com/docs/qa.html" />
-    <meta name="robots" content="index, follow" />
+    <title>End-to-End Email Testing with Playwright and Cypress | Mail Agent</title>
+    <meta name="description" content="Test signup and login emails in CI. Isolate parallel runs, filter messages by subject, simulate delivery without SMTP and diagnose timeouts." />
+    <link rel="canonical" href="https://webmailagent.com/docs/qa" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="MailAgent" />
-    <meta property="og:url" content="https://webmailagent.com/docs/qa.html" />
-    <meta property="og:title" content="QA guide — MailAgent" />
-    <meta
-      property="og:description"
-      content="Playwright and Cypress email verification with disposable inboxes and CI simulate."
-    />
+    <meta property="og:site_name" content="Mail Agent" />
+    <meta property="og:url" content="https://webmailagent.com/docs/qa" />
+    <meta property="og:title" content="End-to-End Email Testing with Playwright and Cypress | Mail Agent" />
+    <meta property="og:description" content="Test signup and login emails in CI. Isolate parallel runs, filter messages by subject, simulate delivery without SMTP and diagnose timeouts." />
     <meta property="og:image" content="https://webmailagent.com/logo-512.png" />
+    <meta property="og:image:alt" content="Mail Agent" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/mail-agent-mark.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glass" sizes="180x180" />
     <meta name="theme-color" content="#ffffff" />
@@ -46,7 +44,7 @@
     <div class="doc-layout">
       <aside class="doc-sidebar" id="site-doc-nav" aria-label="Documentation"></aside>
       <article class="doc-content">
-      <h1>QA / E2E guide</h1>
+      <h1>End-to-end email testing with Playwright and Cypress</h1>
       <p class="doc-lead">
         Open-source QA flows — temporary inbox per test run, OTP and magic links
         without a shared <code>test@company.com</code>.
@@ -115,7 +113,7 @@ const v = await mail.waitForVerification(inbox.id, {
 // callbackUrl flows: await mail.waitForCallback(inbox.id, { since: inbox.createdAt });</code></pre>
       <p>Fixture with auto-delete: <a href="https://github.com/navorina-labs/MailAgent/tree/main/examples/playwright">examples/playwright/mailagent.fixture.ts</a></p>
 
-      <h2>QA fields</h2>
+      <h2 id="callbacks">Inbox filters and callbacks</h2>
       <table class="doc-table">
         <thead><tr><th>Field</th><th>Where</th><th>Purpose</th></tr></thead>
         <tbody>
@@ -127,7 +125,7 @@ const v = await mail.waitForVerification(inbox.id, {
         </tbody>
       </table>
 
-      <h2>Cypress</h2>
+      <h2 id="cypress">Cypress</h2>
       <pre class="doc-pre"><code>import { createMailAgentCypressTasks } from "@mailagent/qa/cypress";
 // setupNodeEvents: on("task", createMailAgentCypressTasks())</code></pre>
       <p>
@@ -139,7 +137,7 @@ const v = await mail.waitForVerification(inbox.id, {
       <p>
         Use a scoped key per pipeline — <code>labelPrefix: "ci-"</code> so a leaked
         secret cannot touch other runs or team admin.
-        <a href="/docs/scoped-keys.html">Scoped keys guide →</a>
+        <a href="/docs/scoped-keys">Scoped keys guide →</a>
       </p>
 
       <h2 id="troubleshooting">Debug after failure</h2>
@@ -153,10 +151,11 @@ GET /v1/inboxes/:id/callbacks</code></pre>
 
       <h2>More guides</h2>
       <ul class="doc-list">
+        <li><a href="/playwright-email-verification">Complete Playwright signup test with OTP verification</a></li>
         <li><a href="https://github.com/navorina-labs/MailAgent/blob/main/docs/QA-TROUBLESHOOTING.md">Troubleshooting (timeout, OTP, webhook)</a></li>
         <li><a href="https://github.com/navorina-labs/MailAgent/blob/main/docs/QA-LOCAL-SMTP.md">Local dev with Mailpit</a></li>
         <li><a href="https://github.com/navorina-labs/MailAgent/blob/main/docs/QA-RELEASE.md">Release checklist (smoke, migrate, publish)</a></li>
-        <li><a href="/docs/scoped-keys.html">Scoped API keys</a></li>
+        <li><a href="/docs/scoped-keys">Scoped API keys</a></li>
         <li><a href="https://github.com/navorina-labs/MailAgent/blob/main/docs/QA-PRESETS.md">Service presets matrix</a></li>
         <li><a href="https://github.com/navorina-labs/MailAgent/blob/main/docs/QA-CALLBACK.md">Callback cookbook</a></li>
         <li><a href="https://github.com/navorina-labs/MailAgent/blob/main/docs/QA-ONBOARDING.md">QA team onboarding</a></li>

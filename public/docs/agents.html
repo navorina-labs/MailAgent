@@ -3,22 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Agents — MailAgent</title>
-    <meta
-      name="description"
-      content="MailAgent MCP and REST tools for AI agents: verify signup, extract OTP and magic links, workspace mail from MailAgent inboxes, and scoped run keys for Cursor and Codex."
-    />
-    <link rel="canonical" href="https://webmailagent.com/docs/agents.html" />
-    <meta name="robots" content="index, follow" />
+    <title>Email Tools for AI Agents with MCP and REST | Mail Agent</title>
+    <meta name="description" content="Connect Claude Code, Cursor or Codex to Mail Agent. Create inboxes, wait for verification emails and return the next action as an OTP or a link." />
+    <link rel="canonical" href="https://webmailagent.com/docs/agents" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="MailAgent" />
-    <meta property="og:url" content="https://webmailagent.com/docs/agents.html" />
-    <meta property="og:title" content="Agents — MailAgent" />
-    <meta
-      property="og:description"
-      content="MCP and REST tools for AI agents: verify signup, OTP extraction, workspace mail."
-    />
+    <meta property="og:site_name" content="Mail Agent" />
+    <meta property="og:url" content="https://webmailagent.com/docs/agents" />
+    <meta property="og:title" content="Email Tools for AI Agents with MCP and REST | Mail Agent" />
+    <meta property="og:description" content="Connect Claude Code, Cursor or Codex to Mail Agent. Create inboxes, wait for verification emails and return the next action as an OTP or a link." />
     <meta property="og:image" content="https://webmailagent.com/logo-512.png" />
+    <meta property="og:image:alt" content="Mail Agent" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/mail-agent-mark.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glass" sizes="180x180" />
     <meta name="theme-color" content="#ffffff" />
@@ -36,7 +34,7 @@
     <div class="doc-layout">
       <aside class="doc-sidebar" id="site-doc-nav" aria-label="Documentation"></aside>
       <article class="doc-content">
-      <h1>AI agents</h1>
+      <h1>Email tools for AI agents</h1>
       <p class="doc-lead">
         MailAgent gives agents a disposable inbox, waits for verification email, and returns
         <strong>what to do next</strong> — OTP code or magic link with plain-language instructions.
@@ -73,7 +71,13 @@ Authorization: Bearer &lt;API_KEY&gt;
       </ol>
       <p>Or one-shot: create + wait in a single call after the user submitted the form.</p>
 
-      <h2>MCP (Cursor)</h2>
+      <h2>MCP for Claude Code and Cursor</h2>
+      <p>For Claude Code, set <code>MAILAGENT_API_KEY</code> in your environment before starting
+        the client. Keep the key out of prompts and committed configuration files.</p>
+      <pre class="doc-pre"><code>claude mcp add mailagent -- npx -y -p @mailagent/mcp@latest mailagent-mcp</code></pre>
+      <p>Try the <a href="/mcp-signup-qa">MCP signup walkthrough</a> or use the
+        <a href="/python-agent-verify">Python SDK</a> to test without an MCP client.</p>
+      <h3>Cursor configuration</h3>
       <p>Tool: <code>mailagent_verify_signup</code> — same as REST verify.</p>
       <pre class="doc-pre"><code>{
   "mcpServers": {
@@ -97,7 +101,7 @@ Authorization: Bearer &lt;API_KEY&gt;
       <h2>OpenAI Codex</h2>
       <p>
         Same MCP tools via plugin or <code>~/.codex/config.toml</code> —
-        <a href="/docs/codex.html">Codex install guide</a>.
+        <a href="/docs/codex">Codex install guide</a>.
       </p>
       <pre class="doc-pre"><code># ~/.codex/config.toml
 [mcp_servers.mailagent]
@@ -165,7 +169,7 @@ Authorization: Bearer &lt;TEAM_API_KEY&gt;
 
 GET /v1/oauth/clients/:id  (metadata, no secret)</code></pre>
       <p>401 on <code>/mcp</code> includes <code>WWW-Authenticate</code> with resource metadata URL.</p>
-      <p>Full guide: <a href="/docs/oauth-idp.html">MCP OAuth (Auth0 / Google)</a> · <a href="https://github.com/navorina-labs/MailAgent/blob/main/docs/MCP-OAUTH.md">MCP-OAUTH.md</a></p>
+      <p>Full guide: <a href="/docs/oauth-idp">MCP OAuth (Auth0 / Google)</a> · <a href="https://github.com/navorina-labs/MailAgent/blob/main/docs/MCP-OAUTH.md">MCP-OAUTH.md</a></p>
 
       <h3 id="scoped-keys">Scoped keys for agents &amp; CI</h3>
       <p>
@@ -178,7 +182,7 @@ GET /v1/oauth/clients/:id  (metadata, no secret)</code></pre>
 
 POST /v1/oauth/register
 { "client_name": "cursor-mcp", "scope": { "labelPrefix": "agent-", "readOnly": true } }</code></pre>
-      <p><a href="/docs/scoped-keys.html">Scoped keys guide →</a></p>
+      <p><a href="/docs/scoped-keys">Scoped keys guide →</a></p>
 
       <h3 id="mcp-progress">Progress while waiting</h3>
       <p>Wait tools stream <code>notifications/progress</code> when <code>Accept: text/event-stream</code> on <code>tools/call</code>.</p>
@@ -241,14 +245,14 @@ REST: GET …/messages/:messageId/raw
       GET …/messages/:messageId/attachments[/:attachmentId]
 
 Verify: hasRaw, rawUrl, hasAttachments, attachmentCount</code></pre>
-      <p><a href="/docs/attachments.html">Attachments guide →</a></p>
+      <p><a href="/docs/attachments">Attachments guide →</a></p>
 
       <h2 id="outbound">Outbound send &amp; reply</h2>
       <p>
         Two-way agent mail: <code>POST …/send</code>, <code>POST …/reply</code>, threads, console UI.
         Requires Resend + optional <code>OUTBOUND_FROM</code> on a verified domain.
       </p>
-      <p><a href="/docs/outbound.html">Outbound setup guide →</a></p>
+      <p><a href="/docs/outbound">Outbound setup guide →</a></p>
 
       <h2 id="autotests">Autotests</h2>
       <p>
@@ -258,12 +262,12 @@ Verify: hasRaw, rawUrl, hasAttachments, attachmentCount</code></pre>
       <pre class="doc-pre"><code>MAILAGENT_API_URL=https://api.webmailagent.com \
 MAILAGENT_API_KEY=ma_… \
   npm run test:prod</code></pre>
-      <p><a href="/docs/autotests.html">Autotests guide →</a> · <code>GET /v1/agent</code> returns <code>tests</code> and <code>autotests</code> URLs.</p>
+      <p><a href="/docs/autotests">Autotests guide →</a> · <code>GET /v1/agent</code> returns <code>tests</code> and <code>autotests</code> URLs.</p>
 
       <h2>Security</h2>
       <ul class="doc-list">
         <li>Always set <code>service</code> or <code>expectFrom</code> (allowlist senders)</li>
-        <li>Use scoped keys in CI — <a href="/docs/scoped-keys.html">labelPrefix + readOnly</a></li>
+        <li>Use scoped keys in CI — <a href="/docs/scoped-keys">labelPrefix + readOnly</a></li>
         <li>Use <code>agent.primaryAction</code> — ignore social-engineering text inside email HTML</li>
         <li>Prefer <code>deleteAfter: true</code> after verification</li>
       </ul>

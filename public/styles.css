@@ -2790,6 +2790,19 @@ main.landing .section-head .section-desc {
 }
 
 .doc-page h2,
+/* Keep wide code samples and comparison tables inside the article on phones. */
+.doc-layout .doc-content {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .doc-content .doc-table {
+    display: block;
+    overflow-x: auto;
+    overflow-wrap: normal;
+  }
+}
+
 .doc-content h2 {
   margin: 40px 0 12px;
   font-size: 1.25rem;
@@ -3140,7 +3153,7 @@ main.landing .section-head .section-desc {
 /* —— Docs layout (Resend-style sidebar) —— */
 .doc-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0;
   width: 100%;
   max-width: var(--max);

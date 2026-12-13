@@ -3,7 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OpenAI Codex — MailAgent</title>
+    <title>Set Up Email Testing in OpenAI Codex | Mail Agent</title>
+    <meta name="description" content="Install the Mail Agent plugin for Codex, configure an API key and use MCP tools to verify signup emails from your test environment." />
+    <link rel="canonical" href="https://webmailagent.com/docs/codex" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mail Agent" />
+    <meta property="og:url" content="https://webmailagent.com/docs/codex" />
+    <meta property="og:title" content="Set Up Email Testing in OpenAI Codex | Mail Agent" />
+    <meta property="og:description" content="Install the Mail Agent plugin for Codex, configure an API key and use MCP tools to verify signup emails from your test environment." />
+    <meta property="og:image" content="https://webmailagent.com/logo-512.png" />
+    <meta property="og:image:alt" content="Mail Agent" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/mail-agent-mark.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glass" sizes="180x180" />
     <meta name="theme-color" content="#ffffff" />
@@ -31,7 +44,7 @@
         <pre class="doc-pre"><code>codex plugin marketplace add navorina-labs/MailAgent
 codex plugin install mailagent --source mailagent
 codex mcp list</code></pre>
-        <p>Set <code>MAILAGENT_API_KEY</code> when prompted (team key from <a href="/docs/teams.html">console</a>).</p>
+        <p>Set <code>MAILAGENT_API_KEY</code> when prompted (team key from <a href="/docs/teams">console</a>).</p>
 
         <h2>Quick install (local plugin)</h2>
         <pre class="doc-pre"><code>git clone https://github.com/navorina-labs/MailAgent.git
@@ -47,7 +60,7 @@ chmod +x scripts/run-mailagent-mcp.sh</code></pre>
 
         <h2>Get an API key</h2>
         <ul class="doc-list">
-          <li>Hosted: <a href="/docs/teams.html">Create a team key</a> → paste in <code>.env</code></li>
+          <li>Hosted: <a href="/docs/teams">Create a team key</a> → paste in <code>.env</code></li>
           <li>Self-host: <code>npm run issue:key:db -- my-codex</code></li>
         </ul>
 
@@ -76,7 +89,7 @@ url = "https://api.webmailagent.com/mcp"
 [mcp_servers.mailagent-remote.http_headers]
 Authorization = "Bearer YOUR_API_KEY"
 Accept = "application/json, text/event-stream"</code></pre>
-        <p>OAuth <code>mat_</code> tokens: <a href="/docs/agents.html#mcp-oauth">MCP OAuth</a>.</p>
+        <p>OAuth <code>mat_</code> tokens: <a href="/docs/agents#mcp-oauth">MCP OAuth</a>.</p>
 
         <h2>Verify in repo</h2>
         <pre class="doc-pre"><code>npm run verify:codex
@@ -84,7 +97,7 @@ npm run smoke:codex</code></pre>
 
         <h2>More</h2>
         <ul class="doc-list">
-          <li><a href="/docs/agents.html">AI agents reference</a></li>
+          <li><a href="/docs/agents">AI agents reference</a></li>
           <li><a href="https://github.com/navorina-labs/MailAgent/tree/main/examples/codex/plugin">Plugin source</a></li>
           <li><a href="/dashboard.html">Console</a></li>
         </ul>

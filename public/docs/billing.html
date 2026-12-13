@@ -3,7 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Billing — MailAgent</title>
+    <title>Free and Pro Plans, Pricing and API Limits | Mail Agent</title>
+    <meta name="description" content="Compare inbox limits, monthly email quotas and API request rates. Learn how to upgrade to Pro for $29 per month and manage your subscription." />
+    <link rel="canonical" href="https://webmailagent.com/docs/billing" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mail Agent" />
+    <meta property="og:url" content="https://webmailagent.com/docs/billing" />
+    <meta property="og:title" content="Free and Pro Plans, Pricing and API Limits | Mail Agent" />
+    <meta property="og:description" content="Compare inbox limits, monthly email quotas and API request rates. Learn how to upgrade to Pro for $29 per month and manage your subscription." />
+    <meta property="og:image" content="https://webmailagent.com/logo-512.png" />
+    <meta property="og:image:alt" content="Mail Agent" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/mail-agent-mark.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glass" sizes="180x180" />
     <meta name="theme-color" content="#ffffff" />
@@ -23,7 +36,7 @@
       <article class="doc-content">
         <h1>Billing</h1>
         <p class="doc-lead">
-          Stripe is <strong>optional</strong>. Without it, teams stay on the free plan or operator-assigned tiers.
+          The hosted Free plan includes 10 active inboxes. <a href="/upgrade">Upgrade to Pro</a> for $29 per month or manage your subscription from the dashboard.
         </p>
 
         <h2>Plans</h2>
@@ -32,21 +45,21 @@
           <tbody>
             <tr><td>free</td><td>60/min</td><td>10</td><td>500</td><td><a href="/get-key.html">Get a free key</a></td></tr>
             <tr><td>pro, $29/month</td><td>300/min</td><td>100</td><td>5000</td><td><a href="/upgrade.html">Upgrade</a> or operator</td></tr>
-            <tr><td>enterprise</td><td>600/min</td><td>500</td><td>no cap</td><td>Operator, <a href="/docs/dedicated-domains.html">Dedicated Resend</a></td></tr>
+            <tr><td>enterprise</td><td>600/min</td><td>500</td><td>no cap</td><td>Operator, <a href="/docs/dedicated-domains">Dedicated Resend</a></td></tr>
             <tr><td>legacy</td><td>120/min</td><td>500</td><td>no cap</td><td>Single wrangler <code>API_KEY</code></td></tr>
           </tbody>
         </table>
 
-        <h2>Without Stripe (today)</h2>
+        <h2>Self-hosting without Stripe</h2>
         <pre class="doc-pre"><code>npm run issue:key:db -- pilot-name
 # free plan · dashboard works · no Upgrade button</code></pre>
         <p>Manual pro: operator runs <code>npm run team:plan -- TEAM_ID pro</code>.</p>
 
-        <h2>With Stripe (Pro self-serve)</h2>
+        <h2>Self-hosting with Stripe</h2>
         <ol class="doc-list">
           <li>Stripe product + recurring price → <code>STRIPE_PRICE_PRO</code></li>
           <li>Webhook <code>POST /webhooks/stripe</code> (see events below)</li>
-          <li>Worker secrets: <code>STRIPE_SECRET_KEY</code>, <code>STRIPE_WEBHOOK_SECRET</code>, <code>STRIPE_PRICE_PRO</code></li>
+          <li>Worker secrets: <code>STRIPE_SECRET_KEY</code>, <code>STRIPE_WEBHOOK_SECRET</code>, <code>STRIPE_PRICE_PRO</code>, <code>STRIPE_PORTAL_CONFIGURATION_ID</code></li>
         </ol>
         <pre class="doc-pre"><code>npm run wizard:stripe
 npm run wizard:stripe -- --deploy

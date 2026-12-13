@@ -12,8 +12,20 @@
       gtag("js", new Date());
       gtag("config", "G-41B4KG53D1");
     </script>
-    <title>API docs — MailAgent</title>
-    <meta name="description" content="MailAgent REST API — inboxes, wait, extract, SSE, scoped keys." />
+    <title>Email Testing API Reference | Mail Agent</title>
+    <meta name="description" content="Create temporary inboxes, wait for a matching message and extract codes or links. Explore REST endpoints, authentication, service presets and OpenAPI." />
+    <link rel="canonical" href="https://webmailagent.com/docs/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mail Agent" />
+    <meta property="og:url" content="https://webmailagent.com/docs/" />
+    <meta property="og:title" content="Email Testing API Reference | Mail Agent" />
+    <meta property="og:description" content="Create temporary inboxes, wait for a matching message and extract codes or links. Explore REST endpoints, authentication, service presets and OpenAPI." />
+    <meta property="og:image" content="https://webmailagent.com/logo-512.png" />
+    <meta property="og:image:alt" content="Mail Agent" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/mail-agent-mark.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glass" sizes="180x180" />
     <meta name="theme-color" content="#ffffff" />
@@ -33,15 +45,25 @@
       <aside class="doc-sidebar" id="site-doc-nav" aria-label="Documentation"></aside>
 
       <article class="doc-content">
-        <h1>API documentation</h1>
+        <h1>Email testing API documentation</h1>
         <p class="doc-lead">
           MailAgent is <strong>open source</strong> —
           <a href="https://github.com/navorina-labs/MailAgent" rel="noopener noreferrer">GitHub</a>.
           Self-host or use hosted API at <code>https://api.webmailagent.com</code> with
           <code>Authorization: Bearer &lt;API_KEY&gt;</code>.
-          Get a key in the <a href="/dashboard.html">Dashboard</a> (no signup — API key only).
+          <a href="/get-key">Get a free API key</a> to start testing.
           Gmail/Calendar workspace: <a href="/workspace.html">Workspace</a>.
         </p>
+
+        <h2>Test a signup flow</h2>
+        <p>Create an inbox for each test, submit its address to your app and wait for the email.
+          Choose a guide for your test runner or agent.</p>
+        <ul class="doc-list">
+          <li><a href="/playwright-email-verification">Verify a signup code with Playwright</a></li>
+          <li><a href="/docs/qa#cypress">Run email checks in Cypress</a></li>
+          <li><a href="/python-agent-verify">Extract an OTP or magic link in Python</a></li>
+          <li><a href="/mcp-signup-qa">Verify signup emails with an MCP agent</a></li>
+        </ul>
 
         <h2>Discovery</h2>
         <pre class="doc-pre"><code>GET /v1</code></pre>
@@ -95,18 +117,20 @@
         </p>
         <pre class="doc-pre"><code>POST /v1/team/keys
 { "label": "ci-bot", "scope": { "labelPrefix": "ci-", "readOnly": false } }</code></pre>
-        <p><a href="/docs/scoped-keys.html">Scoped keys guide →</a></p>
+        <p><a href="/docs/scoped-keys">Scoped keys guide →</a></p>
 
-        <h2>More</h2>
+        <h2>Integration guides</h2>
         <ul class="doc-list">
-          <li><a href="/docs/integrate.html">Integrate in your project (self-host, MCP)</a></li>
-          <li><a href="/docs/agents.html">AI agents &amp; remote MCP</a></li>
-          <li><a href="/docs/scoped-keys.html">Scoped API keys</a></li>
-          <li><a href="/docs/raw-mime.html">Raw MIME (R2)</a></li>
-          <li><a href="/docs/attachments.html">Attachments</a></li>
-          <li><a href="/docs/autotests.html">Autotests for agents</a></li>
-          <li><a href="/docs/qa.html">QA / Playwright guide</a></li>
-          <li><a href="/docs/enterprise.html">Enterprise</a> · <a href="/docs/security.html">Security</a></li>
+          <li><a href="/docs/integrate">Integrate in your project (self-host, MCP)</a></li>
+          <li><a href="/docs/agents">AI agents &amp; remote MCP</a></li>
+          <li><a href="/docs/scoped-keys">Scoped API keys</a></li>
+          <li><a href="/docs/raw-mime">Raw MIME (R2)</a></li>
+          <li><a href="/docs/webhooks">Verify webhook signatures</a></li>
+          <li><a href="/docs/teams">Manage team API keys</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/autotests">Autotests for agents</a></li>
+          <li><a href="/docs/qa">QA / Playwright guide</a></li>
+          <li><a href="/docs/enterprise">Enterprise</a> · <a href="/docs/security">Security</a></li>
           <li><a href="https://api.webmailagent.com/v1/openapi.json" rel="noopener noreferrer">OpenAPI 3.0</a></li>
           <li><a href="/#product">MCP and integrations (landing)</a></li>
         </ul>
@@ -115,13 +139,7 @@
           <strong>Self-host:</strong> clone
           <a href="https://github.com/navorina-labs/MailAgent" rel="noopener noreferrer">the repo</a>
           and follow SETUP in README.
-          <strong>Hosted API:</strong>
-          <a
-            href="mailto:hello@webmailagent.com?subject=MailAgent%20hosted%20API%20key"
-            title="Email hello@webmailagent.com"
-            >Hosted API key</a
-          >
-          for <code>api.webmailagent.com</code>.
+          <a href="/get-key">Get a hosted API key</a> for <code>api.webmailagent.com</code>.
         </p>
       </article>
     </div>

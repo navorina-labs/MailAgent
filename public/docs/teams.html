@@ -3,7 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Teams &amp; API keys — MailAgent</title>
+    <title>Team API Keys and Access Management | Mail Agent</title>
+    <meta name="description" content="Create a team, issue additional API keys in the dashboard or through the API, and manage access to shared test inboxes." />
+    <link rel="canonical" href="https://webmailagent.com/docs/teams" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mail Agent" />
+    <meta property="og:url" content="https://webmailagent.com/docs/teams" />
+    <meta property="og:title" content="Team API Keys and Access Management | Mail Agent" />
+    <meta property="og:description" content="Create a team, issue additional API keys in the dashboard or through the API, and manage access to shared test inboxes." />
+    <meta property="og:image" content="https://webmailagent.com/logo-512.png" />
+    <meta property="og:image:alt" content="Mail Agent" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/mail-agent-mark.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glass" sizes="180x180" />
     <meta name="theme-color" content="#ffffff" />
@@ -48,7 +61,7 @@ Authorization: Bearer &lt;ADMIN_TEAM_KEY&gt;
 Content-Type: application/json
 
 { "label": "ci-bot" }</code></pre>
-        <p>Scoped CI key: see <a href="/docs/scoped-keys.html">Scoped keys</a>.</p>
+        <p>Scoped CI key: see <a href="/docs/scoped-keys">Scoped keys</a>.</p>
 
         <h2>List &amp; revoke</h2>
         <pre class="doc-pre"><code>GET /v1/team
@@ -93,16 +106,16 @@ Content-Type: application/json
           <code>events: ["message.received"]</code>. Admin scope required for write.</p>
         <p>Payload (POST to your URL): same shape as per-inbox callback, plus
           <code>teamId</code> and <code>source: "team_webhook"</code> — see
-          <a href="/docs/qa.html#callbacks">QA callbacks</a>.</p>
+          <a href="/docs/qa#callbacks">QA callbacks</a>.</p>
         <pre class="doc-pre"><code>curl -sS https://api.webmailagent.com/v1/team/webhooks \
   -H "Authorization: Bearer $MAILAGENT_API_KEY" | jq .</code></pre>
 
         <h2>More</h2>
         <ul class="doc-list">
-          <li><a href="/docs/scoped-keys.html">Scoped keys</a></li>
-          <li><a href="/docs/agents.html">AI agents &amp; MCP</a></li>
-          <li><a href="/docs/qa.html">QA guide</a></li>
-          <li><a href="/docs/qa-troubleshooting.html">QA troubleshooting</a></li>
+          <li><a href="/docs/scoped-keys">Scoped keys</a></li>
+          <li><a href="/docs/agents">AI agents &amp; MCP</a></li>
+          <li><a href="/docs/qa">QA guide</a></li>
+          <li><a href="/docs/qa#troubleshooting">QA troubleshooting</a></li>
         </ul>
       </article>
     </div>
