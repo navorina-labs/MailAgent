@@ -406,7 +406,6 @@ main>section>*{max-width:var(--max);margin-left:auto;margin-right:auto}
 .hx .ha{margin-top:32px}
 /* logos: one quiet row */
 .hx .lgs{display:grid;justify-items:center;gap:16px;padding:56px 0 64px;text-align:center}
-.hx .lgs>span{font:400 13px/1 var(--sans);color:var(--q-3)}
 .hx .lgs ul{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 40px;margin:0;padding:0;list-style:none}
 .hx .lgs li{display:inline-flex;align-items:center;gap:8px;font:600 16px/24px var(--sans);letter-spacing:-.02em;color:#707070;white-space:nowrap}
 .hx .lgs img{width:20px;height:20px;filter:brightness(0);opacity:.45}
