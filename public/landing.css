@@ -423,27 +423,28 @@ main>section>*{max-width:var(--max);margin-left:auto;margin-right:auto}
 .stg-t::after{left:calc(100% - 1px);transform:scaleX(-1)}
 .stg-s{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .stg-s label{display:inline-flex;align-items:center;gap:8px;flex:none;padding:9px 16px;border-radius:999px;font:500 15px/22px var(--sans);letter-spacing:-.01em;color:#71717A;white-space:nowrap;cursor:pointer}
-/* Keep every ring in the layout. Only the painted angle changes. */
+/* Reserve the slot on every tab, but paint only the active ring. */
 @property --sgp{syntax:"<angle>";inherits:true;initial-value:0deg}
-.stg-s label::before{content:"";width:14px;height:14px;border-radius:50%;background:conic-gradient(#18181B var(--sgp),#D4D4D8 0);mask:radial-gradient(farthest-side,transparent 61%,#000 70%)}
+.stg-s label::before{content:"";opacity:var(--ring-visible,0);width:14px;height:14px;border-radius:50%;background:conic-gradient(#18181B var(--sgp),#D4D4D8 0);mask:radial-gradient(farthest-side,transparent 61%,#000 70%)}
 .stg-s label:hover{color:#18181B}
 .stg-w{position:relative;max-width:1180px;margin:0 auto;aspect-ratio:1240/775;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(16,40,100,.08),0 32px 80px -16px rgba(10,30,90,.45)}
 .sgs{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .25s}
 .sgs iframe{display:block;width:108%;height:108%;border:0;background:#fff;transform:scale(.92593);transform-origin:0 0}
 /* picked by hand */
 .stg:has(#stg-0:checked) .sgs-0,.stg:has(#stg-1:checked) .sgs-1,.stg:has(#stg-2:checked) .sgs-2,.stg:has(#stg-3:checked) .sgs-3{opacity:1;visibility:visible}
-.stg:has(#stg-0:checked) label[for=stg-0],.stg:has(#stg-1:checked) label[for=stg-1],.stg:has(#stg-2:checked) label[for=stg-2],.stg:has(#stg-3:checked) label[for=stg-3]{--sgp:360deg;background:#F4F4F5;color:#18181B}
+.stg:has(#stg-0:checked) label[for=stg-0],.stg:has(#stg-1:checked) label[for=stg-1],.stg:has(#stg-2:checked) label[for=stg-2],.stg:has(#stg-3:checked) label[for=stg-3]{--ring-visible:1;--sgp:360deg;background:#F4F4F5;color:#18181B}
 .stg>.vh:focus-visible{outline:0}
 .stg:has(#stg-0:focus-visible) label[for=stg-0],.stg:has(#stg-1:focus-visible) label[for=stg-1],.stg:has(#stg-2:focus-visible) label[for=stg-2],.stg:has(#stg-3:focus-visible) label[for=stg-3]{outline:2px solid var(--accent);outline-offset:-2px}
 /* autoplay: 7 s per screen */
-@media (prefers-reduced-motion:reduce){.stg:not(:has(>.vh:checked)) .sgs-0{opacity:1;visibility:visible}.stg:not(:has(>.vh:checked)) label[for=stg-0]{--sgp:360deg;background:#F4F4F5;color:#18181B}}
+@media (prefers-reduced-motion:reduce){.stg:not(:has(>.vh:checked)) .sgs-0{opacity:1;visibility:visible}.stg:not(:has(>.vh:checked)) label[for=stg-0]{--ring-visible:1;--sgp:360deg;background:#F4F4F5;color:#18181B}}
 @media (prefers-reduced-motion:no-preference){
  .stg:not(:has(>.vh:checked)) .sgs{animation:sgs 28s linear calc(var(--i) * 7s) infinite}
- .stg:not(:has(>.vh:checked)) .stg-s label{animation:sgl 28s linear calc(var(--i) * 7s) infinite}
+ .stg:not(:has(>.vh:checked)) .stg-s label{animation:sgl 28s step-end calc(var(--i) * 7s) infinite,sgr 28s linear calc(var(--i) * 7s) infinite}
  .stg:has(.stg-w:hover) :is(.sgs,.stg-s label){animation-play-state:paused!important}
 }
 @keyframes sgs{0%{opacity:0;visibility:visible}1.5%,25%{opacity:1;visibility:visible}26.5%{opacity:0;visibility:visible}26.6%,100%{opacity:0;visibility:hidden}}
-@keyframes sgl{0%{--sgp:0deg}0%,24.99%{background:#F4F4F5;color:#18181B}24.99%{--sgp:360deg}25%,100%{--sgp:0deg;background:transparent;color:#71717A}}
+@keyframes sgl{0%{--ring-visible:1;background:#F4F4F5;color:#18181B}25%,100%{--ring-visible:0;background:transparent;color:#71717A}}
+@keyframes sgr{0%{--sgp:0deg}25%,100%{--sgp:360deg}}
 @media (max-width:760px){
  .hx{padding-top:48px}
  .hx .lgs{padding:40px 0 48px}
