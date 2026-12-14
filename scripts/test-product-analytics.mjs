@@ -25,7 +25,7 @@ const document = {
   addEventListener: (type, listener) => listeners.set(type, listener),
 };
 
-vm.runInNewContext(source, { CustomEvent: TestCustomEvent, document, window });
+vm.runInNewContext(source, { URLSearchParams, CustomEvent: TestCustomEvent, document, window });
 
 assert.equal(typeof window.AgentsOSAnalytics?.track, "function");
 assert.equal(typeof listeners.get("click"), "function");
@@ -120,3 +120,15 @@ assert.ok(
 );
 
 console.log("product analytics: ok");
+
+const trial = "?utm_source=linkedin&utm_medium=influencer&utm_campaign=sejal_trial";
+for (const search of [trial + "&email=private", trial.replace("linkedin", "other"), ""]) {
+  const link = new URL("https://webmailagent.com/get-key.html");
+  const page = { location: { search } };
+  vm.runInNewContext(source, {
+    URLSearchParams, window: page,
+    document: { ...document, querySelectorAll: () => [link] },
+  });
+  assert.equal(page.AgentsOSAnalytics.campaign, search.startsWith(trial) ? "sejal_trial" : undefined);
+  assert.equal(link.search, search.startsWith(trial) ? trial : "");
+}

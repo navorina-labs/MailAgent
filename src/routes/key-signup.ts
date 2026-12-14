@@ -6,6 +6,7 @@
  * POST /v1/keys/rotate/confirm { token } → revokes all keys for that email, returns a new one
  * The key is shown on the confirmation page only; it is never emailed.
  */
+import { auditFire } from "../services/audit-log";
 import { Hono } from "hono";
 import type { Env } from "../env";
 import { createResendClient } from "../services/resend-mail";
@@ -76,7 +77,8 @@ keySignupRoutes.post("/request", async (c) => {
   if (!from || !c.env.RESEND_API_KEY) return c.json({ error: "signup_unavailable", contact: CONTACT }, 503);
 
   const token = newSignupToken();
-  await kv.put(tokenKey(await sha256Hex(token)), JSON.stringify({ email, createdAt: Date.now() }), {
+  const campaign = body.campaign === "sejal_trial" ? "sejal_trial" : undefined;
+  await kv.put(tokenKey(await sha256Hex(token)), JSON.stringify({ email, createdAt: Date.now(), campaign }), {
     expirationTtl: SIGNUP_TOKEN_TTL_SECONDS,
   });
 
@@ -110,7 +112,7 @@ keySignupRoutes.post("/confirm", async (c) => {
   if (!raw) return c.json({ error: "invalid_or_expired_token" }, 400);
   await kv.delete(key); // one-time
 
-  const { email } = JSON.parse(raw) as { email: string };
+  const { email, campaign } = JSON.parse(raw) as { email: string; campaign?: string };
   const emailHash = await sha256Hex(email);
   const apiKey = newApiKey();
   const limits = PLAN_LIMITS.free;
@@ -125,8 +127,14 @@ keySignupRoutes.post("/confirm", async (c) => {
     teamId = existingTeam;
   } else {
     // Team name holds the email so the operator can find the team (Pro upgrades, support).
-    ({ teamId } = await registerApiKey(c.env, { token: apiKey, teamName: email, label: "self-serve", plan: "free" }));
+    const created = await registerApiKey(c.env, { token: apiKey, teamName: email, label: "self-serve", plan: "free" });
+    teamId = created.teamId;
     await kv.put(emailKey(emailHash), teamId);
+    if (campaign === "sejal_trial") {
+      auditFire(c.env, { teamId, apiKeyHint: created.hint, apiKeyId: created.apiKeyId },
+        { action: "team.key.created", resourceType: "api_key", resourceId: created.apiKeyId, meta: { campaign } },
+        c.executionCtx);
+    }
   }
 
   return c.json(
