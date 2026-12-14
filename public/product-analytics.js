@@ -68,7 +68,17 @@
     targets.forEach((target) => observer.observe(target));
   }
 
-  window.AgentsOSAnalytics = Object.freeze({ track });
+  // Carry only the approved campaign to the key page, including in new tabs.
+  const query = new URLSearchParams(window.location?.search);
+  const campaign = query.get("utm_source") === "linkedin" &&
+    query.get("utm_medium") === "influencer" && query.get("utm_campaign") === "sejal_trial"
+    ? "sejal_trial" : undefined;
+  if (campaign) {
+    document.querySelectorAll('a[href="/get-key.html"]').forEach((link) => {
+      link.search = "?utm_source=linkedin&utm_medium=influencer&utm_campaign=sejal_trial";
+    });
+  }
+  window.AgentsOSAnalytics = Object.freeze({ track, campaign });
   document.addEventListener("click", handleClick);
   if (document.readyState === "loading") {
     document.addEventListener?.("DOMContentLoaded", observeViews);
