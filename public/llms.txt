@@ -37,6 +37,7 @@ claude mcp add mailagent -e MAILAGENT_API_KEY=ma_... -- npx -y -p @mailagent/mcp
 - [MCP signup verification](https://webmailagent.com/mcp-signup-qa)
 - [Agent setup](https://webmailagent.com/docs/agents): MCP, skills, Codex
 - [QA and CI](https://webmailagent.com/docs/qa): Playwright and Cypress starters
+- [Cypress email verification](https://webmailagent.com/cypress-email-verification)
 - [Troubleshooting](https://webmailagent.com/docs/qa#troubleshooting)
 - [OpenAPI](https://api.webmailagent.com/v1/openapi.json)
 - [Terminal](https://webmailagent.com/term): the same API as typed commands
