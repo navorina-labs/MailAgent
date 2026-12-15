@@ -35,6 +35,9 @@ claude mcp add mailagent -e MAILAGENT_API_KEY=ma_... -- npx -y -p @mailagent/mcp
 - [Playwright email verification](https://webmailagent.com/playwright-email-verification)
 - [Python SDK](https://webmailagent.com/python-agent-verify)
 - [MCP signup verification](https://webmailagent.com/mcp-signup-qa)
+- [Magic link login in Playwright](https://webmailagent.com/playwright-magic-link-testing)
+- [Email testing with pytest](https://webmailagent.com/pytest-email-testing)
+- [Email attachment testing in CI](https://webmailagent.com/email-attachment-testing)
 - [Agent setup](https://webmailagent.com/docs/agents): MCP, skills, Codex
 - [QA and CI](https://webmailagent.com/docs/qa): Playwright and Cypress starters
 - [Troubleshooting](https://webmailagent.com/docs/qa#troubleshooting)
