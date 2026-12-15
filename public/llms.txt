@@ -33,6 +33,7 @@ claude mcp add mailagent -e MAILAGENT_API_KEY=ma_... -- npx -y -p @mailagent/mcp
 ## Docs
 
 - [Playwright email verification](https://webmailagent.com/playwright-email-verification)
+- [Testing OTP resends in Playwright](https://webmailagent.com/playwright-otp-testing)
 - [Python SDK](https://webmailagent.com/python-agent-verify)
 - [MCP signup verification](https://webmailagent.com/mcp-signup-qa)
 - [Agent setup](https://webmailagent.com/docs/agents): MCP, skills, Codex
