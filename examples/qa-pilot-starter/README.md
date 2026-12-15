@@ -16,6 +16,16 @@ From MailAgent repo root (operators):
 npm run wizard:qa-pilot
 ```
 
+## Test OTP resends
+
+With `MAILAGENT_API_KEY` exported in your shell, run the [resend example](tests/otp-resend.spec.ts) twice in parallel.
+
+```bash
+npm test -- tests/otp-resend.spec.ts --repeat-each=2 --workers=2
+```
+
+Each run simulates two verification emails and a welcome message in a fresh inbox. The [walkthrough](https://webmailagent.com/playwright-otp-testing) shows how to adapt the message selection to a staging app.
+
 ## Use in your test repo
 
 1. Copy this folder into your repo (or fork).
