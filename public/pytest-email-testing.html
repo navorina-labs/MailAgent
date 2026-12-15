@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Email Testing with pytest and Temporary Inboxes | Mail Agent</title>
+    <meta name="description" content="Create a temporary inbox for each pytest case, simulate two emails and assert that your Python test selects the right signup code, even with a leading zero." />
+    <link rel="canonical" href="https://webmailagent.com/pytest-email-testing" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mail Agent" />
+    <meta property="og:url" content="https://webmailagent.com/pytest-email-testing" />
+    <meta property="og:title" content="Email Testing with pytest and Temporary Inboxes | Mail Agent" />
+    <meta property="og:description" content="Create a temporary inbox for each pytest case, simulate two emails and assert that your Python test selects the right signup code, even with a leading zero." />
+    <meta property="og:image" content="https://webmailagent.com/logo-512.png" />
+    <meta property="og:image:alt" content="Mail Agent" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/mail-agent-mark.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glass" sizes="180x180" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/site-light.css?v=11" />
+  </head>
+  <body data-site="marketing">
+    <div id="site-nav"></div>
+    <main class="landing site-container" style="padding: 48px 24px 80px">
+      <p class="pill pill-oss"><span class="pill-dot"></span> Python · pytest</p>
+      <h1>How to test email verification with pytest</h1>
+      <p class="hero-lead" style="max-width: 640px">
+        Your signup email arrives first. A login alert with a different code arrives a second later.
+        Which code does your test submit? Reproduce that race with two simulated messages,
+        then use a subject filter to select the signup code.
+      </p>
+
+      <h2>Give each test its own inbox</h2>
+      <p>Install pytest and the <a href="/python-agent-verify">Mail Agent Python SDK</a>.
+        Set <code>MAILAGENT_API_KEY</code> in the environment where you run pytest.
+        The example calls the Mail Agent API, so it needs network access and a
+        <a href="/get-key">key</a> that can create, simulate, verify and delete test inboxes.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>python -m pip install pytest mailagent-agent</code></pre>
+
+      <p>Save this fixture in <code>test_signup_email.py</code>. The default fixture scope gives
+        each test case a new address, even when several workers run at once. The label helps
+        you find test inboxes. The ID determines which inbox each API call uses.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>import os
+from uuid import uuid4
+
+import pytest
+from mailagent import MailAgent
+
+
+@pytest.fixture
+def mailbox():
+    client = MailAgent(
+        "https://api.webmailagent.com",
+        os.environ["MAILAGENT_API_KEY"],
+    )
+    inbox = client.create_inbox(
+        label=f"ci-pytest-{uuid4().hex[:12]}",
+        ttlMinutes=15,
+    )
+    try:
+        yield client, inbox
+    finally:
+        client.delete_inbox(inbox["id"])</code></pre>
+
+      <p>The <code>finally</code> block runs even when an assertion fails. The 15-minute
+        expiry covers interrupted jobs that never reach fixture teardown.</p>
+
+      <h2>Make the wrong email easy to spot</h2>
+      <p>Append this test to the same file. Each case adds a signup email followed by a
+        login alert. Both carry six-digit codes, so checking the length alone would let the
+        wrong message pass. The second case also catches code that converts an OTP to an
+        integer and drops the first zero.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>@pytest.mark.parametrize("expected", ["482910", "037152"])
+def test_signup_code(mailbox, expected):
+    client, inbox = mailbox
+    inbox_id = inbox["id"]
+    client.simulate_message(
+        inbox_id, subject="Confirm your signup", otp=expected
+    )
+    client.simulate_message(
+        inbox_id, subject="New login alert", otp="998877"
+    )
+
+    result = client.verify_signup(
+        inboxId=inbox_id,
+        subjectContains="Confirm your signup",
+        timeoutSeconds=30,
+        deleteAfterSuccess=False,
+    )
+    assert result["status"] == "verified"
+    action = result["agent"]["primaryAction"]
+    assert action["type"] == "otp"
+    assert action["value"] == expected</code></pre>
+
+      <p>Run both cases from the directory containing the file.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>python -m pytest -v test_signup_email.py</code></pre>
+
+      <h2>Read the failure before increasing the timeout</h2>
+      <ul class="console-keys">
+        <li><strong>Both cases return 998877.</strong> The test selected the login alert.
+          Check the spelling of <code>subjectContains</code>. The Python client forwards
+          the options in <code>verify_signup</code> directly to the API.</li>
+        <li><strong>Only 037152 fails.</strong> Check each conversion between the API
+          response and the form field. Keep the code as a string throughout.</li>
+        <li><strong>Both cases time out.</strong> Call <code>client.list_messages(inbox_id)</code>
+          inside the test before teardown. Compare the message subjects with the filter.
+          A longer wait cannot fix a subject mismatch.</li>
+      </ul>
+
+      <h2>What changes on staging?</h2>
+      <p>Simulation checks message selection and the value your Python code receives.
+        To test delivery, replace both simulation calls with a signup in your own staging
+        app using <code>inbox["address"]</code>. Match the subject to your email template,
+        submit the returned code and assert that the account becomes active.</p>
+      <p>Keep the fixed codes in the simulated test. A live code changes on every run,
+        and a failed equality assertion can expose it in the pytest report.</p>
+
+      <p class="hero-ctas" style="margin-top: 32px">
+        <a class="btn btn-primary" href="/python-agent-verify">Python SDK guide</a>
+        <a class="btn btn-outline" href="/docs/qa#troubleshooting">Troubleshoot email tests</a>
+        <a class="btn btn-outline" href="/playwright-email-verification">Browser signup test</a>
+      </p>
+    </main>
+    <div id="site-footer"></div>
+    <script src="/site-shell.js?v=20261213-clear" defer></script>
+  </body>
+</html>
