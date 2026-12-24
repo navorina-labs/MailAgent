@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to Test Email Attachments in CI with Node.js | Mail Agent</title>
+    <meta name="description" content="Test an invoice email with @mailagent/qa. Check the PDF filename, MIME type and size in CI, then verify the actual invoice contents on staging." />
+    <link rel="canonical" href="https://webmailagent.com/email-attachment-testing" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mail Agent" />
+    <meta property="og:url" content="https://webmailagent.com/email-attachment-testing" />
+    <meta property="og:title" content="How to Test Email Attachments in CI with Node.js | Mail Agent" />
+    <meta property="og:description" content="Test an invoice email with @mailagent/qa. Check the PDF filename, MIME type and size in CI, then verify the actual invoice contents on staging." />
+    <meta property="og:image" content="https://webmailagent.com/logo-512.png" />
+    <meta property="og:image:alt" content="Mail Agent" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/mail-agent-mark.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glass" sizes="180x180" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/site-light.css?v=11" />
+  </head>
+  <body data-site="marketing">
+    <div id="site-nav"></div>
+    <main class="landing site-container" style="padding: 48px 24px 80px">
+      <p class="pill pill-oss"><span class="pill-dot"></span> Node.js · QA</p>
+      <h1>How to test email attachments in CI</h1>
+      <p class="hero-lead" style="max-width: 640px">
+        An invoice email can arrive on time with the wrong PDF attached. Start with a fast check
+        of the attachment metadata, then send a real invoice from staging to catch mistakes
+        inside the document.
+      </p>
+
+      <h2>Set up a test inbox for one invoice</h2>
+      <p>Install the Mail Agent QA SDK in your Node.js project and set
+        <code>MAILAGENT_API_KEY</code> in your CI environment. Use a
+        <a href="/docs/scoped-keys">scoped key</a> that allows the <code>ci-</code> label prefix.
+        The simulation calls the Mail Agent API, so you can run it without starting your billing app.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>npm install -D @mailagent/qa</code></pre>
+
+      <h2>Check the PDF filename, MIME type and size</h2>
+      <p>Save this as <code>invoice.test.mjs</code>. The simulation returns the message ID and
+        attachment ID. Use both to check that the file you inspect belongs to the invoice you just created.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>import test from "node:test";
+import assert from "node:assert/strict";
+import { createMailAgentQa } from "@mailagent/qa";
+
+test("invoice email includes the expected PDF", async () =&gt; {
+  const mail = createMailAgentQa();
+  const inbox = await mail.createInbox({
+    label: "ci-invoice",
+    ttlMinutes: 15
+  });
+
+  try {
+    const filename = "invoice-1042.pdf";
+    const { messageId, attachmentId } = await mail.simulateMessage(inbox.id, {
+      from: "billing@example.com",
+      subject: "Invoice 1042",
+      attachmentFilename: filename
+    });
+
+    assert.ok(attachmentId, "Simulation returned no attachment ID");
+    const files = await mail.listAttachments(inbox.id, messageId);
+    const matches = files.filter(file =&gt; file.filename === filename);
+    assert.equal(matches.length, 1, "Expected one invoice-1042.pdf");
+    assert.equal(matches[0].id, attachmentId);
+
+    const pdf = await mail.getAttachmentMeta(inbox.id, messageId, attachmentId);
+    assert.equal(pdf.filename, filename);
+    assert.equal(pdf.contentType, "application/pdf");
+    assert.equal(pdf.sizeBytes, 1024);
+  } finally {
+    await mail.deleteInbox(inbox.id);
+  }
+});</code></pre>
+      <p>Run <code>node --test invoice.test.mjs</code>. The filename filter catches duplicate
+        invoices while allowing other files, such as a terms sheet. It also works if an inline logo
+        appears first in the attachment list.</p>
+      <p>The simulator records a PDF with a fixed size of 1,024 bytes. It creates metadata only.
+        Changing the filename to <code>report.csv</code> still produces PDF metadata.
+        Use a real email to test a CSV export or open a PDF.</p>
+
+      <h2>Verify the invoice your app actually sends</h2>
+      <p>On staging, create an order with a known total and use <code>inbox.address</code> as the
+        billing email. Replace the simulation with your app’s invoice trigger. For an order whose
+        subject is <code>Invoice 1042</code>, select the message like this before listing its files.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>const subject = "Invoice 1042";
+await mail.waitForVerification(inbox.id, {
+  subjectContains: subject,
+  timeoutSeconds: 60
+});
+const messages = await mail.listMessages(inbox.id, { subjectContains: subject });
+const invoices = messages.filter(message =&gt; message.subject === subject);
+assert.equal(invoices.length, 1);
+const messageId = invoices[0].id;</code></pre>
+      <p>Use the ID of the matching file from <code>listAttachments</code> in place of the simulated
+        attachment ID. Skip the fixed size check. Download the file through the
+        <a href="/docs/attachments">attachments API</a> before deleting the inbox, then use your PDF
+        reader to compare the invoice number, currency and total with the order record.</p>
+
+      <h2>Why did the attachment test fail?</h2>
+      <ul class="console-keys">
+        <li><strong>No matching message.</strong> Check the billing address and the exact subject
+          your staging template produced. A payment receipt and an invoice can arrive separately.</li>
+        <li><strong>Only a logo appears.</strong> Inspect the email body. Some billing templates
+          send a link to a hosted invoice instead of attaching the PDF.</li>
+        <li><strong>The filename matches but the total differs.</strong> Compare the order ID used
+          to generate the PDF with the one used to render the email subject.</li>
+      </ul>
+
+      <p class="hero-ctas" style="margin-top: 32px">
+        <a class="btn btn-primary" href="/get-key">Get an API key</a>
+        <a class="btn btn-outline" href="/docs/attachments">Attachments API</a>
+        <a class="btn btn-outline" href="/docs/qa">QA guide</a>
+      </p>
+    </main>
+    <div id="site-footer"></div>
+    <script src="/site-shell.js?v=20261213-clear" defer></script>
+  </body>
+</html>

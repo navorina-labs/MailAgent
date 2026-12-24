@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to Test Magic Link Login in Playwright | Mail Agent</title>
+    <meta name="description" content="Test passwordless login in Playwright. Find the right email, check the magic link destination and confirm which account is signed in after a reload." />
+    <link rel="canonical" href="https://webmailagent.com/playwright-magic-link-testing" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mail Agent" />
+    <meta property="og:url" content="https://webmailagent.com/playwright-magic-link-testing" />
+    <meta property="og:title" content="How to Test Magic Link Login in Playwright | Mail Agent" />
+    <meta property="og:description" content="Test passwordless login in Playwright. Find the right email, check the magic link destination and confirm which account is signed in after a reload." />
+    <meta property="og:image" content="https://webmailagent.com/logo-512.png" />
+    <meta property="og:image:alt" content="Mail Agent" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/mail-agent-mark.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glass" sizes="180x180" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/site-light.css?v=11" />
+  </head>
+  <body data-site="marketing">
+    <div id="site-nav"></div>
+    <main class="landing site-container" style="padding: 48px 24px 80px">
+      <p class="pill pill-oss"><span class="pill-dot"></span> Playwright · Passwordless login</p>
+      <h1>How to test magic link login in Playwright</h1>
+      <p class="hero-lead" style="max-width: 640px">
+        A “Check your email” screen tells you the form was submitted. To test passwordless login,
+        open the link from the email and check the account page after a reload. The email shown
+        there should match the address that requested the link.
+      </p>
+
+      <h2>Start with a signed-out browser</h2>
+      <p>This example assumes your staging app creates an account on first login.
+        If only existing members can sign in, create a test member with the new inbox address
+        before visiting the login page. Use an empty browser session even if the rest of
+        your Playwright suite shares a saved login.</p>
+      <p>Install the QA package in your Playwright project. Set
+        <code>MAILAGENT_API_KEY</code> to your <a href="/get-key">Mail Agent key</a> and
+        <code>STAGING_URL</code> to your app’s HTTPS origin in the test runner environment.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>npm install -D @mailagent/qa</code></pre>
+
+      <h2>Match the message and check the destination</h2>
+      <p>Save the test as <code>magic-link.spec.ts</code>. Adapt the two routes,
+        form labels, email subject and account selector to your app. This example expects
+        the email to link directly to <code>/auth/confirm</code> on the staging site.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>import { test, expect } from "@playwright/test";
+import { createMailAgentQa } from "@mailagent/qa";
+
+test.use({ storageState: { cookies: [], origins: [] } });
+
+test("a magic link signs in the intended account", async ({ page }) =&gt; {
+  test.setTimeout(90_000);
+  const { origin } = new URL(process.env.STAGING_URL!);
+  const mail = createMailAgentQa();
+  const inbox = await mail.createInbox({
+    label: "ci-magic-link", ttlMinutes: 15
+  });
+
+  try {
+    await page.goto(origin + "/login");
+    await page.getByLabel("Email").fill(inbox.address);
+    await page.getByRole("button", { name: "Email me a link" }).click();
+
+    let href = "";
+    await expect.poll(async () =&gt; {
+      const messages = await mail.listMessages(inbox.id, {
+        subjectContains: "Sign in to Acme"
+      });
+      const message = messages.find(m =&gt; m.subject === "Sign in to Acme");
+      href = message?.primaryLink ?? "";
+      return Boolean(message);
+    }, { timeout: 45_000, intervals: [1000, 2000, 4000] }).toBe(true);
+
+    if (!href) throw new Error("Sign-in email has no primary link");
+    const link = new URL(href);
+    expect(link.origin).toBe(origin);
+    expect(link.pathname).toBe("/auth/confirm");
+
+    await page.goto(link.href);
+    const account = page.getByTestId("account-email");
+    await expect(account).toHaveText(inbox.address);
+    await page.reload();
+    await expect(account).toHaveText(inbox.address);
+  } finally {
+    await mail.deleteInbox(inbox.id);
+  }
+});</code></pre>
+      <p>Run <code>npx playwright test magic-link.spec.ts</code>. The test waits for the
+        sign-in subject so a welcome email can arrive first. It checks the origin and path
+        separately because the token in the query string changes on each run.</p>
+
+      <h2>Why check the account twice?</h2>
+      <p>Imagine the callback page shows the right email immediately, then sends the user
+        back to the login form on refresh. The first assertion passes. The second catches
+        the lost session. Use an element populated from the signed-in account, such as the
+        email in the profile menu, so the test reads the current session.</p>
+
+      <h2>Diagnose a failed magic link test</h2>
+      <ul class="console-keys">
+        <li><strong>No matching subject.</strong> Look at the subjects in the test inbox.
+          If the only email is a welcome message, check whether this app sends a separate
+          sign-in link for new members.</li>
+        <li><strong>Unexpected destination.</strong> A tracking redirect or a separate
+          identity provider can change the first URL. Compare it with the expected route
+          for your staging configuration before changing the assertion.</li>
+        <li><strong>Login opens the wrong account.</strong> Check for an automatic login
+          fixture and confirm the app used the fresh inbox address. Deleting an inbox
+          leaves any account created in your staging app intact.</li>
+      </ul>
+      <p>For a template-only check, the <a href="/python-agent-verify">simulated magic link example</a>
+        uses a sample URL. Only a link issued by your app can exercise its login callback.</p>
+      <p class="hero-ctas" style="margin-top: 32px">
+        <a class="btn btn-primary" href="/get-key">Get an API key</a>
+        <a class="btn btn-outline" href="/playwright-email-verification">Test an email code</a>
+        <a class="btn btn-outline" href="/docs/qa#troubleshooting">Debug email delivery</a>
+      </p>
+    </main>
+    <div id="site-footer"></div>
+    <script src="/site-shell.js?v=20261213-clear" defer></script>
+  </body>
+</html>
