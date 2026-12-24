@@ -6,10 +6,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/navorinaai/navorina.git",
-    "directory": "agents-os/agents/mail-agent/mcp"
+    "url": "git+https://github.com/navorina-labs/MailAgent.git",
+    "directory": "mcp"
   },
-  "homepage": "https://github.com/navorinaai/navorina/tree/main/agents-os/agents/mail-agent/mcp",
+  "homepage": "https://github.com/navorina-labs/MailAgent/tree/main/mcp",
   "keywords": [
     "mcp",
     "mailagent",
