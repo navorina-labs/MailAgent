@@ -70,7 +70,7 @@ const autopilotArgsSchema = {
         sourceThreadId: z.string().nullable().optional(),
         sourceMessageId: z.string().nullable().optional(),
         status: z.string().optional(),
-        meta: z.record(z.unknown()).optional(),
+        meta: z.record(z.string(), z.unknown()).optional(),
       })
     )
     .optional(),
@@ -97,7 +97,7 @@ const autopilotArgsSchema = {
         note: z.string().nullable().optional(),
         status: z.enum(["done", "waiting", "blocked"]).optional(),
         createdAt: z.string().optional(),
-        meta: z.record(z.unknown()).optional(),
+        meta: z.record(z.string(), z.unknown()).optional(),
       })
     )
     .optional(),
@@ -208,7 +208,7 @@ server.registerTool(
       runId: z.string(),
       step: z.string().optional(),
       error: z.string().optional(),
-      result: z.record(z.unknown()).optional(),
+      result: z.record(z.string(), z.unknown()).optional(),
     },
   },
   async ({ runId, ...args }) => {
@@ -276,7 +276,7 @@ server.registerTool(
       source: z.string().optional(),
       sourceThreadId: z.string().optional(),
       sourceMessageId: z.string().optional(),
-      meta: z.record(z.unknown()).optional(),
+      meta: z.record(z.string(), z.unknown()).optional(),
     },
   },
   async (args) => {
@@ -340,7 +340,7 @@ server.registerTool(
       reminderId: z.string().optional(),
       threadId: z.string().optional(),
       messageId: z.string().optional(),
-      meta: z.record(z.unknown()).optional(),
+      meta: z.record(z.string(), z.unknown()).optional(),
     },
   },
   async (args) => {
@@ -962,12 +962,12 @@ server.registerTool(
     description: "Merge state and/or append a step for multi-step agent flows.",
     inputSchema: {
       runId: z.string(),
-      merge: z.record(z.unknown()).optional(),
-      replaceState: z.record(z.unknown()).optional(),
+      merge: z.record(z.string(), z.unknown()).optional(),
+      replaceState: z.record(z.string(), z.unknown()).optional(),
       step: z
         .object({
           name: z.string(),
-          data: z.record(z.unknown()).optional(),
+          data: z.record(z.string(), z.unknown()).optional(),
         })
         .optional(),
     },
