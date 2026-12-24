@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to Test OTP Resends in Playwright | Mail Agent</title>
+    <meta name="description" content="Test an email OTP resend in Playwright. Filter by subject, skip messages you already saw and check the new code even when a welcome email arrives last." />
+    <link rel="canonical" href="https://webmailagent.com/playwright-otp-testing" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mail Agent" />
+    <meta property="og:url" content="https://webmailagent.com/playwright-otp-testing" />
+    <meta property="og:title" content="How to Test OTP Resends in Playwright | Mail Agent" />
+    <meta property="og:description" content="Test an email OTP resend in Playwright. Filter by subject, skip messages you already saw and check the new code even when a welcome email arrives last." />
+    <meta property="og:image" content="https://webmailagent.com/logo-512.png" />
+    <meta property="og:image:alt" content="Mail Agent" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/mail-agent-mark.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glass" sizes="180x180" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/site-light.css?v=11" />
+  </head>
+  <body data-site="marketing">
+    <div id="site-nav"></div>
+    <main class="landing site-container" style="padding: 48px 24px 80px">
+      <p class="pill pill-oss"><span class="pill-dot"></span> QA track</p>
+      <h1>How to test OTP resends in Playwright</h1>
+      <p class="hero-lead" style="max-width: 640px">
+        Click “Resend code” and the test passes instantly. Did a second email arrive?
+        The first email still matches the subject, so the test may have submitted the original code twice.
+      </p>
+
+      <h2>Three emails, one correct choice</h2>
+      <p>Start with <a href="/playwright-email-verification">a fresh inbox for each signup</a>.
+        Keep that inbox through the resend. Here’s the sequence we’ll reproduce.</p>
+      <ol>
+        <li><strong>Verify your email</strong> carries <code>142536</code>. Record its message ID before clicking Resend.</li>
+        <li><strong>Verify your email</strong> arrives again with <code>807419</code>. This is the message we want.</li>
+        <li><strong>Welcome</strong> arrives last. We deliberately give it a six-digit number, <code>999999</code>, to catch a test that grabs the latest number.</li>
+      </ol>
+      <p>Filter by subject to exclude Welcome. Then discard the IDs you recorded before the click.
+        Comparing the digits alone would fail for services that resend the same code until it expires.</p>
+
+      <h2>Run the resend test</h2>
+      <p>In a Playwright project using ES modules, install <code>@mailagent/qa</code> and set
+        <a href="/get-key">MAILAGENT_API_KEY</a> in the runner environment. Save this
+        <a href="https://github.com/navorina-labs/MailAgent/blob/main/examples/qa-pilot-starter/tests/otp-resend.spec.ts">example</a>
+        as <code>tests/otp-resend.spec.ts</code>. It uses the Mail Agent API to simulate delivery
+        without an SMTP provider or a browser.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>import { test, expect } from "@playwright/test";
+import { createMailAgentQa } from "@mailagent/qa";
+
+test("resend selects a new verification email", async () =&gt; {
+  test.setTimeout(60_000);
+  const mail = createMailAgentQa();
+  const inbox = await mail.createInbox({ ttlMinutes: 15 });
+  const subject = "Verify your email";
+  const matching = () =&gt; mail.listMessages(inbox.id, { subjectContains: subject });
+
+  try {
+    await mail.simulateMessage(inbox.id, { subject, otp: "142536" });
+    const seen = new Set((await matching()).map(m =&gt; m.id));
+    expect(seen.size).toBe(1);
+
+    await mail.simulateMessage(inbox.id, { subject, otp: "807419" });
+    await mail.simulateMessage(inbox.id, { subject: "Welcome", otp: "999999" });
+
+    const readNewCode = async () =&gt; {
+      const fresh = (await matching()).find(m =&gt; m.id &amp;&amp; !seen.has(m.id));
+      return fresh?.otp;
+    };
+    await expect.poll(readNewCode, { timeout: 20_000 }).toBe("807419");
+  } finally {
+    await mail.deleteInbox(inbox.id);
+  }
+});</code></pre>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>npm install -D @mailagent/qa
+npx playwright test tests/otp-resend.spec.ts --repeat-each=2 --workers=2</code></pre>
+      <p>Each worker creates and deletes its own inbox. To check that the assertion catches a missing
+        resend, remove the second simulation and run again. The poll should time out after 20 seconds
+        even though the first code and the welcome message are both present.</p>
+
+      <h2>Use the same check on staging</h2>
+      <p>Replace the first simulation with signup and wait for the first matching message
+        before taking the snapshot. Replace the other two simulations with a single click on
+        “Resend code”. Keep the click outside the poll so a slow delivery can’t trigger more sends.</p>
+      <p>For an unknown six-digit code, replace the fixed assertion with this block.
+        It keeps the value from the successful poll, including any leading zero.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>let code = "";
+await expect.poll(async () =&gt; {
+  code = (await readNewCode()) ?? "";
+  return /^[0-9]{6}$/.test(code);
+}, { timeout: 20_000 }).toBe(true);
+
+await page.getByLabel("Code").fill(code);
+await page.getByRole("button", { name: "Confirm" }).click();
+await expect(page.getByTestId("account-email")).toHaveText(inbox.address);</code></pre>
+      <p>Use the Playwright <code>page</code> fixture and adapt the selectors to your app.
+        If your provider can duplicate the original delivery, a new message ID alone can’t prove
+        which request produced it. Include a unique request reference in the staging subject
+        and filter on that reference.</p>
+      <p>To test the same signup interactively with a coding agent, follow the
+        <a href="/mcp-signup-qa">MCP walkthrough</a>.</p>
+
+      <p class="hero-ctas" style="margin-top: 32px">
+        <a class="btn btn-primary" href="/docs/qa">QA docs</a>
+        <a class="btn btn-outline" href="/dashboard.html">Console</a>
+        <a class="btn btn-outline" href="/mcp-signup-qa">MCP signup QA</a>
+        <a class="btn btn-outline" href="/playwright-email-verification">Playwright signup</a>
+      </p>
+    </main>
+    <div id="site-footer"></div>
+    <script src="/site-shell.js?v=20261213-clear" defer></script>
+  </body>
+</html>

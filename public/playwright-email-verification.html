@@ -32,40 +32,81 @@
         Mail Agent waits for the matching message and returns the code to the test.
       </p>
 
+      <h2>Why can two workers read the same code?</h2>
+      <p>Imagine two browsers requesting a code for the same test address. Worker A submits first.
+        Worker B submits a second later, but its email arrives first. Both workers see a message
+        titled “Verify your email” and enter B’s code. Depending on how your app ties codes to
+        sessions, A may fail or both browsers may sign in to the same account.</p>
+      <p>Create an inbox inside the test so every attempt, including a retry, gets a fresh address.
+        Submit <code>inbox.address</code> in the browser and use <code>inbox.id</code> to read
+        the mail. The label helps you find a run in the console.</p>
+
       <h2>Install the QA SDK</h2>
       <p>In a Playwright project, install the SDK and save your <a href="/get-key">API key</a>
         as <code>MAILAGENT_API_KEY</code> in the test runner environment.</p>
       <pre class="code-panel" style="padding: 16px; overflow: auto"><code>npm install -D @mailagent/qa</code></pre>
 
       <h2>Submit the form and verify the OTP</h2>
-      <p>Set Playwright’s <code>baseURL</code> to your staging site. Adjust the form labels,
-        email subject and success message to match your app.</p>
+      <p>Save this as <code>tests/signup.spec.ts</code>. Set Playwright’s <code>baseURL</code>
+        to your staging site. This example assumes your app sends one email before confirmation
+        and then shows the verified address on the account page. Adapt the labels, subject and
+        account page selectors to your app.</p>
       <pre class="code-panel" style="padding: 16px; overflow: auto"><code>import { test, expect } from "@playwright/test";
 import { createMailAgentQa } from "@mailagent/qa";
 
-test("signup with an email code", async ({ page }) =&gt; {
-  test.setTimeout(90_000);
-  const mail = createMailAgentQa();
-  const inbox = await mail.createInbox({ label: "ci-signup" });
-  try {
-    await page.goto("/signup");
-    await page.getByLabel("Email").fill(inbox.address);
-    await page.getByRole("button", { name: "Sign up" }).click();
-    const { otp } = await mail.waitForVerification(inbox.id, {
-      subjectContains: "Verify",
-      timeoutSeconds: 45,
+test.describe.configure({ mode: "parallel" });
+
+for (const run of ["A", "B"]) {
+  test(`verify signup ${run}`, async ({ page }) =&gt; {
+    test.setTimeout(90_000);
+    const mail = createMailAgentQa();
+    const inbox = await mail.createInbox({
+      label: `signup-${run}`,
+      ttlMinutes: 30,
     });
-    if (!otp) throw new Error("No signup code in the email");
-    await page.getByLabel("Code").fill(otp);
-    await page.getByRole("button", { name: "Confirm" }).click();
-    await expect(page.getByText("Email verified")).toBeVisible();
-  } finally {
-    await mail.deleteInbox(inbox.id);
-  }
-});</code></pre>
+
+    try {
+      await page.goto("/signup");
+      await page.getByLabel("Email").fill(inbox.address);
+      await page.getByRole("button", { name: "Sign up" }).click();
+
+      const { otp } = await mail.waitForVerification(inbox.id, {
+        subjectContains: "Verify your email",
+        timeoutSeconds: 45,
+      });
+      if (!otp) throw new Error("No signup code in the email");
+
+      await page.getByLabel("Code").fill(otp);
+      await page.getByRole("button", { name: "Confirm" }).click();
+      await expect(page.getByText("Email verified", { exact: true }))
+        .toBeVisible();
+      await expect(page.getByTestId("account-email"))
+        .toHaveText(inbox.address);
+    } finally {
+      await mail.deleteInbox(inbox.id);
+    }
+  });
+}</code></pre>
+
+      <h2>Run both signups together</h2>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>npx playwright test tests/signup.spec.ts --workers=2</code></pre>
+      <p>Check the two assertions separately. The success message tells you the app accepted
+        the code. The address tells you which account the browser actually opened. If your app
+        accidentally signs both browsers in to account B, the address assertion fails for A.</p>
+      <p>The <code>finally</code> block deletes each inbox even when an assertion fails.
+        The 30-minute expiry covers interrupted runs. If staging keeps the new user accounts,
+        remove those separately in your application’s test teardown.</p>
+
+      <h2>What if the app sends a second email?</h2>
+      <p><code>waitForVerification</code> waits for a matching subject, then extracts from
+        the latest message. A welcome email can arrive between those steps. For multiple
+        messages, select the intended email with <code>listMessages</code> and pass its ID to
+        <code>getVerification(inbox.id, messageId)</code>. See
+        <a href="/playwright-otp-testing">how to test an OTP resend in Playwright</a>
+        when both emails have the same subject.</p>
 
       <h2>What if the test times out?</h2>
-      <p>Check the inbox for a message with a different subject. If the inbox is empty,
+      <p>Check the message subjects in the SDK timeout diagnostics. If the inbox is empty,
         confirm the recipient address and check your staging mail provider.
         The <a href="/docs/qa#troubleshooting">timeout guide</a> explains the diagnostic fields.</p>
       <p>For a test that runs without an email provider, use

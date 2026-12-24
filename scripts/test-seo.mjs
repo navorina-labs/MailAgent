@@ -49,6 +49,15 @@ for (const file of readdirSync(new URL("../public/", import.meta.url), { recursi
 }
 
 assert.deepEqual(sitemap.sort(), [...pages.keys()].sort());
+const resendSpec = readFileSync(
+  new URL("../examples/qa-pilot-starter/tests/otp-resend.spec.ts", import.meta.url),
+  "utf8"
+).trim().replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+assert.ok(
+  pages.get(origin + "/playwright-otp-testing")?.includes("<code>" + resendSpec + "</code>"),
+  "Keep the OTP guide in sync with tests/otp-resend.spec.ts"
+);
+
 const reached = new Set([origin + "/"]);
 for (const url of reached) {
   for (const [, href] of pages.get(url).matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
