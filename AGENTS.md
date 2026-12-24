@@ -113,7 +113,7 @@ If the task is a simple question, answer from the relevant core/doc without open
 | Remote | `POST https://api.webmailagent.com/mcp` + Bearer |
 
 ```bash
-codex mcp add mailagent -- npx -y -p @mailagent/mcp@0.2.16 mailagent-mcp
+codex mcp add mailagent -- npx -y -p @mailagent/mcp@0.2.17 mailagent-mcp
 ```
 
 ## Agent Skills
