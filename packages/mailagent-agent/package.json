@@ -18,10 +18,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/navorinaai/navorina.git",
-    "directory": "agents-os/agents/mail-agent/packages/mailagent-agent"
+    "url": "git+https://github.com/navorina-labs/MailAgent.git",
+    "directory": "packages/mailagent-agent"
   },
-  "homepage": "https://github.com/navorinaai/navorina/tree/main/agents-os/agents/mail-agent/packages/mailagent-agent",
+  "homepage": "https://github.com/navorina-labs/MailAgent/tree/main/packages/mailagent-agent",
   "keywords": ["mailagent", "agents", "email", "verification", "otp"],
   "license": "MIT",
   "devDependencies": {
