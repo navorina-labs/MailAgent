@@ -92,6 +92,7 @@
     try {
       const { status: code, json } = await post(m.path, {
         email: value,
+        campaign: mode === "get" ? window.AgentsOSAnalytics?.campaign : undefined,
         website: String(form.elements.namedItem("website").value || ""),
       });
       if (code === 202) {

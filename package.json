@@ -74,7 +74,7 @@
     "test:abuse": "npx tsx scripts/test-abuse.ts",
     "test:demo": "npx tsx scripts/test-demo.ts",
     "test:github-secret-scanning": "npx tsx scripts/test-github-secret-scanning.ts",
-    "test:key-signup": "npx tsx scripts/test-key-signup.ts",
+    "test:key-signup": "npx tsx scripts/test-key-signup.ts && npx tsx scripts/test-campaign.ts",
     "test:billing": "npx tsx scripts/test-billing.ts",
     "test:preset-advisor": "npx tsx scripts/test-preset-advisor.ts",
     "test:gmail-map": "npx tsx scripts/test-gmail-map.ts",
