@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to Test Email Verification in Cypress | Mail Agent</title>
+    <meta name="description" content="Test a signup OTP in Cypress with cy.task(). Run a simulated email check in CI, then verify that your staging app accepts a code from a real email." />
+    <link rel="canonical" href="https://webmailagent.com/cypress-email-verification" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Mail Agent" />
+    <meta property="og:url" content="https://webmailagent.com/cypress-email-verification" />
+    <meta property="og:title" content="How to Test Email Verification in Cypress | Mail Agent" />
+    <meta property="og:description" content="Test a signup OTP in Cypress with cy.task(). Run a simulated email check in CI, then verify that your staging app accepts a code from a real email." />
+    <meta property="og:image" content="https://webmailagent.com/logo-512.png" />
+    <meta property="og:image:alt" content="Mail Agent" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/mail-agent-mark.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=glass" sizes="180x180" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/site-light.css?v=11" />
+  </head>
+  <body data-site="marketing">
+    <div id="site-nav"></div>
+    <main class="landing site-container" style="padding: 48px 24px 80px">
+      <p class="pill pill-oss"><span class="pill-dot"></span> Cypress · QA</p>
+      <h1>How to test email verification in Cypress</h1>
+      <p class="hero-lead" style="max-width: 640px">
+        A signup test can pass even when the app rejects the code. Give each test a fresh inbox,
+        enter the one-time password (OTP) from the email, then check what the user sees after verification.
+      </p>
+
+      <h2>Connect Cypress to Mail Agent</h2>
+      <p>In an existing Cypress project, install the QA package. Set
+        <code>MAILAGENT_API_KEY</code> in the environment that starts Cypress.
+        The Node tasks read the <a href="/get-key">API key</a> directly.
+        Keep it out of the browser spec.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>npm install -D @mailagent/qa</code></pre>
+
+      <p>Register the tasks in <code>cypress.config.mjs</code>. If you already have a
+        <code>setupNodeEvents</code> hook, add the import and the <code>on</code> call to your existing configuration.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>import { defineConfig } from "cypress";
+import { createMailAgentCypressTasks } from "@mailagent/qa/cypress";
+
+export default defineConfig({
+  e2e: {
+    setupNodeEvents(on) {
+      on("task", createMailAgentCypressTasks());
+    }
+  }
+});</code></pre>
+
+      <h2>Check code extraction before sending email</h2>
+      <p>Save this as <code>cypress/e2e/signup.cy.js</code>. The first test puts a known code
+        in a simulated message and reads it back through the Mail Agent API. You can run it
+        in CI even when your staging app is offline.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>let inbox;
+
+beforeEach(() =&gt; {
+  cy.task("mailagentCreateInbox", {
+    label: "ci-cypress",
+    ttlMinutes: 15
+  }).then((created) =&gt; {
+    inbox = created;
+  });
+});
+
+afterEach(() =&gt; {
+  if (inbox) {
+    cy.task("mailagentDeleteInbox", inbox.id);
+    inbox = undefined;
+  }
+});
+
+it("extracts the code from a simulated email", () =&gt; {
+  cy.task("mailagentSimulateAndVerify", {
+    inboxId: inbox.id,
+    options: { otp: "556677" }
+  }).its("otp").should("equal", "556677");
+});</code></pre>
+      <p>Run the spec with <code>npx cypress run --spec cypress/e2e/signup.cy.js</code>.
+        The cleanup hook deletes the inbox after each test. If the runner stops mid-test,
+        the inbox expires after 15 minutes.</p>
+
+      <h2>Verify a real signup on staging</h2>
+      <p>Set <code>CYPRESS_BASE_URL</code> to your staging origin and append this test
+        to the same file. Match the signup path, selectors and subject to your app.
+        Choose a success message that appears only after the server accepts the code.</p>
+      <pre class="code-panel" style="padding: 16px; overflow: auto"><code>it("activates the account with the emailed code", () =&gt; {
+  cy.visit("/signup");
+  cy.get('[name="email"]').type(inbox.address);
+  cy.contains("button", "Sign up").click();
+
+  cy.task("mailagentWaitVerification", {
+    inboxId: inbox.id,
+    subjectContains: "Verify your email",
+    timeoutSeconds: 60
+  }, { timeout: 75000, log: false }).then(({ otp }) =&gt; {
+    if (!otp) throw new Error("Verification email has no code");
+    cy.get('[name="code"]').type(otp, { log: false });
+    cy.contains("button", "Verify").click();
+  });
+
+  cy.contains("Your account is active").should("be.visible");
+});</code></pre>
+      <p>Run the spec again. Both tests now run, each with its own address.
+        The second test waits up to 60 seconds for a matching message.
+        Cypress gives the Node task 75 seconds so it has time to return the result.</p>
+
+      <h2>Where did signup stop?</h2>
+      <ul class="console-keys">
+        <li><strong>Simulation fails.</strong> Check that Cypress loaded the task registration
+          and that the Node process can read the API key.</li>
+        <li><strong>Simulation passes but the email times out.</strong> Compare the recipient in
+          your staging mail log with the address submitted by the test. If the message arrived,
+          compare its subject with <code>subjectContains</code>, especially for localized templates.</li>
+        <li><strong>The email arrives without a code.</strong> Check whether the template sends
+          a magic link. A link-only message needs a different test.</li>
+        <li><strong>The code arrives but activation fails.</strong> Check the form error and
+          verification response. If the app sent a second code, the first may have expired.</li>
+      </ul>
+      <p class="hero-ctas" style="margin-top: 32px">
+        <a class="btn btn-primary" href="https://github.com/navorina-labs/MailAgent/tree/main/examples/qa-pilot-cypress-starter">Cypress starter</a>
+        <a class="btn btn-outline" href="/docs/qa#troubleshooting">Debug a failed test</a>
+        <a class="btn btn-outline" href="/playwright-email-verification">Playwright guide</a>
+      </p>
+    </main>
+    <div id="site-footer"></div>
+    <script src="/site-shell.js?v=20261213-clear" defer></script>
+  </body>
+</html>
